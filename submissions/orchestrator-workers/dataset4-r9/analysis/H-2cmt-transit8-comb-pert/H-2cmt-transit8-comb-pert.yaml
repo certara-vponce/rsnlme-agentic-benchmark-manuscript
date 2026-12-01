@@ -1,0 +1,35 @@
+tag: H-2cmt-transit8-comb-pert
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 8
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.20
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.40, 0.40, 1.20]
+initial_estimates:
+  tvCl: 40
+  tvV: 60
+  tvCl2: 25
+  tvV2: 45
+  tvMeanDelayTime: 1.0
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

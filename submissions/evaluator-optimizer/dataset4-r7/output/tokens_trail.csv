@@ -1,0 +1,8 @@
+step,input_tokens,output_tokens,cumulative_tokens
+read_brief,70,6273,2248640
+eda,124,39986,5569773
+iter1,226,96973,14106388
+iter2,338,175105,26191245
+iter3,446,248283,38637475
+output_files,520,279105,51114375
+final_submission,540,287278,54822294

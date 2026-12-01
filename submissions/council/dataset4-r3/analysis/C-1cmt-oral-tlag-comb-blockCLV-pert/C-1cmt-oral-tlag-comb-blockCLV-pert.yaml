@@ -1,0 +1,33 @@
+tag: C-1cmt-oral-tlag-comb-blockCLV-pert
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.01          # additive SD, ng/mL
+  prop_cv: 0.2      # proportional CV
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  block_params: [Cl, V]
+  values: [0.3, 0.3, 0.06]
+initial_estimates:
+  tvKa: 0.8
+  tvV: 60
+  tvCl: 50
+  tvTlag: 0.1
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

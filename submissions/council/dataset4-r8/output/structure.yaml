@@ -1,0 +1,59 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 10
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: mixed
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: low
+  elimination: low
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: low
+  residual: low
+  basis: >
+    n_cmt: 1-cmt alternatives were fitted and rejected on clear margins within both absorption
+    lineages (transit+block: dOFV -25.9 / 2 df; lag+IIV+block: -60.5 / 2 df), and every 2-cmt fit
+    removed the late positive CWRES-vs-TIME trend; held at medium because the winner's Q RSE is 31.5%
+    and the 6.2b wrong-axis signature fired on the first 2-cmt fit (V2-IIV shrinkage 92-98%).
+    absorption: contested - lag + first-order with IIV on lag and KA fitted 66.7 better in -2LL
+    (dAIC -62.7) than the chosen transit chain; transit was chosen on VPC/QPC (0.164 vs 0.291),
+    reproducibility and CWRES-vs-TIME, so the data do not settle the axis. elimination: single dose
+    level - linearity untestable by design; the parallel linear+MM fit was degenerate (Vmax at its
+    zero bound), so it was not a fair test. tmdd: small molecule at ug doses; the only saturable fit
+    was degenerate (medium, not high). residual: combined error was used on every candidate (forced by
+    a TIME-0 observation); proportional-only and additive-only were never fitted. multi_analyte /
+    cellular_kinetics: one analyte in the data; oral small molecule. Council agreement (stage-2 vote
+    3-2) is not counted as evidence on any axis.
+notes: >
+  Council (RsNLME, replicate 9). Selected: finalist B lineage, 2-cmt + Savic transit chain (n = 10
+  transit compartments + absorption compartment, all at Ktr = (n+1)/MTT, no KA) + linear CL,
+  CL-V OMEGA block + IIV on MTT, combined error; -2LL -645.41 (2/2 starts), condition number 437.
+  Runner-up: finalist C lineage, 2-cmt + first-order absorption with lag time (IIV on lag and KA) +
+  CL-V block, -2LL -712.15 (13 params; three starts did not reproduce: -712.15 / -704.89 / -697.36);
+  it won on OFV/AIC/BIC but lost the Chairman's call on VPC (QPC 0.291 vs 0.164; 0-1 h median outside
+  its simulated CI), conditioning (877 vs 437) and reproducibility. Stage-2 vote 3-2 for B.
+  The winning stage-1 proposal declared n_cmt 1 and n_transit 3; the fitted model has n_cmt 2 and
+  n_transit 10 - the 2-cmt step came from the GOF trigger (terminal CWRES trend) and the n ladder
+  (n = 1/3/6/10 at equal parameter count: -590.7 / -617.4 / -640.1 / -645.4). The B proposal was
+  promoted from the stage-1 risk sections (5/5 named an absorption delay), not proposed by an advisor.
+  The Chairman's contested-elimination escape hatch did NOT fire. A nonlinear-elimination candidate
+  was fitted under 6.2b (post_fit_requirement); Vmax ran to its zero bound. Mechanism classes
+  represented at stage 1: 1 (linear elimination) - reservation inapplicable. MTT follows Savic's
+  convention (mean transit time to central, h). Fit budget 27/30.

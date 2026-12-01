@@ -1,0 +1,61 @@
+tag: A-1cmt-transit15-comb
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-09T06:50:55-0800
+elapsed_sec: 17.1
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/A-1cmt-transit15-comb_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.667
+  p50: 0.833
+  p95: 0.667
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_A-1cmt-transit15-comb_20261109_063241.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 26.4181005
+    tvV: 109.8175614
+    tvMeanDelayTime: 0.5362531
+    tvCMultStdev: 0.1612756
+  residual_sd: 0.0209686
+  omega_diag:
+    nCl: 0.0970621
+    nV: 0.0891456
+    nMeanDelayTime: 0.4540263
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_A-1cmt-transit15-comb_overall_npc.csv
+  plot: vpc_A-1cmt-transit15-comb_overall_npc.png

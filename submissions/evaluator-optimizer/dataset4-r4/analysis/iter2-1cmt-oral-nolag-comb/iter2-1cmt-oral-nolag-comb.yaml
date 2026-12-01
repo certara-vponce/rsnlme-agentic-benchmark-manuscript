@@ -1,0 +1,32 @@
+tag: iter2-1cmt-oral-nolag-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.015         # additive SD (ng/mL)
+  prop_cv: 0.23
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.10, 0.07, 0.80]
+initial_estimates:
+  tvCl: 26          # iter1 / NCA CL/F
+  tvV: 105          # iter1 V/F
+  tvKa: 3.0         # below iter1's 4.8 since no lag now absorbs the delay
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

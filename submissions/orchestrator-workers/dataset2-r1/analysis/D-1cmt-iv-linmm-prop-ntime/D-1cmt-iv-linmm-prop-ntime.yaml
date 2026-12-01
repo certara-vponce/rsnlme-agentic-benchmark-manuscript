@@ -1,0 +1,35 @@
+# §2.6 sensitivity fit: D's structure on the nominal-time record set (dataset2_ntime.csv, built by
+# analysis/make_ntime_data.R: every observation's TIME replaced by its README nominal time via
+# the EDA's order-preserving log-time assignment; DV, doses unchanged). Not OFV-comparable with
+# the actual-TIME fits (different data); compare parameters and residual SD.
+tag: D-1cmt-iv-linmm-prop-ntime
+data: ../dataset2_ntime.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.25
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.08, 0.07]
+initial_estimates:
+  tvCl: 0.21
+  tvV: 2.95
+  tvVmax: 0.036
+  tvKm: 0.21
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

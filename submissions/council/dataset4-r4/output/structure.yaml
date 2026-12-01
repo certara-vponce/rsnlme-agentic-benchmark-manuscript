@@ -1,0 +1,72 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 15
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: mixed
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: low
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    absorption: transit was fitted against first-order (C, −493.3) and first-order + Tlag (A, −520.6, 8 par).
+    A 7-parameter transit model beat the 8-parameter lag model by 38 points, with both optima confirmed from
+    perturbed starts. n_transit itself is poorly determined: the −2LL surface over n = 6–20 is rugged and
+    start-dependent, and only the transit class is supported with confidence.
+    n_cmt: 2-cmt vs 1-cmt was fitted under three absorption forms (lag, transit n=3, transit n=10). 2-cmt won
+    by ΔOFV 21–35 for 2 df on reproducible starts and removed a terminal CWRES trend that every 1-cmt fit
+    showed. Rated medium because IIV on V2 shrank to 97% (H), Q/V2 RSEs are 21–28% only with the CL–V block,
+    and sampling covers only about 3 half-lives.
+    elimination: single dose level, so linearity is not testable from the design. The parallel MM
+    alternative (G) collapsed to Vmax → 7e-5, a degenerate fit, so it is no fair test. tmdd is low on the
+    same evidence. cellular_kinetics was never fitted (rule: never-fitted axis = low). multi_analyte: one
+    analyte in the data.
+    residual: the combined-error alternative was fitted (A as proposed), but its additive SD collapsed to a
+    boundary (0.0011), a degenerate test, so rated medium.
+    A unanimous 5/5 council vote is not evidence and was not used for any rating.
+notes: >
+  Council run (RsNLME, replicate 5). Final model: Chairman's binding verdict (finalist B) — 2-cmt linear
+  disposition, Savic transit absorption n=15 (Ktr = 16/MTT, no Ka), proportional error. The submitted fit
+  adds a CL–V OMEGA block (diagonal on MTT), as panel §1b/§6.2c requires for a rich 2-cmt dataset. The
+  block beat the reproducible diagonal n=15 fit by Δ(-2LL) −16.2 for 1 df. The submitted fit's -2LL is
+  −592.96 (RsNLME −2LL, includes the 2π constant; perturbed start, confirmed vs −592.13).
+  Runner-up: finalist A (1-cmt, first-order + Tlag, proportional; −520.63, 8 par), which won the stage-2
+  vote 5/5 against finalist C (1-cmt first-order proportional; −493.26).
+  Contested elimination: the Chairman contested stage-1's elimination of candidate B (2-cmt, promoted from
+  5/5 advisor risk sections) after both finalists showed the same positive terminal CWRES trend (+0.4 at
+  8–9 h). B was re-specified with transit absorption and brought forward as an already-fitted
+  panel-extension model (no extra estimation run), and it won the final binding call.
+  Caveat (found after the verdict): the −632.31 optimum the Chairman cited for n=15 does not reproduce.
+  Re-evaluated at its own final estimates, the objective is −575.07, so that value was a start-dependent
+  numerical artifact of the high-order transit chain. The binding verdict was kept because it endorsed the
+  structure class rather than the exact count. The reproducible ranking across n_transit (2-cmt, diagonal
+  IIV: n=3 −593.2, n=6 −603.3, n=10 −611.8, n=15 −576.0, n=20 −618.1 from one start) does NOT single out
+  n=15, so the declared n_transit carries low confidence.
+  n_cmt recount: n_cmt = 2 (central + peripheral) matches the fitted PML. Stage-1 proposal B also declared 2.
+  The four advisor-proposed structures were all n_cmt = 1.
+  Record set: one observation (ID 33, TIME = 0, DV 0.0322 ng/mL, at the dose time) excluded as a localised
+  data defect (the run rules). A full-data sensitivity fit (476 obs, −593.45) gave
+  essentially identical parameters: CL 25.2 vs 25.3 L/h, V 102.6 vs 102.7 L, Q 6.87 vs 6.88 L/h,
+  V2 18.5 vs 17.7 L, MTT 0.464 vs 0.474 h.
+  Parameterization: Savic convention, so MTT (0.474 h) is the mean time from dose to arrival in central.
+  All parameters are apparent (/F, oral). Dose in ug and concentration in ng/mL, so volumes are in L and
+  clearances in L/h.

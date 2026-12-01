@@ -1,0 +1,7 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt, first-order + tlag, linear, combined; IIV CL/V/Ka",iter1-1cmt-oral-tlag-comb,-515.785,"yes (RetCode 1) but unusable: no SEs",NA,"SE not estimated (all)",none,REVISE
+2,"1-cmt, Savic transit n=9 (grid n=2..20), linear, combined; IIV CL/V/MTT (reference arm)",iter2-1cmt-transit9-comb,-594.161,yes,296.6,none,none,"REVISE (arm not adopted: DV-IPRED deviation 0.160 > 0.15; late CWRES drift)"
+2,"2-cmt, Savic transit n=9, linear, combined; IIV CL/V/MTT (companion C2)",iter2-2cmt-transit9-comb,-621.148,yes,481.0,"none (max THETA RSE 28.5% Q)",none,"REVISE (C2 adopted as reference; MM untested)"
+3,"1-cmt, Savic transit n=9, Michaelis-Menten, combined; IIV Vmax/V/MTT (best of 3 starts)",iter3-1cmt-transit9-mm-comb-a1,-594.712,"yes but unusable: no SEs; Km runaway",NA,"SE not estimated",none,"rejected (fails rules a-f)"
+3,"2-cmt, Savic transit n=9, linear, combined; + IIV V2 (best of 2 starts)",iter3-2cmt-transit9-iivv2-comb-c1,-610.302,"yes but unusable: no SEs",NA,"SE not estimated","eta V2 99.97%","rejected"
+3,"2-cmt, Savic transit n=9, linear, combined; IIV CL/V/MTT (C2, best usable of 5 starts)",iter2-2cmt-transit9-comb,-621.148,yes,481.0,none,none,ACCEPT

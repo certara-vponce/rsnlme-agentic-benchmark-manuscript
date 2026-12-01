@@ -1,0 +1,57 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  n_cmt_per_analyte: ~
+  absorption: none
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: low
+  basis: >
+    Elimination low: pure Michaelis-Menten was fitted (-2LL 1227.99 vs 1232.36) but AIC and BIC
+    split (2.38 for MM, 2.01 for linear), Km (51 mg/L, RSE 54%, corr 0.996 with Vmax) sits above
+    the observed range, and with a single 250 mg dose level the data cannot separate saturable
+    from linear elimination -- linear is a defensible default here, not a finding. The 5/5
+    stage-2 vote is not counted as evidence. TMDD medium: small molecule, and the reduced
+    saturable (mm) form was fitted and did not establish itself; no full TMDD fitted.
+    n_cmt medium: a 2-cmt linear model was fitted and collapsed onto 1-cmt (dOFV 0.002 for +4
+    parameters, V2 0.04 L, peripheral eta shrinkage ~100%, no SEs) -- a degenerate loser, so it
+    caps this axis at medium. Absorption high: IV bolus into central per the study design (dose
+    CMT 1, no depot). Multi-analyte / cellular kinetics high: one analyte in the data, monotone
+    post-bolus decline with no expansion phase. Residual low: proportional was the only class
+    fitted (combined / log-domain never fitted), though CWRES are clean (0% beyond +/-4) and
+    EDA trigger T4 did not fire.
+notes: >
+  Council verdict: candidate C (1-cmt IV linear, proportional), stage-2 vote 5/5, Chairman
+  concurred (no contested elimination). Runner-up finalist B: 1-cmt pure Michaelis-Menten,
+  -2LL 1227.989 (dOFV -4.38, non-nested; AIC favours B by 2.38, BIC favours C by 2.01),
+  Km 51.2 mg/L RSE 54% -- saturable mechanism suggested-not-established; QPC 0.152 vs 0.169
+  (indistinguishable, gap <= 0.02). Stage-1 eliminated 2-cmt candidate A (EDA-blind proposer) was
+  fit post-verdict as an autonomy section 2.4 coverage probe: -2LL 1232.363, unusable (V2 -> 0.04 L,
+  no SEs) -- it collapses onto the winner. Mechanism classes represented in stage 1: 2 (linear,
+  saturable elimination); both advanced. n_cmt recount from the fitted PML (one deriv/closed-form
+  central compartment, no depot) = 1, matching the stage-1 proposal. Elimination linearity is not
+  testable by dose proportionality on this single-dose-level design. Tooling: the run executed
+  against commit c646e01 plus two in-session syntax/quoting fixes (fit_candidate.R parse error;
+  vpc_candidate.R unquoted system2 args), neither of which changes any estimate.

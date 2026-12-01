@@ -1,0 +1,56 @@
+schema_version: 1
+model:
+  n_cmt: 2                    # central + one peripheral (recounted from the fitted .pml: A1, A2; depot/transit excluded)
+  n_cmt_per_analyte: ~
+  absorption: transit         # verbatim from fit_summary.yaml (contract spelling)
+  n_transit: 15               # Savic convention: 15 transit compartments + absorption depot, Ktr = (n+1)/MTT = 16/MTT
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: diagonal
+  residual:
+    model: combined           # observe(CObs = C + CEps*sqrt(1 + C^2*(CMultStdev/sigma())^2)) — additive + proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: low
+  basis: >
+    absorption: the first-order alternative (finalist B) was fitted cleanly and lost by ΔOFV 64.8 at an equal
+    parameter count. The first-order + lag variant was degenerate (no SEs), so the high rating rests on the
+    clean first-order rival only. n_cmt: the 1-cmt alternative was fitted and lost by ΔOFV 31.4 (2 df) at the
+    best optimum, but only 14.8 at the basin two other starts reached. Q RSE is 30%, the condition number 503,
+    and peripheral IIV is unsupported (92–98% shrinkage), so the rating is medium. elimination/tmdd: a single
+    dose level makes linearity untestable, and the parallel MM fit collapsed (Vmax→0, no SEs), so this is an
+    assumption, not a finding. residual: proportional-only was never fitted, because the t=0 record makes it
+    degenerate, so the class axis is untested (council agreement is not evidence). multi_analyte/
+    cellular_kinetics: one small-molecule analyte measured.
+notes: >
+  Runner-up finalist B (1-cmt first-order absorption, combined error): −2LL −489.58 (RsNLME, includes the
+  N·log2π constant). Same-family runner-up: 1-cmt transit n15, −2LL −609.85.
+  The winner's recounted structure differs from its stage-1 proposal. Finalist A was proposed as 1-cmt
+  transit with n_transit 3. Fitting profiled the chain length (n 1–25, best n 15; n 20 within 2.2), and the
+  ±1-cmt bracket then added a peripheral compartment. The council's stage-2 vote and the Chairman both
+  endorsed this refined variant (5/5).
+  Candidate A was promoted from the stage-1 risk sections (all 5 advisors named transit-type delayed
+  absorption; none proposed it). Mechanism classes represented: 1 (linear elimination, single analyte) —
+  reservation inapplicable. The Chairman's contested-elimination escape hatch did not fire.
+  Transit chain follows Savic: n_transit counts transit compartments only; MTT is the mean transit time in
+  hours.
+  Estimation was start-sensitive (2-cmt n15 starts: −641.3, −625.5, −624.7, −571.7). The submitted fit is
+  the best optimum found.
+  One observation sits at t=0 (ID 33, 0.032 ng/mL) and is kept. It is the reason combined error was used
+  panel-wide. No records were excluded.

@@ -1,0 +1,4 @@
+finalist_letter,ofv,converged,condition_number,rse_flags,shrinkage_flags
+A,-614.71,yes (RetCode 3; best of 3 starts; Fisher-score SEs),1009,none (max Ka 29.2%),Ka 35.6%
+D,-489.59,yes (RetCode 3; confirmed),203,none,none
+B,-511.63,yes (RetCode 3; confirmed),263,none,none

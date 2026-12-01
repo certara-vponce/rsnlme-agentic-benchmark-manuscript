@@ -1,0 +1,33 @@
+tag: iter1-1cmt-oral-tlag-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.02          # additive SD (ng/mL), floor below min DV 0.028; covers TIME=0 record (ID 33)
+  prop_cv: 0.2      # proportional CV
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.15, 0.10, 0.50]
+initial_estimates:
+  tvCl: 26          # NCA CL/F (L/h)
+  tvV: 110          # NCA Vz/F (L)
+  tvKa: 2.0         # Tmax 1.2 h with ke 0.24/h
+  tvTlag: 0.15      # h
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

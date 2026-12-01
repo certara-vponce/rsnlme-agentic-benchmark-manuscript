@@ -1,0 +1,35 @@
+tag: F-1cmt-oral-tlag-mm-comb-etakatlag
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: michaelis-menten
+  tlag: true
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.015
+  prop_cv: 0.15
+iiv:
+  params: [Vmax, V, Ka, Tlag]
+  block_params: [Vmax, V]
+  values: [0.09, 0.09, 0.9, 0.5]
+initial_estimates:
+  tvVmax: 15
+  tvKm: 0.5
+  tvV: 100
+  tvKa: 5
+  tvTlag: 0.3
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

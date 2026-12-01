@@ -1,0 +1,62 @@
+tag: I-1cmt-transit-linmm-ltbs-etaVmax
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-08T00:23:49-0800
+elapsed_sec: 869.5
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 5
+xvar: TAD
+prepared_data: vpc/I-1cmt-transit-linmm-ltbs-etaVmax_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.2
+  p50: 0.8
+  p95: 0.4
+observation_var: CObs
+n_subjects: 408
+n_observations: 2194
+fit_source: fitmodel_I-1cmt-transit-linmm-ltbs-etaVmax_20261107_233651.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 13.1680688
+    tvVmax: 5.1472454
+    tvKm: 0.4498666
+    tvV: 68.428422
+    tvMeanDelayTime: 1.0194418
+  residual_sd: 0.5699152
+  omega_diag:
+    nCl: 0.088107
+    nMeanDelayTime: 0.2486455
+    nVmax: 0.0707641
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_I-1cmt-transit-linmm-ltbs-etaVmax_overall_npc_tad.csv
+  plot: vpc_I-1cmt-transit-linmm-ltbs-etaVmax_overall_npc_tad.png

@@ -1,0 +1,61 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: mixed
+  tmdd:
+    present: true
+    approximation: mm
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: log
+confidence:
+  overall: medium
+  elimination: high
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    Elimination: linear fitted and rejected on both bases (1-cmt dOFV -107.8 / 2 df; 2-cmt -122.0),
+    with Vmax/Km estimated (RSE 38%/42%, corr 0.93) and Km inside the observed range. TMDD declared as
+    its MM reduction (mAb, saturable term supported) - full TMDD never fitted (free drug only), so
+    medium. n_cmt: 2-cmt+MM fitted at the Evaluator's demand (iter2) and rejected on pre-committed
+    identifiability guards (Q/V2 RSE 65%/56%, Q-V2 corr 0.993, V2 3.8% of V1) despite dOFV -14.2 (AIC
+    -10.2, BIC -1.7); that alternative was near-degenerate and the 2-cmt linear reference fully
+    degenerate (V2 -> 0.001 L), so medium not high. Absorption: IV bolus by design. Residual class:
+    constant-CV; natural-scale proportional fitted (usable, Jacobian-comparable OFV -15.3 vs -3.1
+    for the log-domain fit, same class) and combined fitted (additive SD ran to its 0.001 bound, no
+    SEs - degenerate), so medium.
+notes: >
+  Evaluator-optimizer loop: ACCEPT at iteration 2 of 3; the accepted (submitted) model is the
+  iteration-1 fit iter1-1cmt-iv-lmm-logadd (1-cmt IV bolus, parallel linear CL + Michaelis-Menten
+  Vmax/Km from central, exp IIV on CL and V, additive error on log(DV); RsNLME -2LL 336.225).
+  Iteration 2 (Evaluator demand: test a second disposition compartment on the nonlinear base)
+  fitted 2-cmt + linear+MM (runner-up, -2LL 322.033 at the confirmed optimum) and a closed-form
+  2-cmt linear reference (-2LL 444.058, degenerate, unusable); the 2-cmt+MM fit failed the
+  Evaluator's pre-committed guards (RSE(Q) 65.5%, RSE(V2) 56.4% > 50%; V2 = 0.038 x V1 < 0.10) and
+  the QPC favoured iteration 1 (0.196 vs 0.231 at 200 replicates), so the pre-committed fallback
+  (iteration 1) was accepted. 1-cmt linear null reference -2LL 444.058 (dOFV -107.8 for MM). Both
+  candidates' optima were confirmed by a perturbed restart. TMDD is declared as its Michaelis-Menten
+  reduction (no target compartment was modelled). Disclosed caveats from the Evaluator's accepting
+  critique: QPC pen_drift 0.30 - in the dose-stratified VPC the 30 mg cohort's observed 5th
+  percentile falls below the simulated band from ~20-55 d and its median dips below after ~35 d
+  (same in both models; possible fast-clearing subjects / CL covariate, or ADA - unmeasurable here);
+  largest weighted QPC penalty pen_interval (raw 0.80, model-scaled); Vmax-Km estimate correlation
+  0.93, so Vmax/Km (0.18 L/d) is better determined than either alone. Post-accept residual probes
+  (autonomy rule 2.4): natural-scale proportional on the same structure (usable, near-identical
+  estimates, Jacobian-comparable -2LL -15.3 vs -3.1) and natural-scale combined (additive SD at its
+  engine bound 0.001 mg/L, unusable); the submitted fit was not changed. Fit budget used 8/30.
+  Engine RsNLME 3.2 (FOCE-ELS).

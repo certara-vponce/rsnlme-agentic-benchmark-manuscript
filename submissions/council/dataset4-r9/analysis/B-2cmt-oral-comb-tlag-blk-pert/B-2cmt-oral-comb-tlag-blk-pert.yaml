@@ -1,0 +1,43 @@
+tag: B-2cmt-oral-comb-tlag-blk-pert
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: yes
+  closed_form: yes
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.2
+iiv:
+  params:
+  - Cl
+  - V
+  - Ka
+  block: no
+  values:
+  - 0.03
+  - 0.03
+  - 0.4
+  block_params:
+  - Cl
+  - V
+initial_estimates:
+  tvCl: 50.0
+  tvV: 45.0
+  tvCl2: 20.0
+  tvV2: 60.0
+  tvKa: 6.0
+  tvTlag: 0.1
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

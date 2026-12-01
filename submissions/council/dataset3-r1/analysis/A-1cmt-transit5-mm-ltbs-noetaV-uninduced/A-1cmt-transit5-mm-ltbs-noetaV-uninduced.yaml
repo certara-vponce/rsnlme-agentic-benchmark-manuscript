@@ -1,0 +1,8 @@
+tag: A-1cmt-transit5-mm-ltbs-noetaV-uninduced
+data: ../dataset3_uninduced.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 1, absorption: transit, n_transit: 5, parameterization: clearance, elimination: michaelis-menten, tlag: false, closed_form: false}
+residual: {model: log-additive, sd: 0.55}
+iiv: {params: [Vmax, MeanDelayTime], block: false, values: [0.07, 0.18]}
+initial_estimates: {tvVmax: 180, tvKm: 7.6, tvV: 73, tvMeanDelayTime: 1.0}
+engine: {method: FOCE-ELS, num_iterations: 1000, ode: DVERK, fast_optimization: InnerAD, std_err: Fisher-Score}

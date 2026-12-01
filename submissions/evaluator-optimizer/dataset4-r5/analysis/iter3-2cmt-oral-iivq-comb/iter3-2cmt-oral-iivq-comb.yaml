@@ -1,0 +1,35 @@
+tag: iter3-2cmt-oral-iivq-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.0128
+  prop_cv: 0.24
+iiv:
+  params: [Cl, V, Cl2, Ka]
+  block: false
+  values: [0.107, 0.114, 0.2, 0.676]
+initial_estimates:
+  tvCl: 24.8
+  tvV: 83.6
+  tvCl2: 12
+  tvV2: 29
+  tvKa: 1.77
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

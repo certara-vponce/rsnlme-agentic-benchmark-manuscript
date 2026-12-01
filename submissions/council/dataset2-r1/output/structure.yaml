@@ -1,0 +1,54 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: mixed
+  tmdd:
+    present: true
+    approximation: mm
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, VMAX]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: log
+confidence:
+  overall: low
+  elimination: high
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: medium
+  n_cmt: low
+  absorption: high
+  residual: medium
+  basis: >
+    Elimination: a linear-elimination 1-cmt fit (usable, -2LL 444.06) was rejected by dOFV -113.3 on 3 df, with a
+    named late/low-PRED CWRES drift the linear+MM model removes. TMDD: the saturable path is well supported and
+    determined (Vmax/Km RSE ~33%) on a mAb, declared as the MM approximation; full/QSS TMDD was never fitted
+    (not expressible in the RsNLME spec), so the approximation axis is untested. n_cmt: LOW -- the 2-cmt linear+MM
+    alternative beat the submitted 1-cmt model on likelihood in BOTH error domains (dOFV -13.3 log, -14.9 natural,
+    2 df) and its peripheral parameters were determinate on the natural scale (RSE ~22%); 1-cmt was chosen by a 3-2
+    council vote and the Chairman on BIC tie, implausibly small V2 (0.14-0.16 L) and IIV-on-V2 shrinkage 77%.
+    Residual: proportional class in both domains; additive/combined classes not fitted. Absorption: IV bolus by design.
+    Multi-analyte: one measured species. Cellular kinetics: not fitted (mAb modality).
+notes: >
+  Runner-up: finalist A (2-cmt IV, linear + MM, same IIV/error), confirmed -2LL 317.50 (log domain; two starts) vs 330.79 for
+  the submitted model C; on natural-scale proportional error A -37.24 vs C -22.34. A's peripheral volume 0.14-0.16 L (~5% of V).
+  Chairman verdict C (stage-2 vote C 3 / A 2); contested-elimination escape hatch NOT used. The Chairman's named next step
+  (refit A on the natural scale) was run after the verdict and the gap persisted (it did not shrink as the verdict's C-confirming
+  branch required); the verdict is binding, so C is submitted with n_cmt confidence low.
+  Mechanism classes represented: 2 (mixed-elimination/no-TMDD-declared; mixed-elimination/TMDD-declared) -- the split rests on the
+  tmdd flag only, both use identical linear+MM elimination. No advisor proposed linear elimination; full TMDD (candidate B) was
+  promoted from 3 advisors' risk sections and eliminated 5/5 last in rationale-only review.
+  Declaration vs proposal: candidate C's proposal declared tmdd {present: false}; the fitted model is declared tmdd {present: true,
+  approximation: mm} per the panel declaration rule (parallel linear+MM supported by the fit, target-mediated mechanism plausible for a
+  mAb). n_cmt recounted against the fitted PML (single deriv(A1), no peripheral) = 1, matching the proposal.
+  Residual fitted as log-additive (observe(C*exp(eps))) = proportional class, log domain; a natural-scale proportional fit of the same
+  structure had a better Jacobian-corrected likelihood (-22.34 vs -8.50) with estimates within 15% (not submitted: the verdict specified
+  the log-domain fit). Fit budget 13/30 RsNLME estimation runs.

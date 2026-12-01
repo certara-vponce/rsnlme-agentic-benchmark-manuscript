@@ -1,0 +1,14 @@
+source: submissions/single-react/dataset3-r1/analysis/dataset3_nm.csv
+translated: submissions/single-react/dataset3-r1/analysis/dataset3.csv
+translated_at: 2026-11-06T16:02:51-0800
+rows_in: 2762
+rows_out: 28922
+changes:
+- blanked AMT on 2354 observation row(s) that carried 0
+- expanded 384 compressed dose record(s) into 26160 explicit dose row(s) (II/ADDL)
+equivalence_claim: 'Dose amounts, dose times and observed concentrations are unchanged.
+  II/ADDL expansion re-represents the same regimen as explicit rows. The long-to-wide
+  analyte pivot re-represents the same observations as one column each. The ONE exception
+  is M3: on censored rows the observation column is deliberately set to the LLOQ,
+  because that is where observe(..., bql) reads the limit from. When that happened
+  it is listed in `changes` above, with the source of the limit.'

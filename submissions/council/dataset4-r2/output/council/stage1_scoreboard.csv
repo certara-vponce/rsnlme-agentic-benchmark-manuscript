@@ -1,0 +1,4 @@
+letter,borda_sum,borda_mean,n_reviewers,mechanism_class,firsts,lasts,advanced,advanced_reason
+A,10,2.0,5,linear-elim/no-TMDD/single-analyte/no-CK,5,0,true,top_score
+B,1,1.0,1,linear-elim/no-TMDD/single-analyte/no-CK,0,1,true,top_score (tie-break: fewest lasts)
+C,4,1.0,4,linear-elim/no-TMDD/single-analyte/no-CK,0,4,false,

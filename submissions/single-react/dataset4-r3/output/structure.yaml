@@ -1,0 +1,54 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  n_cmt_per_analyte: ~
+  absorption: transit
+  n_transit: 3
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: mixed
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: medium
+  tmdd: high
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: medium
+  basis: >
+    n_cmt: 2-cmt beat 1-cmt by 26-31 -2LL points (2 df) at every common transit count and removed a
+    named late-time CWRES trend every 1-cmt fit carries, but the peripheral parameters are only well
+    determined at n_transit <= 3, ω²(V2) collapsed to a boundary, and a 1-cmt n=7 alternative won on
+    AIC/BIC. Absorption: transit beat first-order by 64-71 points at equal parameter count; the lag-time
+    alternative was degenerate (no SEs), and zero-order/sequential were not fitted. Elimination: single
+    dose level, so linearity is untestable by design; a parallel linear+MM candidate was fitted and found
+    no saturable signal (Vmax/Km 0.043 vs CL 26.7 L/h). Residual: on the defect-excluded data the
+    combined model's additive SD runs to its lower bound (a degenerate alternative), so not rated high.
+    TMDD/multi-analyte/cellular kinetics: small-molecule single-analyte oral data; no signal.
+notes: >
+  Final model base-2cmt-transit3-prop-blkclv-excl (RsNLME FOCE-ELS, -2LL -622.10 on 475 obs): 2-cmt linear
+  disposition, Savic transit absorption with n_transit = 3 transit compartments (chain of n+1 = 4 stages
+  at Ktr = (n+1)/MTT, so MTT is a mean transit time in hours; no Ka), proportional residual error on the
+  natural scale, IIV on CL, V and MTT with a CL-V covariance block (MTT diagonal). Peripheral
+  parameters are labelled Q (intercompartmental clearance) and VP (peripheral volume). Record set:
+  one observation excluded by a stated defect rule (EVID==0 & TIME <= first dose time; ID 33, TIME 0,
+  DV 0.0322) per the run rules; the full-data fit of the same structure (-2LL -623.49 on
+  476 obs) differs by <1.2% on every parameter. Runner-up: base-1cmt-transit7-comb-blkclv (full data,
+  -2LL -616.67, lower AIC/BIC than the 2-cmt n=3 combined finalist at -617.40), rejected for a named
+  systematic CWRES trend (distribution phase) and on the nested 2-cmt vs 1-cmt comparison. Q and VP are
+  the parameters most conditional on the n_transit choice: higher n (4-7) gave lower -2LL but no 2-cmt
+  fit with n >= 4 produced a positive-definite Hessian at its confirmed optimum, so none was usable;
+  at n=7 Q is ~11-13 L/h and VP ~20 L versus 15.4 and 22.7 here. Fit budget bound at 30/30.

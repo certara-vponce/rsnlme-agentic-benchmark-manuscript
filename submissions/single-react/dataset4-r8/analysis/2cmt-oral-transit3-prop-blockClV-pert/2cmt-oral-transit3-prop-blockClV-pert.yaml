@@ -1,0 +1,35 @@
+tag: 2cmt-oral-transit3-prop-blockClV-pert
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.2
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  block_params: [Cl, V]
+  values: [0.3, 0.3, 0.08]
+initial_estimates:
+  tvCl: 40
+  tvV: 45
+  tvMeanDelayTime: 1.0
+  tvV2: 60
+  tvCl2: 30
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

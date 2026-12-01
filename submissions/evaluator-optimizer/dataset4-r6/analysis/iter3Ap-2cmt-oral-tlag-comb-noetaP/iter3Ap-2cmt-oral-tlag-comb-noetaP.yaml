@@ -1,0 +1,35 @@
+tag: iter3Ap-2cmt-oral-tlag-comb-noetaP
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.0126
+  prop_cv: 0.22
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.108, 0.110, 1.40]
+initial_estimates:
+  tvCl: 25.35
+  tvV: 88.6
+  tvCl2: 11.5
+  tvV2: 26.5
+  tvKa: 2.87
+  tvTlag: 0.20
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

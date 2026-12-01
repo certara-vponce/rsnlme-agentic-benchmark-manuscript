@@ -1,0 +1,59 @@
+tag: iter1-1cmt-iv-mm-prop
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-06T10:33:52-0800
+elapsed_sec: 18.0
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 15
+xvar: TAD
+prepared_data: vpc/iter1-1cmt-iv-mm-prop_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.933
+  p50: 0.933
+  p95: 1.0
+observation_var: CObs
+n_subjects: 40
+n_observations: 593
+fit_source: fitmodel_iter1-1cmt-iv-mm-prop_20261106_102357.rds
+applied_fit:
+  fixed_effects:
+    tvV: 30.573641
+    tvKm: 47.6894725
+    tvVmax: 136.4352285
+  residual_sd: 0.2079378
+  omega_diag:
+    nVmax: 0.0735485
+    nV: 0.0839093
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_iter1-1cmt-iv-mm-prop_overall_npc_tad.csv
+  plot: vpc_iter1-1cmt-iv-mm-prop_overall_npc_tad.png

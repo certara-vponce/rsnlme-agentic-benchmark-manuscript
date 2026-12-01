@@ -1,0 +1,60 @@
+tag: A-1cmt-transit5-mm-ltbs-noetaV-fisher
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-07T16:11:24-0800
+elapsed_sec: 1035.2
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TAD
+prepared_data: vpc/A-1cmt-transit5-mm-ltbs-noetaV-fisher_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.333
+  p50: 1.0
+  p95: 0.167
+observation_var: CObs
+n_subjects: 408
+n_observations: 2253
+fit_source: fitmodel_A-1cmt-transit5-mm-ltbs-noetaV-fisher_20261107_151937.rds
+applied_fit:
+  fixed_effects:
+    tvVmax: 180.0007265
+    tvKm: 7.6224272
+    tvV: 73.2397578
+    tvMeanDelayTime: 1.0022799
+  residual_sd: 0.5524554
+  omega_diag:
+    nVmax: 0.0730918
+    nMeanDelayTime: 0.1800852
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_A-1cmt-transit5-mm-ltbs-noetaV-fisher_overall_npc_tad.csv
+  plot: vpc_A-1cmt-transit5-mm-ltbs-noetaV-fisher_overall_npc_tad.png

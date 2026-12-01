@@ -1,0 +1,33 @@
+tag: iter3D-1cmt-transit3-mm-comb-km05
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: michaelis-menten
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.0134
+  prop_cv: 0.21
+iiv:
+  params: [Vmax, V, MeanDelayTime]
+  block: false
+  values: [0.09, 0.075, 0.65]
+initial_estimates:
+  tvVmax: 13
+  tvKm: 0.5
+  tvV: 107
+  tvMeanDelayTime: 0.47
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

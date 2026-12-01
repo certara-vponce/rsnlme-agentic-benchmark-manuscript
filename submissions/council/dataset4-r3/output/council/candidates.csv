@@ -1,0 +1,4 @@
+letter,persona,structure_summary,rationale_excerpt
+A,"none (promoted from all 5 advisors' risk sections)","2-cmt, first-order, linear, diagonal IIV CL/V/Ka, combined error","Late slope shallower than early post-peak slope in 46/68 subjects (ratio 0.87); a small distribution phase hidden under the peak; 2-cmt is closed-form so test it directly"
+B,"Naive Fitter","1-cmt, first-order, linear, diagonal IIV CL/V/Ka, proportional error","Default for oral IR small molecule, single dose, sparse 0-9 h sampling; distribution phase rarely supported; Tlag only if the fit asks"
+C,"Pragmatist (canonical); Diagnostics Skeptic; Mechanistic Advocate; Minimalist (no Tlag)","1-cmt, first-order + fixed-effect Tlag, linear, diagonal IIV CL/V/Ka, combined error","Mono-exponential 2-8 h decline; peripheral Q/V2 likely unidentifiable; delayed onset in IDs 13/15 -> lag; additive term protects against the ID 33 TIME=0 record"

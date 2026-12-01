@@ -1,0 +1,63 @@
+tag: iter3Bp-2cmt-transit3-comb-noetaP
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-21T10:36:34+0100
+elapsed_sec: 37.9
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/iter3Bp-2cmt-transit3-comb-noetaP_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 1.0
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_iter3Bp-2cmt-transit3-comb-noetaP_20261121_103353.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 25.6348324
+    tvV: 87.3644536
+    tvCl2: 17.5576832
+    tvV2: 26.2552062
+    tvMeanDelayTime: 0.5740318
+    tvCMultStdev: 0.1925302
+  residual_sd: 0.0132329
+  omega_diag:
+    nCl: 0.0982673
+    nV: 0.1281338
+    nMeanDelayTime: 0.4671131
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_iter3Bp-2cmt-transit3-comb-noetaP_overall_npc.csv
+  plot: vpc_iter3Bp-2cmt-transit3-comb-noetaP_overall_npc.png

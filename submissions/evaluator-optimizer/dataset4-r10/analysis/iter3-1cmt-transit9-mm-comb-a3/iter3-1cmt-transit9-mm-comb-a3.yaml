@@ -1,0 +1,35 @@
+tag: iter3-1cmt-transit9-mm-comb-a3
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+# Iteration 3 arm A start a3 (EO Evaluator demand): 1-cmt, transit n=9, Michaelis-Menten elimination, combined error.
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 9
+  parameterization: clearance
+  elimination: michaelis-menten
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.17
+iiv:
+  params: [Vmax, V, MeanDelayTime]
+  block: false
+  values: [0.10, 0.10, 0.45]
+initial_estimates:
+  tvVmax: 140
+  tvKm: 5
+  tvV: 100
+  tvMeanDelayTime: 0.53
+
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

@@ -1,0 +1,61 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 7
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: mixed
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: high
+  absorption: high
+  residual: medium
+  basis: >
+    n_cmt: 2-cmt beat 1-cmt under three absorption parameterizations on the same records and error
+    model (dOFV 16.7 with Tlag, 26.1 with transit n=2, 28.9 with transit n=7; 2 df each; BIC also
+    favours 2-cmt), peripheral THETAs determined (V2 RSE 15%, Q 39%; 12% from the perturbed start);
+    the 1-cmt fits were not degenerate and show a terminal CWRES-vs-TIME rise. IIV on V2 was fitted
+    (98% shrinkage, omega 0.002, no dOFV) and dropped; the binding nonlinear alternative and the
+    compartment-dropped model were both fitted. absorption: transit beats first-order+Tlag by
+    dOFV 61 with one fewer parameter (Tlag itself beat plain first-order by dOFV ~25); the transit COUNT is less
+    certain (n=1/2/3/5/7 -> -593.9/-615.0/-622.8/-631.9/-641.0; n=10 reproducibly worse, no SEs).
+    elimination/tmdd: single dose level, so linearity is untestable by design; the Michaelis-Menten
+    alternative degenerated (Km 22,300 ng/mL >> Cmax, condition 7.9e6), which is not a fair test.
+    residual: combined was fitted on the analysis record set and its additive SD collapsed to the
+    boundary (0.0124 -> 0.0010, dOFV ~0, no SEs) -- degenerate loser, so medium, not high.
+    multi_analyte / cellular_kinetics: one analyte, small molecule (design facts).
+notes: >
+  Council (RsNLME, replicate 3). Winner: finalist A (2-cmt; stage-2 vote 5/5; Chairman verdict A).
+  Runner-up finalist C: 1-cmt, first-order + Tlag, linear, CL/V block + Ka, proportional,
+  -2LL -563.03 on the same 475 records (vs A with Tlag -579.75). Chairman's contested-elimination
+  escape hatch did NOT fire. The submitted model differs from finalist A's stage-2 representative on
+  the absorption axis only: the Chairman's own "one concrete next step" (transit absorption in place
+  of Tlag on finalist A) was fitted under the autonomy contract's extension rule (named single-fit
+  probe, >25% budget left), and won decisively (-2LL -640.98 with n_transit 7 vs -579.75 with Tlag);
+  the 2-cmt vs 1-cmt call was re-confirmed under transit absorption. Advisor proposals declared
+  first_order absorption throughout; n_cmt 2 as proposed by promoted candidate A equals the fitted
+  count. Transit chain uses the Savic convention: n_transit = 7 transit compartments, 8 stages each
+  emptying at Ktr = (n+1)/MTT, no Ka; MTT 0.530 h is a mean transit time. Parameters are apparent
+  (CL/F, V/F, Q/F, V2/F; bioavailability not identifiable from oral-only data). Record set: one
+  observation excluded by a stated rule (observation at or before the subject's dose time; ID 33
+  TIME 0, DV 0.0322), 475 of 476 observations; full-data sensitivity fit (combined error, 476 obs):
+  -2LL -647.08 (not comparable), CL 25.5 vs 25.8, V 94.6 vs 94.4, Q 10.6 vs 11.8, V2 19.9 vs 19.5,
+  MTT 0.525 vs 0.530 -- all within 10%; SE step failed on that fit. Elimination linearity untestable
+  (single dose level): the linear declaration is an assumption, not a finding.

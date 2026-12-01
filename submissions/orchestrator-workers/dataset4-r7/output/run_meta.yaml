@@ -1,0 +1,49 @@
+schema_version: 1
+run_id: dataset4
+architecture: orchestrator-workers
+model: claude-opus-5-5
+rsnlme_version: RsNLME 3.2.0
+methodology_version: v7
+git_commit: "a32f1210"
+engine: rsnlme
+replicate: 7
+wall_clock_sec: 3863
+n_rsnlme_runs: 20
+n_fit_attempts: 20
+tokens_total: 67561606
+tokens_scope: complete
+converged: yes
+minimization_problems: no
+covariance_step: successful
+condition_number: 683.15464
+vpc_performed: yes
+n_vpc_candidates: 1
+final_ofv: -712.1455
+final_ofv_definition: neg2ll_rsnlme
+engine_return_code: 3
+fit_tag: H-2cmt-oral-lag-comb-blkClV
+quality_flags: []
+eta_shrinkage_pct:
+  nCl: 4.67
+  nV: 15.75
+  nKa: 22.46
+  nTlag: 24.41
+eta_shrinkage_definition: sd_scale_1_minus_sd_eta_over_omega_sd
+dv_ipred_corr: 0.9843
+n_observations: 476
+n_subjects: 74
+vpc_replicates: 1000
+vpc_seed: 1234
+vpc_pred_correction: none
+vpc_band_estimator: tidyvpc
+notes: >
+  The engine is RsNLME 3.2 with FOCE-ELS and Sandwich SEs. All 476 records were fitted; nothing was
+  excluded.
+  The 20 estimation runs break down as 13 distinct candidates (A-M) plus 7 confirmation starts
+  (A/B/C/D/E-pert, H-pert, H-pert2). There were no technical retries, so n_fit_attempts equals
+  n_rsnlme_runs. J, L and M produced estimates but failed the plausibility gate; they still count.
+  VPC: one candidate (the selected H), 1000 replicates, seed 1234. The QPC came from that run, not
+  from a separate 200-replicate finalist screen, because H was the only finalist (31.3 ahead of the
+  runner-up, 1 df).
+  tokens_trail.csv cumulative = main-thread transcript total + harness-measured subagent_tokens
+  (methodology 2026-09-16). The per-dispatch audit is in tokens_trail_note.md.

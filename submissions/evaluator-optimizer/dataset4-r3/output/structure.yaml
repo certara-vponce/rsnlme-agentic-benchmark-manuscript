@@ -1,0 +1,58 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  n_cmt_per_analyte: ~
+  absorption: transit
+  n_transit: 3
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: medium
+  basis: >
+    n_cmt: 1-cmt (iter2, transit) was fitted and rejected for 2-cmt (iter3) on dOFV -33.8 / 2 df with Q and Vp
+    well determined (RSE 21-31%) and the late CWRES drift (+0.5 at 9 h) eliminated; rated medium, not high,
+    because the losing 1-cmt fit had a refused (non-PD Hessian) sandwich covariance step and sampling ends at
+    9 h. Absorption: first-order + Tlag (iter1) fitted and rejected for the Savic transit chain (dOFV -38 with
+    one fewer parameter, Ka-IIV ~280% CV gone); medium because the Tlag fit also had no SEs and n_transit was
+    fixed at 3 (2/5 not fitted). Residual: on the defect-excluded data the combined model's additive SD
+    estimates to its 0.001 bound (dOFV ~0 vs proportional), so proportional is the supported class; the
+    additive term on full data is carried by a single defective record; medium. Elimination and TMDD: single
+    dose level, so linearity/saturation was untestable by design and never fitted; linear is an assumption
+    (low). multi_analyte / cellular_kinetics: one DVID, oral small molecule; fixed by the data and modality.
+notes: >
+  Evaluator-optimizer loop ended on ACCEPT at iteration 3 of 3 (persistent Evaluator via SendMessage).
+  Iteration 1 (1-cmt, first-order + fixed Tlag, combined error; -2LL -516.02) was REVISEd: no SEs, Ka IIV ~280%
+  CV, early misfit -> transit absorption demanded. Iteration 2 (1-cmt, Savic transit n=3, combined; -2LL -554.23,
+  the runner-up) was REVISEd: late CWRES drift +0.5 at 9 h unchanged and not an error-model artefact -> 2-cmt
+  demanded. Iteration 3 (2-cmt, transit n=3, combined; -2LL -587.99 on all 476 obs, sandwich SEs, cond 338,
+  200-rep QPC 0.299) was ACCEPTed. Per the run rules the submitted fit is the accepted structure
+  re-fitted with one localised data defect excluded: the ID 33 observation timestamped at the oral dose time
+  (TIME=0, DV 0.0322; rule: observations at or before the dose time in a single-dose oral study), 475 obs.
+  On that record set the accepted combined error's additive SD collapses to its 0.001 bound, so the submitted
+  fit uses proportional error (-2LL -592.52, cond 141). Full-data sensitivity (combined, 476 obs): CL 25.65,
+  Vc 87.27, Q 17.68, Vp 26.31, MTT 0.574 -- structural parameters differ by <= 1.7% from the submitted fit.
+  Transit chain uses the Savic convention: n_transit = 3 transit compartments + absorption compartment, all at
+  Ktr = (n+1)/MTT, no separate Ka; MTT is a mean transit time in hours. Accepted limitations named by the
+  Evaluator: observed 95th percentile above the simulated band at 2-4.5 h and individual peaks above ~0.8 ng/mL
+  under-predicted (residual absorption heterogeneity); perturbed starts reported -2LL ~2.4-2.8 lower without
+  SEs, not reproducible from their own estimates (warm re-fits return the reported optimum).

@@ -1,0 +1,37 @@
+# Candidate E (proposer's conditional 2-cmt + MM), fitted under aw-autonomous-execution §2.4:
+# the proposer conditioned it on expected value, not budget/identifiability, and >25% of the
+# fit budget remains. Error domain follows the confirmed C-vs-D comparison (natural proportional,
+# D wins by 12.2 on Jacobian-corrected -2LL), so E is nested with D (+V2, Q; 2 df).
+tag: E-2cmt-iv-linmm-prop
+data: ../dataset2.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.25
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.08, 0.08]
+initial_estimates:
+  tvCl: 0.2
+  tvV: 2.5
+  tvV2: 1.5
+  tvCl2: 0.5
+  tvVmax: 0.04
+  tvKm: 0.2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

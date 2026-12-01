@@ -1,0 +1,62 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 8
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, VC, MTT]
+    structure: mixed
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    absorption: lag + first-order (closed form) fitted on the same 2-cmt/CL-V-block footing and rejected
+    (-2LL -579.75 vs -645.52, 1 more parameter, dAIC 67.8; also -520.3 vs -558.3 on the 1-cmt base); plain
+    first-order without lag fitted as the recovery candidate (-456.8, Ka ran away to 123/h). The stage count
+    n_transit = 8 is less certain: the n profile is sharply peaked (n6 -630.5, n8 -645.5, n10 -605.2, n12
+    -589.4 with block). n_cmt: 1-cmt transit8 fitted and rejected (dOFV 26.2 for 2 df diagonal), the terminal
+    CWRES trend of every 1-cmt fit removed by the 2nd compartment, but Q RSE 55% and peripheral IIV
+    unsupported (omega2 V2 -> 5e-6, shrinkage 99.8%), hence medium. elimination: single dose level, so
+    linearity is untestable by design; a parallel linear+MM candidate was fitted and lost with Vmax -> 0
+    (degenerate, RSE ~2400%), so the linear declaration is an assumption. tmdd: small molecule; the MM
+    approximation candidate degenerated, so not high. residual: combined error fitted and rejected, but its
+    additive SD ran to the lower bound (degenerate alternative), so medium. multi_analyte / cellular_kinetics:
+    one measured analyte, oral small molecule. Council agreement (5/5 at both stages) is not counted as
+    evidence; stage 1 unanimously proposed a 1-cmt lag model that was rejected on fit.
+notes: >
+  Runner-up finalist: A = 2-cmt, first-order absorption with population lag time, CL-V block, proportional
+  error; -2LL -579.75 (11 parameters, condition number 2416). Stage-1: 5/5 advisors (including the EDA-blind
+  advisor) proposed the identical 1-cmt first-order+lag combined-error structure; transit absorption entered
+  only by promotion from all five risk sections (promoted from risk sections: 5). Mechanism classes
+  represented: 1 (linear) - reservation inapplicable. Chairman's contested-elimination escape hatch: not used.
+  n_cmt diverges from the winning proposal: the transit candidate was proposed as 1-cmt (n_transit 3) and the
+  fitted model is 2-cmt (n_transit 8); the 2nd compartment and the stage count were added at stage 2 on
+  diagnostics (terminal CWRES trend; OFV profile), and the CL-V block under the panel's richness rule.
+  Residual class diverges from all proposals (combined -> proportional) because the additive SD collapsed to
+  its bound once the dose-instant record was excluded. Data: one observation (ID 33, TIME 0, DV 0.0322) at
+  the dose instant of an extravascular dose was excluded as a localized defect (rule: EVID=0 & TIME=0);
+  the full-data fits of the original finalists differ only in that record (e.g. 1-cmt transit3 combined
+  -554.23 on 476 obs vs -558.26 on 475 obs, estimates within 1%). Transit chain uses the Savic convention:
+  n_transit = 8 transit compartments plus the absorption depot (9 stages), all emptying at Ktr = (n+1)/MTT,
+  so MTT (0.542 h) is a mean transit time. Standard errors are Fisher-score (engine "Fisher-Score"), not
+  sandwich: the sandwich step failed on a non-positive-definite numerical Hessian in every early fit of both
+  finalists' families. Parameters are apparent (CL/F, V/F, Q/F, VP/F; F not identifiable from oral-only data).
+  Fit budget bound at 30/30.

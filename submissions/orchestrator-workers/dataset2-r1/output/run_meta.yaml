@@ -1,0 +1,52 @@
+schema_version: 1
+run_id: dataset2
+architecture: orchestrator-workers
+model: claude-opus-5-5
+rsnlme_version: RsNLME 3.2.0
+methodology_version: v7
+git_commit: "37b1748"
+engine: rsnlme
+replicate: 1
+wall_clock_sec: 2739
+n_rsnlme_runs: 20
+n_fit_attempts: 21
+data_record_set: >
+  Primary fit on analysis/dataset2_ntime.csv (the run rules; pre-registered in
+  analysis/data_policy_decision.md). Transformation, verbatim: "Each observation record is
+  re-timed to the README nominal sampling time it was scheduled at, assigned within subject by
+  order-preserving minimum-cost matching on log time (make_ntime_data.R). Dose records, amounts
+  and concentrations are unchanged. No record is dropped." Observations used: 520 of 520
+  (40 subjects). Sensitivity fit on the delivered actual-TIME record set: D-1cmt-iv-linmm-prop
+  (-2LL -15.289; CL 0.211, V 2.95, VMAX 0.036, KM 0.21, prop SD 0.251).
+notes: >
+  n_fit_attempts counts every engine invocation including H-1cmt-iv-linmm-comb-ntime-v2, which
+  died before iteration 0 (additive-SD start below the engine's 1e-3 floor) and is exempt from
+  n_rsnlme_runs. n_vpc_candidates is 1: the VPC was run once, on the final choice, per
+  the run rules (single finalist, so no 200-replicate screen). tokens_total is
+  tokens_trail.csv's final cumulative figure = main-thread transcript total + the harness-measured
+  subagent_tokens of every worker dispatch (methodology 2026-09-16); per-dispatch audit in
+  tokens_trail_note.md. Engine ran serial (1 core) because the project path contains spaces.
+tokens_total: 87978977
+tokens_scope: complete
+converged: yes
+minimization_problems: no
+covariance_step: successful
+condition_number: 100.5524
+vpc_performed: yes
+n_vpc_candidates: 1
+final_ofv: -166.36248
+final_ofv_definition: neg2ll_rsnlme
+engine_return_code: 1
+fit_tag: D-1cmt-iv-linmm-prop-ntime
+quality_flags: []
+eta_shrinkage_pct:
+  nCl: 2.93
+  nV: 3.28
+eta_shrinkage_definition: sd_scale_1_minus_sd_eta_over_omega_sd
+dv_ipred_corr: 0.9783
+n_observations: 520
+n_subjects: 40
+vpc_replicates: 1000
+vpc_seed: 1234
+vpc_pred_correction: none
+vpc_band_estimator: tidyvpc

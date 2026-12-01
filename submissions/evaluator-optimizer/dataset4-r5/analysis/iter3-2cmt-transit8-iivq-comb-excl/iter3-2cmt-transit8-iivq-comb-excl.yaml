@@ -1,0 +1,35 @@
+tag: iter3-2cmt-transit8-iivq-comb-excl
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 8
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.019
+  prop_cv: 0.16
+iiv:
+  params: [Cl, V, Cl2, MeanDelayTime]
+  block: false
+  values: [0.104, 0.13, 0.2, 0.434]
+initial_estimates:
+  tvCl: 25.41
+  tvV: 94.65
+  tvCl2: 13.71
+  tvV2: 22.16
+  tvMeanDelayTime: 0.549
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

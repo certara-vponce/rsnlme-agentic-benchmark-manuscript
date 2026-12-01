@@ -1,0 +1,4 @@
+letter,borda_sum,borda_mean,n_reviewers,mechanism_class,firsts,lasts,advanced,advanced_reason
+B,8,2.00,4,saturable_elimination,4,0,true,top_score
+C,3,1.50,2,linear_elimination,1,1,true,top_score
+A,4,1.00,4,linear_elimination,0,4,false,

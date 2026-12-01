@@ -1,0 +1,56 @@
+schema_version: 1
+run_id: dataset2
+modality: monoclonal_antibody_iv
+archetype: PK_1cmt_tmdd_full
+seed: 42
+time_unit: day
+n_subj: 40
+source_model_file: nlmixr2lib/inst/modeldb/pharmacokinetics/PK_1cmt_tmdd_full.R
+structure:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: mixed
+  tmdd:
+    present: yes
+    approximation: full
+  multi_analyte:
+    present: no
+    analytes: []
+  cellular_kinetics:
+    present: no
+  iiv:
+    terms:
+    - CL
+    - VC
+    structure: diagonal
+  residual:
+    model: proportional
+fixed_effects_natural:
+  cl: 0.2
+  vc: 3.0
+  t0: 0.1
+  kdeg: 0.1
+  kint: 1.0
+  kon: 1.0
+  koff: 0.1
+fixed_effects_log_scale:
+  lcl: -1.6094379
+  lvc: 1.0986123
+  lT0: -2.3025851
+  lkdeg: -2.3025851
+  lkint: 0.0
+  lkon: 0.0
+  lkoff: -2.3025851
+  propSd: 0.2
+omega_diagonal:
+  etalcl: 0.09
+  etalvc: 0.09
+omega_blocks: []
+residual_model:
+  Cc: prop(propSd)
+residual_registry_override:
+  prop_cv: 0.2
+  add_sd: ~
+  pd_add_sd_frac: ~
+generated_at: 2026-07-16T18:15:09+0200

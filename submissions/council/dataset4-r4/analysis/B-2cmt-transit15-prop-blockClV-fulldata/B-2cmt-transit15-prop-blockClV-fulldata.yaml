@@ -1,0 +1,36 @@
+# §2.6 sensitivity: winner on the FULL record set (includes ID 33 TIME=0 obs; predicted 0 under proportional error)
+tag: B-2cmt-transit15-prop-blockClV-fulldata
+# panel §1b/§6.2c: rich dataset (74 subj, median 7 obs, 2-cmt) -> CL+V OMEGA block must be fitted and compared.
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 15
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.177
+initial_estimates:
+  tvCl: 24.6
+  tvV: 100.8
+  tvV2: 21.1
+  tvCl2: 7.7
+  tvMeanDelayTime: 0.48
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block_params: [Cl, V]
+  values: [0.100, 0.109, 0.449]

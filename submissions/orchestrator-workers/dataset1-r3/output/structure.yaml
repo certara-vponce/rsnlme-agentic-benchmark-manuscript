@@ -1,0 +1,56 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: medium
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: medium
+  basis: >
+    Elimination/tmdd: a parallel linear+MM candidate (C) was fitted, confirmed at its optimum from two
+    starts, and clears the nested chi2 only marginally (dOFV 6.45 vs 5.99, 2 df, boundary null) with
+    Vmax/Km ill-determined (RSE 60%/70%, corr 0.87) on a single-dose-level design; AIC favours C, BIC
+    favours linear, QPC indistinguishable (0.170 vs 0.152) - suggested, not established, so medium.
+    n_cmt: the only 2-cmt fit (B) was degenerate (V2 0.015 L, Q RSE 737%, cond 7970), so its rejection
+    cannot support high; EDA shows no distribution phase. Absorption: IV bolus into central is a design
+    fact (README), but no absorption alternative was fitted, so not high. Residual class: LTBS (same
+    class, log domain) was 32 points worse after Jacobian correction and both combined-error fits
+    collapsed the additive SD to its bound (degenerate alternatives) - medium. multi_analyte and
+    cellular_kinetics: single analyte, monotone small-molecule profile by design.
+notes: >
+  Orchestrator-workers, RsNLME (FOCE-ELS, Sandwich SE), replicate 3. Selected A-1cmt-iv-prop
+  (-2LL 1232.365, 5 params). Runner-up C-1cmt-iv-lmm-prop (parallel linear + Michaelis-Menten,
+  -2LL 1225.913, 7 params; AIC 1239.91 vs 1242.36, BIC 1270.61 vs 1264.29), declined on the panel's
+  identifiability rule (added parameters ill-determined, gain ~3.2 per parameter, A better conditioned)
+  with a saturable mechanism suggested but not established. Other candidates: B-2cmt-iv-prop-blk
+  -2LL 1229.419 (peripheral compartment collapsed; equals G); G-1cmt-iv-prop-blk -2LL 1229.419
+  (Cl-V covariance, dOFV 2.95 / 1 df, not retained); D-1cmt-iv-logadd -2LL 154.188 on the log domain,
+  1264.709 after Jacobian correction (32.3 worse than A). EXCLUDED - usable: no (additive SD at bound,
+  no standard errors): E-1cmt-iv-comb (-2LL 1232.394) and F-1cmt-iv-lmm-comb (-2LL 1225.919).
+  Unresolved flags on the winner: VPC median under-predicted 4-12 h TAD (outside the band in the 8-12 h
+  bin; shared by C, so not repaired by the MM term); trough over-prediction at DV < 0.3 mg/L (mean CWRES
+  -0.59, n=42, weak T4); CL IIV 28% CV (borderline T5). Untested assumptions (step-4a review): time-
+  invariant CL / no inter-occasion variability (not expressible in the spec), and the exact null
+  distribution of the linear-vs-MM LRT. Proposal and fitted model agree on n_cmt, elimination and
+  residual (read off control/A-1cmt-iv-prop.pml).

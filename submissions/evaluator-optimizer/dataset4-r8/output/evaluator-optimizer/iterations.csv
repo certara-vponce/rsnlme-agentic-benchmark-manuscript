@@ -1,0 +1,7 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt first-order linear, IIV Cl/V/Ka, combined",iter1-1cmt-oral-comb,-489.586,yes (usable),203,none,none (max 28.6% Ka),REVISE
+2,"2-cmt first-order linear, IIV Cl/V/V2/Ka, combined",iter2-2cmt-oral-comb,-511.630,converged but unusable (no SEs),NA,no SEs,V2 99.7% (boundary),REVISE
+2,"co-fit: 2-cmt with IIV on Q instead of V2",iter2-2cmt-oral-comb-iivq,-511.635,converged but unusable (no SEs),NA,no SEs,none,REVISE
+2,"co-fit: 1-cmt + Tlag",iter2-1cmt-oral-tlag-comb,-516.019,converged but unusable (no SEs),NA,no SEs,none (Ka IIV 280% CV),REVISE
+3,"1-cmt first-order Michaelis-Menten, IIV Vmax/V/Ka, combined",iter3-1cmt-oral-mm-comb,-489.584,yes (usable),2341028,none (Km 10529 ng/mL degenerate),none,ACCEPT (not selected; failed rule 2)
+3,"co-fit T1: 2-cmt first-order linear, IIV Cl/V/Ka, combined",iter3-2cmt-oral-comb-nopiiv,-511.630,yes (usable),358,none,none (max 28.7% V),ACCEPT (selected)

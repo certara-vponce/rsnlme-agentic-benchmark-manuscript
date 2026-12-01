@@ -1,0 +1,5 @@
+letter,persona,structure_summary,rationale_excerpt
+A,mechanistic-advocate,"1-cmt FO + Tlag, linear, combined, diag IIV CL/V/KA","Lag reads the delayed-onset minority (CHF gut congestion); closed form"
+B,promoted (risk sections 5/5),"2-cmt FO, linear, combined, diag IIV CL/V/KA","Distribution phase may sit under the absorption limb; untested by any proposal"
+C,naive-fitter,"1-cmt FO, linear, proportional, diag IIV CL/V/KA","Standard default for single oral dose; combined error as fallback"
+D,minimalist; diagnostics-skeptic; pragmatist,"1-cmt FO, linear, combined, diag IIV CL/V/KA","Mono-exponential decline in ~90%; delay and periphery must earn their place"

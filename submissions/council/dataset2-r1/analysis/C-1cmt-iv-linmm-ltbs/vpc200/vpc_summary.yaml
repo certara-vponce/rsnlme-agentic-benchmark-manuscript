@@ -1,0 +1,61 @@
+tag: C-1cmt-iv-linmm-ltbs
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-07T10:50:29-0800
+elapsed_sec: 14.3
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 13
+xvar: TIME
+prepared_data: vpc/C-1cmt-iv-linmm-ltbs_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 1
+  p50: 1
+  p95: 1
+observation_var: CObs
+n_subjects: 40
+n_observations: 520
+fit_source: fitmodel_C-1cmt-iv-linmm-ltbs_20261107_104350.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 0.2107329
+    tvVmax: 0.0362376
+    tvKm: 0.1978327
+    tvV: 2.9675427
+  residual_sd: 0.2539391
+  omega_diag:
+    nCl: 0.0708781
+    nV: 0.0790353
+    nVmax: 0.155648
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_C-1cmt-iv-linmm-ltbs_overall_npc.csv
+  plot: vpc_C-1cmt-iv-linmm-ltbs_overall_npc.png

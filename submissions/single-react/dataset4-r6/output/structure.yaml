@@ -1,0 +1,52 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  n_cmt_per_analyte: ~
+  absorption: transit
+  n_transit: 8
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: low
+  basis: >
+    absorption: Savic transit beat first-order by 64.5 (1-cmt) and 106.3 (2-cmt) -2LL at equal
+    parameter count, and first-order+tlag (unusable, 102 worse); chain length n is flat between
+    6 and 10 (within 5.6 points). n_cmt: 2-cmt vs best 1-cmt dLL 17.8 on 2 df (8.9/parameter),
+    removes a terminal-phase CWRES trend present in every 1-cmt fit, peripheral THETAs well
+    determined (RSE 21%/13%) but IIV on V2 collapsed (99.9% shrinkage). elimination: single dose
+    level -> linearity untestable by design; the linear+MM fit was degenerate (Vmax at 0, no SEs).
+    tmdd: small molecule, saturable path collapsed to zero, but that fit was degenerate.
+    residual: combined was used on every candidate (TIME-0 observation makes pure proportional
+    infeasible), so no alternative error class was fitted.
+notes: >
+  Final model T-2cmt-transit8-comb (RsNLME 3.2, FOCE-ELS): 2-compartment linear disposition with a
+  Savic transit-chain absorption, n_transit = 8 transit compartments, all stages emptying at
+  Ktr = (n+1)/MTT, so MTT (0.525 h) is the mean transit time; no Ka. Dose into the chain head
+  (depot). Runner-up G-2cmt-transit6-comb (n = 6), -2LL -615.55 vs -617.93 (QPC 0.268 vs 0.266);
+  best 1-cmt H-1cmt-transit10-comb -600.13. Combined residual error on the natural scale
+  (additive SD 0.017 ng/mL + proportional 17%), required by one observation at TIME 0 (ID 33).
+  A correlated CL-V IIV block improved -2LL by 14.5-23 in two fits but neither produced a
+  positive-definite Hessian (no SEs) and the two optima disagreed, so the diagonal model was
+  submitted. IIV on the peripheral volume was not supported (variance -> 0). Parallel linear +
+  Michaelis-Menten elimination was fitted (required by the coverage rule) and collapsed to
+  linear (Vmax -> 0). Covariates: none in the dataset. 21 of 30 estimation runs used.

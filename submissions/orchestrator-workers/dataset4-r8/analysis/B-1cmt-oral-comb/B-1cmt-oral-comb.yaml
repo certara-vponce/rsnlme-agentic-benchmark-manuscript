@@ -1,0 +1,31 @@
+tag: B-1cmt-oral-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.01
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.1, 0.1, 0.5]
+initial_estimates:
+  tvKa: 1.5
+  tvV: 115
+  tvCl: 28
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

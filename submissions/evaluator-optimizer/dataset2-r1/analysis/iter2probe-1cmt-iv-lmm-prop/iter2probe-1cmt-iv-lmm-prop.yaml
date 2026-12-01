@@ -1,0 +1,32 @@
+tag: iter2probe-1cmt-iv-lmm-prop
+data: ../dataset2.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.26
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.08, 0.075]
+initial_estimates:
+  tvCl: 0.21
+  tvV: 3.0
+  tvVmax: 0.04
+  tvKm: 0.22
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

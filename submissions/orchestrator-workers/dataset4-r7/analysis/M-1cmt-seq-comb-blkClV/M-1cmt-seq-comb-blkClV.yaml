@@ -1,0 +1,33 @@
+tag: M-1cmt-seq-comb-blkClV
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: sequential
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.01
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, Ka, DurZero]
+  block_params: [Cl, V]
+  values: [0.09, 0.09, 0.4, 0.3]
+initial_estimates:
+  tvCl: 26
+  tvV: 110
+  tvKa: 3
+  tvDurZero: 0.5
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

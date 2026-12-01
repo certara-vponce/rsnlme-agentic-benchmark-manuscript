@@ -1,0 +1,387 @@
+---
+title: "Population PK Fit Report"
+subtitle: "dataset4 (replicate 3, RsNLME) / base-2cmt-transit3-prop-blkclv-excl"
+author: "single-react"
+date: "Generated: `r format(Sys.time(), '%d %B, %Y')`"
+output:
+  html_document:
+    code_folding: hide
+    df_print: paged
+    number_sections: yes
+    self_contained: yes
+    theme: united
+    toc: yes
+    toc_depth: 3
+    toc_float:
+      collapsed: yes
+editor_options:
+  chunk_output_type: console
+---
+
+```{r certara-logo, echo=FALSE, results='asis'}
+# Adjust the relative path depth to reach the project-root lib/ directory.
+# From submissions/<architecture>/<run-id>/output/, lib/ is four levels up: ../../../../lib/
+lib_prefix <- "../../../../lib"
+htmltools::img(
+  src   = knitr::image_uri(file.path(lib_prefix, "certara.png")),
+  alt   = "logo",
+  style = "position:fixed; top:0; right:0; padding:10px; width:300px;"
+)
+cat(
+  "<style>",
+  paste(readLines(file.path(lib_prefix, "EDA_defaults.css")), collapse = "\n"),
+  "</style>",
+  sep = "\n"
+)
+```
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo       = TRUE,
+  warning    = FALSE,
+  message    = FALSE,
+  comment    = NA,
+  fig.width  = 10,
+  fig.asp    = 0.75,
+  dpi        = 300,
+  dev        = "ragg_png"
+)
+
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(ggplot2)
+  library(ggcertara)
+  library(yaml)
+})
+theme_set(theme_certara())
+
+# GOF/CWRES/ETA plotting lives in the shared scripts (one implementation, used
+# here and by the pre-decision renderer every architecture calls during
+# fitting) -- see submissions/scripts/nm_diagnostic_plots.R.
+# From submissions/<arch>/<run-id>/output/, submissions/ is three levels up.
+scripts_prefix <- "../../../scripts"
+source(file.path(scripts_prefix, "nm_diagnostic_plots.R"))
+
+# ---- Paths (set to control/ relative to this Rmd) ----
+ctl_dir  <- "control"
+out_dir  <- "."   # structure.yaml, parameters.csv, run_meta.yaml are beside this Rmd
+
+# ---- Load metadata ----
+meta     <- yaml::read_yaml(file.path(out_dir, "run_meta.yaml"))
+struct   <- yaml::read_yaml(file.path(out_dir, "structure.yaml"))
+params   <- read.csv(file.path(out_dir, "parameters.csv"), stringsAsFactors = FALSE)
+
+run_id   <- meta$run_id
+arch     <- meta$architecture
+
+# ---- Engine ----
+engine_label <- "RsNLME/NLME"
+source(file.path(scripts_prefix, "rsnlme_diagnostic_tables.R"))
+
+# The objective-function label: the NLME -2LL includes the N*log(2*pi) constant.
+ofv_label <- "Final -2LL"
+```
+
+:::datainfo
+**Run ID:** `r run_id`  |  **Architecture:** `r arch`  |  **Model:** `r if (!is.null(meta$model)) meta$model else "unknown"`  |  **Converged:** `r meta$converged`
+**`r ofv_label`:** `r if (!is.null(meta$final_ofv)) round(meta$final_ofv, 2) else "NA"`  |  **`r engine_label` runs:** `r meta$n_rsnlme_runs`
+:::
+
+---
+
+# Run provenance
+
+:::summary
+Blinded dataset4 bundle (moxonidine, single 100 ug oral dose, 74 CHF patients, 476 concentrations over 0-9 h, no covariates, no BLQ), fitted on RsNLME 3.2 (FOCE-ELS, sandwich SE) within a 30-fit budget (all 30 used). Selected: a two-compartment linear model with Savic transit absorption (3 transit compartments, MTT 0.58 h), proportional residual error, and IIV on CL, V and MTT with a CL-V covariance block. Transit absorption beat first-order by 64-71 -2LL points at equal parameter count. The second compartment beat one compartment by 26-31 points (2 df) at every transit count tested and removed a late-time CWRES trend. A parallel linear + Michaelis-Menten candidate found no saturable signal (elimination linearity is untestable from a single dose level). One observation recorded at the dose instant (ID 33, TIME 0) was excluded by a stated defect rule; the full-data fit differs by under 1.2% on every parameter. Higher transit counts (n = 4-7) lowered -2LL further, but no two-compartment fit with n >= 4 gave a positive-definite Hessian, so none was usable; Q and VP are the parameters most conditional on that choice. The runner-up was a one-compartment model with 7 transit compartments (better AIC/BIC, but a named systematic CWRES trend). See analysis/EXPLORE.md.
+:::
+
+```{r provenance-table, results='asis'}
+# The model file is the .pml in control/.
+model_file <- basename(list.files(ctl_dir, pattern = "\\.pml$")[1])
+
+prov <- data.frame(
+  Field = c("Run ID", "Architecture", "Engine", "Model", "Dataset", "Final model",
+            "Converged", ofv_label, "Condition number",
+            paste(engine_label, "runs"), "Wall clock (s)"),
+  Value = c(
+    meta$run_id, meta$architecture,
+    paste(engine_label,
+          if (!is.null(meta$rsnlme_version)) meta$rsnlme_version else ""),
+    if (!is.null(meta$model)) meta$model else "unknown",
+    paste0("datasets/", meta$run_id, "/input/"),
+    if (is.na(model_file)) "NA" else model_file,
+    as.character(meta$converged),
+    if (!is.null(meta$final_ofv)) round(meta$final_ofv, 2) else "NA",
+    if (!is.null(meta$condition_number)) meta$condition_number else "NA",
+    meta$n_rsnlme_runs,
+    meta$wall_clock_sec
+  ),
+  stringsAsFactors = FALSE
+)
+knitr::kable(prov, caption = "Run summary")
+```
+
+---
+
+```{r council-deliberation, results='asis', echo=FALSE}
+# Additive, non-contractual section — only rendered for architectures that write
+# output/council/ (e.g. the "council" voting architecture). Absent for single-react and any
+# other architecture that never produces this folder; score_submission.R never reads it.
+# The whole section (heading included) is generated here via cat() so that nothing — not even
+# an empty heading or callout div — renders when output/council/ doesn't exist.
+has_council <- dir.exists(file.path(out_dir, "council"))
+
+if (has_council) {
+  cat("# Council deliberation\n\n")
+
+  candidates  <- read.csv(file.path(out_dir, "council", "candidates.csv"), stringsAsFactors = FALSE)
+  scoreboard  <- read.csv(file.path(out_dir, "council", "stage1_scoreboard.csv"), stringsAsFactors = FALSE)
+  diagnostics <- read.csv(file.path(out_dir, "council", "stage2_diagnostics.csv"), stringsAsFactors = FALSE)
+  votes       <- read.csv(file.path(out_dir, "council", "stage2_votes.csv"), stringsAsFactors = FALSE)
+  verdict_text <- paste(readLines(file.path(out_dir, "council", "verdict.md")), collapse = "\n")
+
+  cat("## Stage 1 — independent proposals (blind to each other)\n\n")
+  print(knitr::kable(candidates, caption = "Five advisor proposals, de-anonymized"))
+
+  cat("\n\n## Stage 1 — peer review and narrowing\n\n")
+  print(knitr::kable(scoreboard, caption = paste("Borda scoreboard (mean per reviewer).",
+                                                 "Two finalists advance; the second slot is reserved",
+                                                 "for a different mechanism class where one exists.")))
+
+  cat("\n\n## Stage 2 — fit-informed review of the two finalists\n\n")
+  print(knitr::kable(diagnostics, caption = "Fit diagnostics for both finalists"))
+  print(knitr::kable(votes, caption = "Stage-2 vote tally (advisory to the Chairman)"))
+
+  naive_row <- candidates[grepl("Naive Fitter", candidates$persona, ignore.case = TRUE), ]
+  if (nrow(naive_row) > 0) {
+    cat(sprintf(
+      "\n\n*Naive Fitter note: this persona never saw the shared EDA notes (deliberate EDA-blindness). Its proposal was candidate %s.*\n",
+      naive_row$letter[1]
+    ))
+  }
+
+  cat("\n\n::: summary\n**Chairman's verdict**\n\n")
+  cat(verdict_text)
+  cat("\n:::\n\n---\n")
+}
+```
+
+```{r orchestrator-workers-decomposition, results='asis', echo=FALSE}
+# Additive, non-contractual section — only rendered for the orchestrator-workers architecture
+# (writes output/orchestrator-workers/). Absent for single-react/council/evaluator-optimizer;
+# score_submission.R never reads it. Generated via cat() so nothing renders when the folder
+# doesn't exist, same pattern as the council section above.
+has_ow <- dir.exists(file.path(out_dir, "orchestrator-workers"))
+
+if (has_ow) {
+  cat("# Orchestrator-workers decomposition\n\n")
+
+  ow_candidates  <- read.csv(file.path(out_dir, "orchestrator-workers", "candidates.csv"), stringsAsFactors = FALSE)
+  ow_diagnostics <- read.csv(file.path(out_dir, "orchestrator-workers", "diagnostics.csv"), stringsAsFactors = FALSE)
+  ow_synthesis   <- paste(readLines(file.path(out_dir, "orchestrator-workers", "synthesis.md")), collapse = "\n")
+
+  cat("## Structure-proposer candidates\n\n")
+  print(knitr::kable(ow_candidates, caption = "Candidates proposed by the structure-proposer worker"))
+
+  cat("\n\n## Fitter + diagnostics — parallel per-candidate results\n\n")
+  print(knitr::kable(ow_diagnostics, caption = "Fit diagnostics, one row per candidate, fitted in parallel"))
+
+  cat("\n\n::: summary\n**Coordinator synthesis**\n\n")
+  cat(ow_synthesis)
+  cat("\n:::\n\n")
+
+  cat(
+    "*Unlike council/evaluator-optimizer, the EDA, fitter, and diagnostics workers in this ",
+    "architecture had real tool access and executed their own subtask directly (rather than ",
+    "reasoning over text pasted by the coordinator).*\n\n---\n",
+    sep = ""
+  )
+}
+```
+
+```{r evaluator-optimizer-loop, results='asis', echo=FALSE}
+# Additive, non-contractual section — only rendered for the evaluator-optimizer architecture
+# (writes output/evaluator-optimizer/). Absent for single-react/council/orchestrator-workers;
+# score_submission.R never reads it. Generated via cat() so nothing renders when the folder
+# doesn't exist, same pattern as the council and orchestrator-workers sections above.
+has_eo <- dir.exists(file.path(out_dir, "evaluator-optimizer"))
+
+if (has_eo) {
+  cat("# Evaluator-optimizer loop\n\n")
+
+  eo_iters   <- read.csv(file.path(out_dir, "evaluator-optimizer", "iterations.csv"), stringsAsFactors = FALSE)
+  eo_trace   <- paste(readLines(file.path(out_dir, "evaluator-optimizer", "accept_trace.md")), collapse = "\n")
+  eo_critiq  <- paste(readLines(file.path(out_dir, "evaluator-optimizer", "critiques.md")), collapse = "\n")
+
+  cat("## Iterations — proposal, fit, and verdict\n\n")
+  print(knitr::kable(eo_iters, caption = "One row per iteration: proposed structure, fit diagnostics, and the Evaluator's ACCEPT/REVISE verdict"))
+
+  cat("\n\n::: datainfo\n**Loop termination & persistence mechanism**\n\n")
+  cat(eo_trace)
+  cat("\n:::\n\n")
+
+  cat("## Evaluator critiques (per iteration)\n\n")
+  cat(eo_critiq)
+
+  cat(
+    "\n\n*The Evaluator persists across iterations (fresh Generator each time); it may demand a ",
+    "different mechanism, not just flag diagnostics. An axis raised in critique but never fit-tested ",
+    "is rated `low` in `structure.yaml:confidence`.*\n\n---\n",
+    sep = ""
+  )
+}
+```
+
+# Declared structure
+
+```{r structure-table, results='asis'}
+s <- struct$model
+
+# Optional/absent fields must still occupy a row, or every later row shifts up.
+or_dash <- function(x) if (is.null(x) || length(x) == 0) "—" else paste(x, collapse = ", ")
+fmt_map <- function(x) {
+  if (is.null(x) || length(x) == 0) return("—")
+  paste(sprintf("%s: %s", names(x), unlist(x)), collapse = ", ")
+}
+
+# n_cmt counts the dosed parent species' disposition compartments; the per-analyte
+# map appears only when the species differ. residual.domain is declared, not scored.
+struct_tbl <- data.frame(
+  Field = c("n_cmt", "n_cmt_per_analyte", "absorption", "elimination", "n_transit",
+            "tmdd.present", "multi_analyte.present", "cellular_kinetics.present",
+            "iiv.structure", "iiv.terms", "residual.model", "residual.domain"),
+  Value = c(
+    or_dash(s$n_cmt),
+    fmt_map(s$n_cmt_per_analyte),
+    or_dash(s$absorption), or_dash(s$elimination), or_dash(s$n_transit),
+    or_dash(s$tmdd$present), or_dash(s$multi_analyte$present),
+    or_dash(s$cellular_kinetics$present),
+    or_dash(s$iiv$structure), or_dash(s$iiv$terms),
+    or_dash(s$residual$model), or_dash(s$residual$domain)
+  ),
+  stringsAsFactors = FALSE
+)
+knitr::kable(struct_tbl, caption = "Declared structural model (structure.yaml)")
+```
+
+---
+
+# Parameter estimates
+
+```{r param-table, results='asis'}
+# scale says which scale each estimate is on; a row that is not natural or log is
+# not scored, so it is shown rather than dropped.
+param_cols <- c("param_type", "index", "name", "scale",
+                "estimate", "se", "rse_pct", "fixed")
+knitr::kable(
+  params[, intersect(param_cols, names(params))],
+  digits = 4,
+  caption = "Fixed-effect / random-effect / residual estimates and RSE from theta.csv + omega.csv."
+)
+```
+
+:::datainfo
+RSE > 30% on any THETA is flagged as a concern; RSE > 50% on OMEGA as over-parameterisation risk.
+
+`scale` is `natural` or `log` on every row. Any other value means that parameter was not scored at
+all — check it before reading the recovery result.
+:::
+
+---
+
+# Goodness-of-fit diagnostics
+
+```{r load-tab}
+# `tab` and the named `eta_shrinkage` vector come from residuals.csv, Eta.csv and omega.csv.
+# See rsnlme_diagnostic_tables.R for which file supplies which column, and for why the
+# SD-scale shrinkage is canonical.
+tab <- read_rsnlme_tab(ctl_dir)
+eta_shrinkage <- read_rsnlme_eta_shrinkage(ctl_dir)
+tab_obs <- if (!is.null(tab) && "MDV" %in% names(tab)) tab[tab$MDV == 0, ] else tab
+
+no_tab_msg <- "residuals.csv / Eta.csv not found in control/ - skip this panel.\n"
+```
+
+## DV vs PRED and IPRED
+
+```{r gof-dv-pred, fig.asp=0.5}
+g <- if (!is.null(tab_obs)) plot_gof(tab_obs) else NULL
+if (!is.null(g)) print(g) else cat(no_tab_msg)
+```
+
+## CWRES vs TIME and PRED
+
+```{r gof-cwres, fig.asp=0.5}
+g <- if (!is.null(tab_obs)) plot_cwres(tab_obs) else NULL
+if (!is.null(g)) print(g) else cat(no_tab_msg)
+```
+
+## ETA distributions / shrinkage
+
+```{r gof-eta, fig.asp=0.5}
+p <- if (!is.null(tab_obs)) plot_eta_panel(tab_obs, eta_shrinkage) else NULL
+if (!is.null(p)) print(p) else cat(no_tab_msg)
+```
+
+:::datainfo
+An ETA whose facet reads "(shrinkage: n/a)" had no shrinkage value to annotate it —
+that is a missing-data caveat, not zero shrinkage. Shrinkage > 30% means the histogram mostly shows
+the prior, not the data.
+:::
+
+---
+
+```{r vpc-section, results='asis', echo=FALSE}
+# Additive, non-contractual section -- mirrors CONTRACT-v1.md §3.4's reserved "VPC if produced"
+# slot (right after GOF, before convergence notes). Only rendered when a VPC has been promoted at
+# least one PNG into output/vpc/; absent (not even the heading) otherwise -- same cat()-gated
+# pattern as the council/orchestrator-workers/evaluator-optimizer sections above.
+vpc_dir <- file.path(out_dir, "vpc")
+vpc_pngs <- if (dir.exists(vpc_dir)) sort(list.files(vpc_dir, pattern = "\\.png$")) else character(0)
+
+if (length(vpc_pngs) > 0) {
+  cat("# Visual predictive check\n\n")
+
+  manifest_path <- file.path(vpc_dir, "manifest.csv")
+  manifest <- if (file.exists(manifest_path)) {
+    read.csv(manifest_path, stringsAsFactors = FALSE)
+  } else {
+    NULL
+  }
+
+  for (png in vpc_pngs) {
+    caption <- if (!is.null(manifest) && "file" %in% names(manifest) && png %in% manifest$file) {
+      manifest$caption[match(png, manifest$file)]
+    } else {
+      png
+    }
+    cat(sprintf("\n\n**%s**\n\n", caption))
+    # Emit markdown directly, not print(knitr::include_graphics()). include_graphics
+    # returns a knit_image_paths object that only renders as an image when knitr's
+    # knit_print handles it as a chunk's last value; print() inside results='asis'
+    # dispatches to print.default and dumps the path and class attributes as text.
+    cat(sprintf("![%s](%s)\n\n", gsub("[][]", "", caption), file.path("vpc", png)))
+  }
+
+  cat("\n\n---\n")
+}
+```
+
+# Convergence notes
+
+:::guidance
+Converged (engine return code 3, a successful convergence) and passed the plausibility gate. Sandwich covariance step successful, condition number 86. All THETA RSEs at or below 16% (Q 15.8%, VP 11.7%); OMEGA RSEs 14-21%. ETA shrinkage (SD scale): CL 4.7%, V 12.6%, MTT 16.2%, all below 30%. Same optimum from a perturbed start (-2LL -622.099 vs -622.100), where Q's sandwich RSE reads 30%, so the peripheral clearance is the least precisely located parameter. CWRES: 0.2% beyond +/-4; max |loess| 0.13 vs TIME and 0.30 vs PRED. 1000-replicate VPC: observed median inside the simulated CI in every bin (cov_p50 1.00), observed 95th percentile above its band in one post-peak bin (cov_p95 0.83); QPC 0.174.
+:::
+
+---
+
+# Session info
+
+```{r session-info}
+git_commit <- tryCatch(system("git rev-parse --short HEAD", intern = TRUE),
+                       error = function(e) "unknown")
+cat(sprintf("Git commit: %s  |  Rendered: %s\n",
+            git_commit, format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z")))
+sessionInfo()
+```

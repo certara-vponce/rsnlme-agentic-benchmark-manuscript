@@ -1,0 +1,11 @@
+letter,tag,ofv,converged,usable,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,A-1cmt-iv-prop,1232.365,yes,yes,13.1,none,none (max 3.6%),"CWRES 0% beyond +/-4; no CWRES-PRED trend; mild log-concave day-1 IWRES (+0.3..+0.47 at 2-24 h); DV<0.5 median CWRES -0.48 (selection-biased)","0.170 (pen_interval), cov_p50 1.00",selected
+B,B-2cmt-iv-prop,1232.364,yes,no,NA,no SEs,none,not assessed (degenerate),NOT RUN,EXCLUDED - usable: no (V2 at boundary; covariance refused)
+C,C-1cmt-iv-logadd,154.188 (log; 1264.709 corrected),yes,yes,13.4,none,none (max 3.8%),"CWRES 0.2% beyond +/-4 (ID 8 at 4 h); IWRES +0.45 at 2-8 h; DV<0.5 median CWRES -0.42",NOT RUN,ranked (32.3 worse after Jacobian)
+D,D-1cmt-iv-linmm-prop,1225.913,yes,yes,17.6,"Vmax 79%, Km 106% (pert 50/53%); corr 0.93",none (max 3.8%),"CWRES 0% beyond +/-4; IWRES +0.26..+0.33 at 2-12 h; DV<0.5 median CWRES -0.35","0.152 (pen_interval), cov_p50 1.00",runner-up
+E,E-1cmt-iv-comb,1232.375,yes,no,NA,no SEs,none,not assessed,NOT RUN,EXCLUDED - usable: no (additive SD at boundary)
+F,F-1cmt-iv-prop-blkClV,1229.419,yes,yes,13.1,cov RSE 49.7%,none,"CWRES 0% beyond +/-4; corr(Cl,V) -0.285",NOT RUN,ranked (dOFV 2.95 / 1 df n.s.)
+G,G-2cmt-iv-prop-fastQ,1232.364,yes,no,NA,no SEs,none,not assessed (degenerate),NOT RUN,EXCLUDED - usable: no (V2 at boundary)
+H,H-1cmt-iv-linmm-logadd,148.672 (log; 1259.193 corrected),yes,yes,18.8,"Vmax 70%, Km 86%; corr 0.90",none,"CWRES 0.2% beyond +/-4",NOT RUN,ranked (vs C dOFV 5.52 / 2 df n.s.)
+I,I-1cmt-iv-comb-add01,1232.403,yes,no,NA,no SEs,none,not assessed,NOT RUN,EXCLUDED - usable: no (additive SD at boundary)
+J,J-1cmt-iv-prop-blkClV-pert,1229.419,yes,yes,13.1,cov RSE 49.6%,none,CWRES 0% beyond +/-4,NOT RUN,confirmation of F

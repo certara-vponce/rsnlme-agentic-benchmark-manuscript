@@ -1,0 +1,32 @@
+tag: M-1cmt-fo-linmm-prop
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.25
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.09, 0.065, 1.0]
+initial_estimates:
+  tvCl: 15
+  tvV: 100
+  tvKa: 2.7
+  tvVmax: 5.4
+  tvKm: 0.45
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

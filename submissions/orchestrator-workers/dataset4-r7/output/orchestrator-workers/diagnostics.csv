@@ -1,0 +1,14 @@
+letter,tag,ofv,converged,usable,n_params,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,A-1cmt-oral-comb,-489.58,yes,yes,8,204,none,none,"CWRES 0% >|4|; low-PRED +0.20; delayed-onset IWRES -2.6 to -3.9; omega Ka 1.04 (T3)",NOT RUN,ranked
+B,B-1cmt-oral-lag-comb,-612.26,yes,yes,10,300,none,"Ka 35.7%","CWRES-vs-PRED tilt +0.85 to -0.55; 4-9 h +0.34; omega Ka 1.74 (T3)",NOT RUN,ranked
+C,C-2cmt-oral-comb,-511.63,yes,yes,10,278,none,none,"0.5-1 h -0.19 / 1-2 h +0.19 flip; alpha t1/2 1.07 h in abs window",NOT RUN,ranked
+D,D-1cmt-transit3-comb,-554.35,yes,yes,8,241,none,none,"CWRES 0.2% >|4|; PRED tilt +0.75 to -0.4; 4-9 h +0.25",NOT RUN,ranked
+E,E-2cmt-oral-lag-comb,-680.86,yes,yes,12,814,none,none,"0.5-1 h -0.63; top PRED quartile -0.59; V2-Q corr 0.83",NOT RUN,ranked (runner-up)
+F,F-2cmt-transit3-comb,-587.99,yes,yes,10,799,"Q 63.3% (CI crosses 0)",none,"0.5-1 h -0.41; top PRED quartile -0.32; Q-V2 corr 0.94; T4 fired",NOT RUN,ranked
+G,G-2cmt-oral-lag-comb-ivV2,-666.74,yes,yes,13,799,none,"V2 82.6%","local optimum (worse than nested E); fitter plots only",NOT RUN,ranked (local optimum)
+H,H-2cmt-oral-lag-comb-blkClV,-712.15,yes,yes,13,683,none,none,"VPC 0-1 h median above band; 2-4 h p95 above band; PRED 0.55-0.85 CWRES falls (top quartile -0.57); 0-0.5/0.5-1 h +0.46/-0.58","0.293 (pen_interval), cov_p50 0.833",SELECTED
+I,I-1cmt-oral-lag-mm-comb,-612.48,yes,yes (degenerate),11,2216057,"CEps 664%","Ka 36.8%","Km 527 ng/mL ~ 250x Cmax (linear limit)",NOT RUN,ranked (degenerate)
+J,J-2cmt-oral-lag-comb-blkClV-ivV2,-450.07,yes,no,14,NA,no SEs,"V2 50.0%","prop SD -0.005; failed optimisation",NOT RUN,EXCLUDED - plausibility gate
+K,K-1cmt-oral-lag-comb-blkClV,-652.29,yes,yes,11,300,none,"Ka 34.9%; Tlag 32.9%","CWRES-vs-PRED loess 1.23 (fitter)",NOT RUN,ranked
+L,L-1cmt-transit6-comb-blkClV,-612.48,yes,no,9,NA,no SEs,none,"Hessian not PD",NOT RUN,EXCLUDED - plausibility gate
+M,M-1cmt-seq-comb-blkClV,-599.41,yes,no,11,NA,no SEs,"Ka 38.4%; DurZero 44.0%","Hessian not PD",NOT RUN,EXCLUDED - plausibility gate

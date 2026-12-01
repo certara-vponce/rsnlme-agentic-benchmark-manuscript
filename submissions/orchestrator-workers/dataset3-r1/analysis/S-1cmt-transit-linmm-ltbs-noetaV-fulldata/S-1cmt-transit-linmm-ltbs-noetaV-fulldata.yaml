@@ -1,0 +1,34 @@
+tag: S-1cmt-transit-linmm-ltbs-noetaV-fulldata
+data: ../dataset3.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: log-additive
+  sd: 0.57
+iiv:
+  params: [Cl, MeanDelayTime]
+  block: false
+  values: [0.09, 0.25]
+initial_estimates:
+  tvCl: 13.6
+  tvV: 68
+  tvMeanDelayTime: 0.98
+  tvVmax: 4.0
+  tvKm: 0.38
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich
+  ode: DVERK

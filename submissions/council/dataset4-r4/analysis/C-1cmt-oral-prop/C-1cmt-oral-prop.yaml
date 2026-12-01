@@ -1,0 +1,30 @@
+tag: C-1cmt-oral-prop
+data: ../dataset4_excl.csv          # primary record set: obs at/before dose time excluded (1 record, ID 33 TIME=0)
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: proportional
+  sd: 0.2
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.09, 0.09, 0.25]
+initial_estimates:
+  tvCl: 26
+  tvV: 110
+  tvKa: 1.5
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

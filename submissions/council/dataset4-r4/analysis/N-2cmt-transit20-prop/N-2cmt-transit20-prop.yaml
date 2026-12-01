@@ -1,0 +1,38 @@
+# transit-count scan (Savic n = 20), started from the perturbed start set that found the better optima at n=10/15. Fisher-Score SEs.
+
+tag: N-2cmt-transit20-prop
+# Panel extension: E (transit) still shows the terminal CWRES trend (+0.5 at 8-9 h) that D's 2nd
+# compartment removed (loess 0.09). Tests the compartment axis under the best absorption model.
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 20
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.2
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.3, 0.03, 1.0]
+initial_estimates:
+  tvCl: 40
+  tvV: 60
+  tvV2: 60
+  tvCl2: 5
+  tvMeanDelayTime: 1.0
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Fisher-Score

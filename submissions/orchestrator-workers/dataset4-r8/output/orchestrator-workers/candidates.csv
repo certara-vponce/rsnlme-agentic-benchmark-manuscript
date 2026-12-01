@@ -1,0 +1,13 @@
+letter,origin,structure_summary,rationale_excerpt,falsification_criterion
+A,structure-proposer,"1-cmt, first-order abs + lag; IIV Cl,V,Ka; combined error","Base: EDA favours 1-cmt (45/67 mono-phasic); heterogeneous onset suggests a lag","2-cmt drops -2LL >10 with Q,V2 RSE <50%, or 4-8 h CWRES trend positive (T1)"
+B,structure-proposer,"1-cmt, first-order abs, no lag; IIV Cl,V,Ka; combined error","Absorption axis: does large Ka IIV absorb the delayed onset without a lag?","A improves -2LL >10 with sensible Tlag, or Ka collapses toward ke (T2)"
+C,structure-proposer,"2-cmt, first-order abs + lag; IIV Cl,V,Ka; combined error","Compartment axis (+1): 22/67 shallower late slope, %AUCextrap ~17%","Delta vs A <10, Q/V2 RSE >50% or at a boundary"
+D,structure-proposer,"1-cmt, Savic transit n=3 (Ktr=4/MTT); IIV Cl,V,MTT; combined error","Absorption axis: smooth distributed delay instead of an abrupt lag","Fails to beat A on -2LL/AIC, MTT RSE >50%, or worse early CWRES"
+E,structure-proposer,"1-cmt, first-order abs + lag; IIV Cl,V,Ka,Tlag; combined error","IIV axis: onset heterogeneity as subject-specific delay","Delta vs A <4, shrinkage on Tlag/Ka >50%, or T3"
+F,coordinator (6.2a: T1 fired on every 1-cmt fit),"2-cmt, first-order abs + lag; IIV Cl,V,Ka,Tlag; combined error","2-cmt version of the leading absorption/IIV layout (E)","Delta vs E <10 or Q/V2 RSE >50% (T1)"
+G,coordinator (6.2a: D's diagnostics recommendation),"2-cmt, transit n=3; IIV Cl,V,MTT; combined error","2-cmt version of D","Delta vs D <10 or Q/V2 RSE >50%"
+H,coordinator (6.2b shrinkage limb needs a term),"F + IIV on V2","Evaluate the added compartment's own IIV shrinkage","nV2 shrinkage >50% (wrong-axis signature)"
+I,coordinator (6.2c richness threshold met),"F + Cl-V OMEGA block","EBE r(Cl,V) 0.56-0.68 under diagonal OMEGA","Delta vs F <3.84 (1 df)"
+J,coordinator (6.2b fired on H2),"1-cmt, first-order abs + lag, pure Michaelis-Menten; IIV Vmax,V,Ka,Tlag","Required nonlinear-elimination alternative to the added compartment","Km runs to a boundary / collapses to linear; AIC/BIC worse than best linear"
+K,coordinator (the run rules),"F on the defect-excluded record set (ID 33 TIME=0 dropped)","Mandatory sensitivity fit for a localised data defect","n/a (primary result per 2.6)"
+L,coordinator (step-4a selection review),"1-cmt, sequential zero-then-first-order abs; IIV Cl,V,Ka,DurZero","Tests whether F's 2-cmt gain is absorption shape (1-cmt with flexible delay, 4 etas)","Fails to approach F's -2LL"

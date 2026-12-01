@@ -1,0 +1,4 @@
+letter,borda_sum,borda_mean,n_reviewers,mechanism_class,firsts,lasts,advanced,advanced_reason
+A,6,2.00,3,mixed-elimination|TMDD(mm),3,0,true,top_score (slot-1 tie with C broken on 1st-place votes)
+C,4,2.00,2,mixed-elimination|no-TMDD,2,0,true,top_score (only different-class candidate; reservation coincident)
+B,5,1.00,5,mixed-elimination|TMDD(full),0,5,false,

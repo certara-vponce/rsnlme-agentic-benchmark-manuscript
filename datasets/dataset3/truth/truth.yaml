@@ -1,0 +1,72 @@
+schema_version: 1
+run_id: dataset3
+modality: small_molecule_oral
+archetype: Svensson_2018_rifampicin (adapted)
+seed: 42
+time_unit: hour
+n_subj: 408
+source_model_file: nlmixr2lib/inst/modeldb/ddmore/Svensson_2018_rifampicin.R
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 24
+  elimination: michaelis_menten
+  tmdd:
+    present: no
+    approximation: none
+  multi_analyte:
+    present: no
+    analytes: []
+  cellular_kinetics:
+    present: no
+  iiv:
+    terms:
+    - VMAX
+    - KM
+    - VC
+    - MTT
+    - NN
+    - KA
+    structure: mixed
+  residual:
+    model: proportional
+fixed_effects_natural:
+  vmax: 525.0
+  km: 35.3
+  vc: 87.2
+  ka: 1.77
+  emax: 1.16
+  ec50: 0.0699
+  kenz: 0.00603
+  mtt: 0.513
+  nn: 23.8
+  femax: 0.504
+  fed50: 67.0
+fixed_effects_log_scale:
+  lvmax: 6.2633983
+  lkm: 3.563883
+  lvc: 4.4682043
+  lka: 0.5709795
+  lmtt: -0.6674794
+  lnn: 3.1696856
+  propCv: 0.236
+omega_diagonal:
+  etalvc: 0.00618
+  etalmtt: 0.146
+  etalnn: 0.607
+  etalka: 0.114
+omega_blocks:
+- params:
+  - etalkm
+  - etalvmax
+  lower_tri:
+  - 0.128
+  - 0.0418
+  - 0.0901
+residual_model:
+  Cc: prop(propCv)
+residual_registry_override:
+  prop_cv: 0.236
+  add_sd: ~
+  pd_add_sd_frac: ~
+generated_at: 2026-09-20T22:40:49+0200

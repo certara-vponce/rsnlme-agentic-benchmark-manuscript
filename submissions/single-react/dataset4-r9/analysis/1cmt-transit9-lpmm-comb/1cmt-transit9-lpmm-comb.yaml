@@ -1,0 +1,34 @@
+tag: 1cmt-transit9-lpmm-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 9
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.1, 0.1, 0.43]
+initial_estimates:
+  tvCl: 15
+  tvV: 105
+  tvMeanDelayTime: 0.57
+  tvVmax: 4.5
+  tvKm: 0.45
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

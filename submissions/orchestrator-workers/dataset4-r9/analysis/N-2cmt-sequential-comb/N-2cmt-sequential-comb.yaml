@@ -1,0 +1,35 @@
+tag: N-2cmt-sequential-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: sequential
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.20
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.10, 0.10, 0.30]
+initial_estimates:
+  tvCl: 25
+  tvV: 90
+  tvCl2: 13
+  tvV2: 22
+  tvKa: 3
+  tvDurZero: 0.4
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

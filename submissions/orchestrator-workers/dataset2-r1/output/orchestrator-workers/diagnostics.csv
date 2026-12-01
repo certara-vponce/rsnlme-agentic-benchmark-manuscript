@@ -1,0 +1,15 @@
+letter,tag,record_set,ofv_neg2ll_natural,converged,usable,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,A-1cmt-iv-lin-logadd,actual,104.77,yes,yes,10.7,none,none,"CWRES-vs-PRED monotone trend; dose-ordered CWRES; ETA-CL vs dose rho -0.63",NOT RUN,ranked
+A',A-1cmt-iv-lin-prop-ntime,nominal,-7.87,yes (RetCode 3),no (unconfirmed),10.6,none,none,"CWRES loess 1.23 vs TIME",NOT RUN,ranked (unconfirmed; gap 158.5)
+B,B-2cmt-iv-lin-logadd,actual,104.77,yes,no,NA,no SEs,none,"as A",NOT RUN,EXCLUDED - unusable (V2 at bound)
+C,C-1cmt-iv-linmm-logadd,actual,-3.06,yes,yes,36.7,none,none,"late funnel (T7); low-PRED dip",NOT RUN,ranked
+C',C-1cmt-iv-linmm-logadd-ntime,nominal,-144.80,yes,yes,92.3,none,none,"loess 0.56 vs PRED",NOT RUN,ranked
+D,D-1cmt-iv-linmm-prop,actual,-15.29,yes,yes (after §5a),37.3,Km 51.8%,none,"late variance (T7); low-conc over-dispersion",NOT RUN,ranked (sensitivity fit of winner)
+D',D-1cmt-iv-linmm-prop-ntime,nominal,-166.36,yes,yes,100.6,none,none,"100 mg under-predicted above ~25 mg/L; EBE CL/V dose trend",0.293 (pen_interval) cov_p50 0.923,WINNER
+E,E-2cmt-iv-linmm-prop,actual,-20.26,yes (RetCode 3),no (unconfirmed),690,suspect RSEs,none,"clean",NOT RUN,ranked-unconfirmed; dOFV 4.97 < 5.99
+E',E-2cmt-iv-linmm-prop-ntime,nominal,-170.55,yes (RetCode 3),no,NA,no SEs,none,"clean",NOT RUN,EXCLUDED - unusable (Hessian not PD)
+F,F-1cmt-iv-linmm-prop-blockClV,actual,-15.29,yes,yes,38.9,Km 52.1%,none,"as D",NOT RUN,ranked; covariance null
+G,G-1cmt-iv-linmm-prop-ntime-iivKm,nominal,-169.14,yes,yes (after §5a),98.6,omega Km 55%,nKm 58%,"clean",NOT RUN,ranked; added eta not identifiable
+H,H-1cmt-iv-linmm-comb-ntime,nominal,-101.00,yes (RetCode 3),no,NA,no SEs,none,"clean",NOT RUN,EXCLUDED - unusable (additive SD at engine floor)
+I,I-1cmt-iv-linmm-prop-ntime-hiKm,nominal,-166.36,yes,yes,100.4,none,none,"as D'",NOT RUN,same optimum as D'
+J,J-2cmt-iv-linmm-prop-ntime-mabstart,nominal,-166.49,yes (RetCode 3),no,202372,RSE up to 903%,none,"clean",NOT RUN,EXCLUDED - degenerate (V2 0.025 L; r >= 0.997)

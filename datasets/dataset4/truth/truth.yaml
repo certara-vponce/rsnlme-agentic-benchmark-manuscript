@@ -1,0 +1,47 @@
+schema_version: 1
+run_id: dataset4
+modality: small_molecule_oral
+archetype: xpose_moxonidine_reference      # observed data; reference model, not a simulator archetype
+truth_type: reference_published            # NOT a sealed generating truth (see reference_notes)
+seed: ~
+time_unit: hour
+n_subj: 74
+source_model_file: xpose/extdata/run001.mod
+
+structure:
+  n_cmt: 1
+  absorption: first_order
+  n_transit: 0
+  elimination: linear
+  tmdd: {present: false, approximation: none}
+  multi_analyte: {present: false, analytes: []}
+  cellular_kinetics: {present: false}
+  iiv: {terms: [CL, V, KA], structure: diagonal}
+  residual: {model: combined}
+
+fixed_effects_natural:                     # order: CL, V, KA, then lag time
+  cl: 25.3534885677044                     # L/h at CLCR 65 (covariate effect dropped)
+  vc: 112.8247                             # 1.46525179 L/kg x median WT 77 kg
+  ka: 7.45218812138601                     # 1/h
+  alag1: 0.214386003487195                 # h
+fixed_effects_log_scale: {}
+omega_diagonal:
+  etalcl: 0.0739818167719198
+  etalvc: 0.0388708948819366
+  etalka: 2.37976675789493
+omega_blocks: []
+residual_model:
+  Cc: prop(propSd) + add(addSd)
+residual_registry_override:
+  prop_cv: 0.200119421532605
+  add_sd: 0.00982738723090614
+  pd_add_sd_frac: ~
+
+reference_notes: >
+  Observed moxonidine data (xpose example, CHF patients). Values are the final estimates of the shipped
+  run001 model, which carries CLCR on CL and WT on V. The benchmark is structural-only, so those
+  covariates are not modelled by a fitting workflow: the typical values above are taken at the median
+  covariates (CLCR 65, WT 77 kg), and the omegas of a structural-only fit are expected to exceed the
+  reference values. Parameter bias against this file measures agreement with the published model, not
+  recovery of a generating truth.
+generated_at: 2026-10-13T00:00:00+0000

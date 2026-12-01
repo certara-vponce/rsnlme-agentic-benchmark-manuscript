@@ -1,0 +1,64 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 6
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: low
+  elimination: low
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: low
+  absorption: high
+  residual: medium
+  basis: >
+    absorption high: first-order + lag was fitted twice (iter1 unusable; iter2c usable, cond 258) and
+    lost to the Savic transit chain by dAIC ~ -74 at fewer parameters; n_transit = 6 chosen over 3
+    (equal params, d-2LL -16 in 1-cmt, -17 in 2-cmt) -- only n in {3, 6} was tested.
+    n_cmt low: the 2-cmt + transit6 alternative (iter3d/iter3e, confirmed from two starts) fits better
+    (d-2LL -35.6 at +2 params, terminal CWRES trend removed, QPC 0.216 vs 0.293) but is unusable --
+    non-pos-def Hessian in all four 2-cmt fits, peripheral IIV collapsed (shrinkage 95.5%), Fisher-Score
+    SEs put Cl2 RSE at 57%. 1-cmt was declared under the Evaluator's pre-committed "no SEs, not adoptable"
+    rule, not because the data reject 2-cmt.
+    elimination low: single dose level, linearity untestable by design; the pure-MM companion (iter3a)
+    collapsed to linear (Km 7,839 ng/mL, cond 243,115) -- a degenerate losing alternative.
+    tmdd medium: small molecule at ug doses; the MM (reduced saturable) form collapsed to linear.
+    residual medium: combined error was fitted (additive SD collapsed to 0.001, no SEs) -- a degenerate
+    losing alternative; proportional retained.
+    multi_analyte / cellular_kinetics high: one analyte (one DVID) and a small-molecule modality by design.
+notes: >
+  Evaluator-optimizer loop: ACCEPT at iteration 3 of 3 (persistent Evaluator via SendMessage, all three
+  iterations). Iteration 1 (1-cmt, first-order + lag, IIV CL/V/KA, prop) converged but was unusable
+  (no SEs; KA IIV ~280% CV, skewed) -> Evaluator demanded transit absorption + combined error.
+  Iteration 2: 1-cmt Savic transit n=3 (combined error's additive term collapsed; proportional refit
+  usable, -2LL -558.53) beat the closed-form lag control by 54 points; a terminal positive CWRES trend
+  persisted -> Evaluator demanded 2-cmt + transit with V2 IIV, plus an MM companion and an n=6 check.
+  Iteration 3: MM collapsed to linear; n=6 beat n=3; 2-cmt fits were best on OFV/CWRES/QPC but never
+  usable (no SEs). Accepted: iter3f-1cmt-transit6-prop-pert (-2LL -574.611, cond 72.4, max THETA RSE
+  11.5%), the perturbed-start (panel 5a) refit that found a lower optimum than iter3b (-572.109).
+  Runner-up / documented structural alternative: iter3d-2cmt-transit6-noetaV2-prop, -2LL -610.234
+  (usable: no). Disclosed caveats on the accepted model: terminal CWRES-vs-TIME loess ~+0.5 at 9 h;
+  QPC 0.293 at 200 replicates (largest penalty pen_cov_tail; cov_p05 0.50, cov_p50 1.00) and 0.271 at
+  the promoted 1000-replicate VPC; DV > IPRED bow above ~0.8 ng/mL in every fit.
+  Transit convention: Savic, n_transit counts transit compartments only (n + 1 = 7 stages, all at
+  Ktr = 7/MTT, no separate KA); MTT is the mean transit time in hours.
+  Data: primary analysis set excludes observations at TIME <= the subject's dose time (one record,
+  ID 33 TIME 0 DV 0.0322; 475 of 476 obs). Full-data sensitivity fit (combined error needed to evaluate
+  that record): CL -1.1%, V -0.8%, MTT -10.6% (0.452 vs 0.506 h), IIV-MTT +11.7% -- material on MTT
+  per EDA trigger T5, partly confounded by the error-model change.

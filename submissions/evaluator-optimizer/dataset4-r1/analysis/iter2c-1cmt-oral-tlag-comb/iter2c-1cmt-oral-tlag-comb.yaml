@@ -1,0 +1,35 @@
+# Evaluator-optimizer iteration 2, closed-form control demanded by the Evaluator:
+# iteration-1 structure with IIV moved from Ka to Tlag, combined error.
+tag: iter2c-1cmt-oral-tlag-comb
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.015
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, Tlag]
+  block: false
+  values: [0.10, 0.07, 0.50]
+initial_estimates:
+  tvCl: 26
+  tvV: 105
+  tvKa: 3.0
+  tvTlag: 0.25
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

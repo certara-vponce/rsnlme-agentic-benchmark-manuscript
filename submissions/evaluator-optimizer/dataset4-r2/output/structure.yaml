@@ -1,0 +1,60 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 4
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: high
+  absorption: medium
+  residual: medium
+  basis: >
+    n_cmt high: 1-cmt was fitted and rejected under both absorption models (FO+lag dOFV -20.9/3 df;
+    usable transit-n=2 1-cmt vs 2-cmt dOFV -33.5/2 df) and the 1-cmt terminal CWRES trend
+    (+0.3 to +0.5 at 7-9 h) disappears with the peripheral compartment; Q/V2 stable across n=2-8,
+    RSE ~15%; caveat: no IIV on the peripheral compartment (its omega collapsed, 96% shrinkage).
+    absorption medium: transit beat usable 2-cmt first-order+Tlag by dAIC -63 (Tlag fits also
+    inflated omega2 Ka to 1.4-2.2), but the stage count is unresolved: -2LL keeps falling for
+    n=5/6/8 whose fits gave no SEs; n=4 is the largest usable count, so the input may be sharper
+    (lag-like) than declared. elimination low: single dose level, Michaelis-Menten never fitted
+    (the Evaluator waived it on curvature direction). tmdd low: never fitted (single microgram
+    dose, untestable). residual medium: combined fitted throughout; additive SD estimated with
+    RSE 15% (variance RSE 30%) but proportional-only never fitted as a comparator.
+    multi_analyte/cellular_kinetics high: one analyte in the data; small molecule with monotone
+    post-peak decline (no expansion phase).
+notes: >
+  Evaluator-optimizer loop: ACCEPT at iteration 3 of 3 (persistent Evaluator via SendMessage).
+  Iteration 1 (1-cmt, first-order + Tlag, combined) converged but unusable (no SEs; omega2 Ka 2.16)
+  with a terminal CWRES trend -> Evaluator demanded 2-cmt. Iteration 2 (2-cmt FO+Tlag, IIV incl. V2)
+  removed the terminal trend (dOFV -20.9) but was again unusable (Cholesky failure; omega2 V2 0.007,
+  96% shrinkage; omega2 Ka 1.41) -> Evaluator demanded transit absorption with IIV on MTT and no
+  eta on V2 (explicitly waiving its own Michaelis-Menten guard: the late slope flattens rather than
+  steepens, single dose level). Iteration 3 fitted comparator B (2-cmt FO+Tlag without eta V2, usable,
+  -2LL -536.72) and transit n=2/3/4 (usable; -576.30/-587.99/-597.76), 1-cmt transit n=2 (-542.85),
+  and n=5/6/8 (lower -2LL but no SEs, unusable). Selected: 2-cmt, Savic transit n=4
+  (Ktr = (n+1)/MTT = 5/MTT; MTT = mean transit time), -2LL -597.76, condition number 826.
+  Runner-up: transit n=3 (-2LL -587.99). Disclosed caveats named by the Evaluator: CWRES vs PRED
+  loess dips to -0.34 at PRED 0.75-0.88 (exceeds the Evaluator's own +/-0.25 window, a feature
+  shared by every transit candidate); VPC observed 95th percentile above its simulated CI at ~2-4 h;
+  QPC 0.199 (largest penalty pen_interval 0.81, cov_p50 1.00); transit stage count unresolved.
+  Combined residual error needed for one TIME=0 observation (ID 33) predicted as zero.
+  12 of 30 estimation runs used.

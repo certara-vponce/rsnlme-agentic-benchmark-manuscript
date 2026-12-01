@@ -1,0 +1,33 @@
+# perturbed-start confirmation of T9
+tag: iter2-1cmt-transit9-comb-pert
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 9
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.025
+  prop_cv: 0.15
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.12, 0.05, 0.70]
+initial_estimates:
+  tvCl: 31
+  tvV: 90
+  tvMeanDelayTime: 0.4
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

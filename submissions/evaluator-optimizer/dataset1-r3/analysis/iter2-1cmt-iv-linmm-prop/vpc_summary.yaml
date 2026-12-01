@@ -1,0 +1,60 @@
+tag: iter2-1cmt-iv-linmm-prop
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-10T05:29:47-0800
+elapsed_sec: 14.4
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 15
+xvar: TAD
+prepared_data: vpc/iter2-1cmt-iv-linmm-prop_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 1.0
+  p50: 0.933
+  p95: 1.0
+observation_var: CObs
+n_subjects: 40
+n_observations: 593
+fit_source: fitmodel_iter2-1cmt-iv-linmm-prop_20261110_052645.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 2.4416159
+    tvVmax: 0.5953419
+    tvKm: 0.3695254
+    tvV: 30.5047235
+  residual_sd: 0.2077258
+  omega_diag:
+    nCl: 0.0791355
+    nV: 0.0850623
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_iter2-1cmt-iv-linmm-prop_overall_npc_tad.csv
+  plot: vpc_iter2-1cmt-iv-linmm-prop_overall_npc_tad.png

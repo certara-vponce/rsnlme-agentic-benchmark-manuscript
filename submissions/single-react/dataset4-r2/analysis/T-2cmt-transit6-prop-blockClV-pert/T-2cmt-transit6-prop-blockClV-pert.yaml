@@ -1,0 +1,34 @@
+tag: T-2cmt-transit6-prop-blockClV-pert
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 6
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.3
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block_params: [Cl, V]
+  values: [0.3, 0.35, 1.3]
+initial_estimates:
+  tvCl: 40
+  tvV: 60
+  tvV2: 40
+  tvCl2: 5
+  tvMeanDelayTime: 1.0
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

@@ -1,0 +1,61 @@
+tag: D-1cmt-oral-comb
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-19T09:30:42+0100
+elapsed_sec: 22.7
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/D-1cmt-oral-comb_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.0
+  p50: 1.0
+  p95: 0.333
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_D-1cmt-oral-comb_20261119_091917.rds
+applied_fit:
+  fixed_effects:
+    tvKa: 2.6643372
+    tvV: 103.1817959
+    tvCl: 26.0609341
+    tvCMultStdev: 0.2490189
+  residual_sd: 0.013599
+  omega_diag:
+    nCl: 0.0915958
+    nV: 0.0659296
+    nKa: 1.0369303
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_D-1cmt-oral-comb_overall_npc.csv
+  plot: vpc_D-1cmt-oral-comb_overall_npc.png

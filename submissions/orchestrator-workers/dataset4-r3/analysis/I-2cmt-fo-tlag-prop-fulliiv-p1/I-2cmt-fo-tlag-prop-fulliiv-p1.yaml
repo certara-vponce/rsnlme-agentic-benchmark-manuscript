@@ -1,0 +1,33 @@
+tag: I-2cmt-fo-tlag-prop-fulliiv-p1
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: proportional
+  sd: 0.3
+iiv:
+  params: [Cl, V, Ka, Tlag]
+  block: false
+  values: [0.36, 0.36, 0.5, 0.15]
+initial_estimates:
+  tvCl: 13
+  tvV: 170
+  tvKa: 2.5
+  tvTlag: 0.15
+  tvV2: 55
+  tvCl2: 6
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

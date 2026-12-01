@@ -1,0 +1,7 @@
+Scenario,Parameter,Estimate,Units,Stderr,CV%,2.5%CI,97.5%CI,Var.Inf.factor
+WorkFlow,tvCl,25.8862158364877,,,,,,
+WorkFlow,tvV,93.0472195317065,,,,,,
+WorkFlow,tvCl2,12.9758022786535,,,,,,
+WorkFlow,tvV2,19.894146458978,,,,,,
+WorkFlow,tvMeanDelayTime,0.528531684936264,,,,,,
+WorkFlow,CEps,0.175807290124419,,,,,,

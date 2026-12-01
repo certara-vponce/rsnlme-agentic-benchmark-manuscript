@@ -1,0 +1,35 @@
+tag: U-2cmt-oral-transit15-blockclv-prop
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 15
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.171
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  block_params: [Cl, V]
+  values: [0.103, 0.111, 0.418]
+initial_estimates:
+  tvCl: 25
+  tvV: 100
+  tvV2: 19.5
+  tvCl2: 8.6
+  tvMeanDelayTime: 0.52
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

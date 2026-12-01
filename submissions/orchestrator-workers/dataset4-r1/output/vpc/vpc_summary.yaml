@@ -1,0 +1,63 @@
+tag: L-2cmt-transit5-comb-blockClV-pert
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-08T13:59:41-0800
+elapsed_sec: 20.4
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/L-2cmt-transit5-comb-blockClV-pert_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_L-2cmt-transit5-comb-blockClV-pert_20261108_135545.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 25.9494716
+    tvV: 92.5496155
+    tvCl2: 12.8641565
+    tvV2: 22.1157683
+    tvMeanDelayTime: 0.5877345
+    tvCMultStdev: 0.1695042
+  residual_sd: 0.0178535
+  omega_diag:
+    nCl: 0.1056392
+    nV: 0.1269143
+    nMeanDelayTime: 0.4765855
+  omega_form: block(nCl,nV) + diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_L-2cmt-transit5-comb-blockClV-pert_overall_npc.csv
+  plot: vpc_L-2cmt-transit5-comb-blockClV-pert_overall_npc.png

@@ -1,0 +1,54 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 6
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, VC, MTT]
+    structure: mixed
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: medium
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    Absorption: first-order (clean fit, A) and tlag (B, no SEs) were fitted; the Savic transit
+    chain beat first-order by 65 -2LL at equal parameter count on 1-cmt and by 76 on 2-cmt.
+    Exact stage count is weakly determined (n=6 best of 1/3/6/8/10/14/20; n>=8 surfaces unstable).
+    n_cmt: 2-cmt beat 1-cmt by 34-50 on 2 df on every absorption model, removing a named
+    terminal CWRES trend; but Q RSE 30.5%, V2 ETA at a near-zero boundary (99% shrinkage), and
+    a 0-9 h window -> medium. Elimination: single dose level, linearity untestable by design;
+    the linear+MM probe (J) collapsed to Vmax=0 (degenerate, so not a fair test) -> medium.
+    TMDD: oral small molecule, no saturable signal, MM probe degenerate -> medium.
+    Residual: combined error fitted twice, additive SD collapsed to its boundary both times
+    (degenerate alternative) -> medium. Single analyte (one DVID) and no expansion phase -> high.
+notes: >
+  Final model T-2cmt-transit6-prop-blockClV (RsNLME 3.2, FOCE-ELS): 2-compartment linear
+  disposition with a Savic transit absorption chain (n_transit = 6 transit compartments,
+  7 stages at Ktr = (n+1)/MTT, no separate Ka; MTT is the mean transit time in h),
+  proportional residual error on the natural scale, IIV as a Cl-V covariance block plus a
+  diagonal ETA on MTT, no IIV on Q or V2. -2LL -636.26 (perturbed-start re-fit -637.01, same
+  estimates within 4%). Runner-up: K-2cmt-transit3-prop-blockClV, -2LL -623.08 (n=3 stages,
+  delta 13.2, same parameter count); QPC 0.162 vs 0.168 (indistinguishable). Primary record
+  set excludes one observation at the dose time (ID 33, TIME 0, DV 0.0322) by the rule
+  "observation records with TIME <= the subject's dose time"; the full-data sensitivity fit
+  gives point estimates within 5.3% but sandwich RSEs up to 116%. Parameter labels: VP is the
+  peripheral volume (V2 in the engine), Q the intercompartmental clearance (Cl2). Apparent
+  (oral, /F) parameters; dose 100 ug, concentrations ng/mL -> CL, Q in L/h and V, VP in L.
+  Elimination linearity is an assumption (single dose level).

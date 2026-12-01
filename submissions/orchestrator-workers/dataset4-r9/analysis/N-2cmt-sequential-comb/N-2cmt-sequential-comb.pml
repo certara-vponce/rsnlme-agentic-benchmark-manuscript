@@ -1,0 +1,25 @@
+test(){
+  deriv(Aa = -Ka * Aa)
+  dosepoint(Aa, duration = DurZero)
+  deriv(A1 = Ka * Aa - Cl * C - Cl2 * (C - C2))
+  deriv(A2 = Cl2 * (C - C2))
+  C = A1 / V
+  C2 = A2 / V2
+  error(CEps = 0.02)
+  observe(CObs = C + CEps * sqrt(1 + C^2 * (CMultStdev / sigma())^2))
+  stparm(Cl = tvCl * exp(nCl))
+  stparm(V = tvV * exp(nV))
+  stparm(Cl2 = tvCl2)
+  stparm(V2 = tvV2)
+  stparm(Ka = tvKa * exp(nKa))
+  stparm(DurZero = tvDurZero)
+  stparm(CMultStdev = tvCMultStdev)
+  fixef(tvCl = c(, 25, ))
+  fixef(tvV = c(, 90, ))
+  fixef(tvCl2 = c(, 13, ))
+  fixef(tvV2 = c(, 22, ))
+  fixef(tvKa = c(, 3, ))
+  fixef(tvDurZero = c(, 0.4, ))
+  fixef(tvCMultStdev = c(, 0.2, ))
+  ranef(diag(nCl, nV, nKa) = c(0.1, 0.1, 0.3))
+}

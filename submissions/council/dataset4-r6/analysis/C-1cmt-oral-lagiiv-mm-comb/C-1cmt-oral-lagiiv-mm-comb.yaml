@@ -1,0 +1,33 @@
+tag: C-1cmt-oral-lagiiv-mm-comb
+data: dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+residual:
+  model: combined
+  sd: 0.03
+  prop_cv: 0.2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich
+structure:
+  n_cmt: 1
+  absorption: first-order
+  parameterization: clearance
+  elimination: michaelis-menten
+  tlag: true
+  closed_form: false
+iiv:
+  params: [Vmax, V, Ka, Tlag]
+  block_params: [Vmax, V]
+  values: [0.1, 0.1, 0.8, 0.6]
+initial_estimates:
+  tvVmax: 30
+  tvKm: 1.0
+  tvV: 105
+  tvKa: 3
+  tvTlag: 0.32

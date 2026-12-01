@@ -1,0 +1,35 @@
+# Evaluator-optimizer iteration 3 (Generator proposal analysis/eo/iter3/proposal.md)
+# Pre-committed refit (Evaluator iter-2 rule / Generator iter-3 fallback): V2 IIV unestimable in iter3-2cmt-transit3-prop (omega 0.003, shrinkage 96%, no SEs) -> drop it. n_transit=3.
+tag: iter3c-2cmt-transit3-noetaV2-prop
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.2
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.09, 0.10, 0.65]
+initial_estimates:
+  tvCl: 26
+  tvV: 60
+  tvCl2: 15
+  tvV2: 60
+  tvMeanDelayTime: 0.47
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

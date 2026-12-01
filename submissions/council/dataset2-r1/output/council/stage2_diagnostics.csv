@@ -1,0 +1,3 @@
+finalist_letter,ofv,converged,condition_number,rse_flags,shrinkage_flags
+A,317.50,yes (usable; confirmed from 2 perturbed starts; proposal-start fit was a local optimum 326.59 with no SEs),48.1,"Q 44.8%, V2 41.1% (30-50%)","nVmax 38.9%"
+C,330.79,yes (usable; identical from 2 starts),37.5,"Vmax 32.9%, Km 34.3% (30-50%)","nVmax 40.4%"

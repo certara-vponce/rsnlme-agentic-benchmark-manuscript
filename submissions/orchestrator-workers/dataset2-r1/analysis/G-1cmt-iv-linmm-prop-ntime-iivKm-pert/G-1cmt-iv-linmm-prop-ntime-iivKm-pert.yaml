@@ -1,0 +1,16 @@
+# §5a perturbed-start confirmation of G' (IIV on Km), requested by selection review D1:
+# G' ended RetCode 3 with delta 2.77 vs D' -- just past the 2.71 boundary-mixture value.
+tag: G-1cmt-iv-linmm-prop-ntime-iivKm-pert
+data: ../dataset2_ntime.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual: {model: proportional, sd: 0.4}
+iiv: {params: [Cl, V, Km], block: false, values: [0.3, 0.3, 0.4]}
+initial_estimates: {tvCl: 0.4, tvV: 6.0, tvVmax: 0.05, tvKm: 0.03}
+engine: {method: FOCE-ELS, num_iterations: 1000, fast_optimization: InnerAD, std_err: Sandwich}

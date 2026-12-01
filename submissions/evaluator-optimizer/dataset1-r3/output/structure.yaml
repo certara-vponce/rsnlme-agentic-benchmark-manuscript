@@ -1,0 +1,56 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: low
+  basis: >
+    elimination low: saturable alternatives were fitted (pure MM iter1; parallel linear+MM iter2,
+    5-start) and rejected on identifiability, not on margin — lin+MM improved -2LL by 6.45 (2 df,
+    past 5.99) but Vmax/Km were undetermined (Km RSE 75-279%, corr 0.983, two basins 2.2 apart) and
+    the design has a single dose level, so the data cannot separate the alternatives.
+    tmdd medium: small molecule; MM approximation tested and not established. n_cmt medium: 2-cmt
+    linear fitted (iter2) and gained 0.002 for 2 df, but that fit was degenerate (V2 0.039 L, Q RSE
+    115%, cond 1151), so it was not a fair test. absorption high: IV bolus into central by design.
+    multi_analyte/cellular_kinetics high: one DVID, small molecule. residual low: no alternative error
+    model was fitted (proportional retained; CWRES clean, no terminal trend).
+notes: >
+  Evaluator-optimizer: selected at iteration 2 of 3 (Evaluator ACCEPT) — the accepted model is the
+  1-cmt IV linear comparator fitted in iteration 1 (iter1-1cmt-iv-lin-prop, -2LL 1232.365, CL 2.61
+  L/h, V 30.1 L), confirmed from a perturbed start (Δ -2LL 0.0000). Iteration 1's proposal (pure
+  Michaelis-Menten, -2LL 1228.011) was rejected by the Evaluator: Km 47 mg/L above the data range,
+  corr(Vmax,Km) 0.995, Vmax/Km collapsing to the linear CL. Iteration 2 tested the Evaluator's
+  demanded parallel linear + MM: runner-up iter2-1cmt-iv-linmm-prop, -2LL 1225.913 (ΔOFV -6.45 vs
+  linear, 2 df), but it failed the Evaluator's pre-committed adoption rule on identifiability (Km
+  RSE 279%, Vmax 163%, corr 0.983) and reproducibility (perturbed and Km-30/100 starts landed on a
+  second basin 2.2 higher). Saturable elimination is therefore "suggested but not established" on
+  this single-dose-level design; no Vmax/Km is reported. A 2-cmt linear bracket (fitted under the
+  autonomy contract's declined-probe rule) collapsed (V2 0.039 L, ΔOFV -0.002). Disclosed caveat:
+  the VPC median runs at or slightly above the simulated-median CI at ~4-12 h TAD and slightly below
+  it at 0.083-0.5 h (the EDA's concave day-1 shape), shared by every saturable variant; cov_p50
+  1.00, QPC 0.184 at 1000 replicates (0.169 at 200; lin+MM 0.152, gap under the 0.02 margin).
+  The Evaluator's fixed-Km likelihood profile could not be run (the RsNLME spec cannot FIX a THETA);
+  a free-Km multi-start was substituted. Fit budget 9/30.

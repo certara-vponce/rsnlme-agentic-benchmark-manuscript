@@ -1,0 +1,35 @@
+tag: 3cmt-oral-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 3
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.1, 0.1, 0.5]
+initial_estimates:
+  tvCl: 25
+  tvV: 84
+  tvKa: 1.8
+  tvV2: 29
+  tvCl2: 12
+  tvV3: 30
+  tvCl3: 2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

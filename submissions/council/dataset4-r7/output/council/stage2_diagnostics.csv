@@ -1,0 +1,3 @@
+finalist_letter,fitted_model,neg2ll,converged,condition_number,rse_flags,shrinkage_flags,qpc_200rep,visual_flags
+A,"1-cmt + lag + CL-V block",-555.69,yes (rc 1; usable),330.1,none (max THETA RSE 21.4%),none (max ETA 23.0% Ka),0.219 (pen_drift),"CWRES-vs-PRED +0.6 at PRED<0.15, -0.3 at 0.3-0.5; CWRES-vs-TIME +0.35 at 8-9 h"
+B,"2-cmt + lag + CL-V block",-574.07,yes (rc 3; usable),372.2,none (max THETA RSE 20.7%),none (max ETA 19.6% Ka),0.193 (pen_interval),"clean; loess within +/-0.3"

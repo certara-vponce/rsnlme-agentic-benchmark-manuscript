@@ -1,0 +1,35 @@
+tag: E-2cmt-transit3-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.013
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, MeanDelayTime, V2]
+  block: false
+  values: [0.09, 0.09, 0.5, 0.09]
+initial_estimates:
+  tvCl: 26
+  tvV: 70
+  tvV2: 50
+  tvCl2: 10
+  tvMeanDelayTime: 0.47
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

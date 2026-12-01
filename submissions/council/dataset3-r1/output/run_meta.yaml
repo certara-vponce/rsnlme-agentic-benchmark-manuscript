@@ -1,0 +1,35 @@
+schema_version: 1
+run_id: dataset3
+architecture: council
+model: claude-opus-5-5
+rsnlme_version: RsNLME 3.2.0
+methodology_version: v7
+git_commit: "ff1c7a0"
+engine: rsnlme
+replicate: 1
+wall_clock_sec: 9920
+n_rsnlme_runs: 10
+tokens_total: 86941540
+tokens_scope: complete
+converged: yes
+minimization_problems: no
+covariance_step: successful
+condition_number: 208.33579
+vpc_performed: yes
+n_vpc_candidates: 2
+final_ofv: 5231.27726
+final_ofv_definition: neg2ll_rsnlme
+engine_return_code: 2
+fit_tag: A-1cmt-transit5-mm-ltbs-noetaV-fisher
+quality_flags: []
+eta_shrinkage_pct:
+  nVmax: 3.06
+  nMeanDelayTime: 56.99
+eta_shrinkage_definition: sd_scale_1_minus_sd_eta_over_omega_sd
+dv_ipred_corr: 0.9899
+n_observations: 2253
+n_subjects: 408
+vpc_replicates: 1000
+vpc_seed: 1234
+vpc_pred_correction: none
+vpc_band_estimator: tidyvpc

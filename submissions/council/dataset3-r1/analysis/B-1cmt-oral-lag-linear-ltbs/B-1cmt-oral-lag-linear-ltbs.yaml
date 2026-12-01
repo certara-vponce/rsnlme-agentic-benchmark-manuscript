@@ -1,0 +1,31 @@
+tag: B-1cmt-oral-lag-linear-ltbs
+data: ../dataset3_nobase.csv   # nominal pre-first-dose baseline samples (TIME < 0.25 h) excluded
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: log-additive
+  sd: 0.5
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.09, 0.09, 0.25]
+initial_estimates:
+  tvCl: 15
+  tvV: 55
+  tvKa: 0.8
+  tvTlag: 0.4
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

@@ -1,0 +1,11 @@
+letter,tag,source,structure_summary,rationale_excerpt,falsification_criterion
+A,A-1cmt-iv-prop,proposer,"1-cmt IV, linear, proportional (natural), diag IIV Cl+V","EDA leading structure: mono-exponential day-1 decline, V0 ~ Vz, accumulation matches lambda-z","B or D beats it with well-determined parameters (T2/T3), or troughs under-predicted >20% (T7)"
+B,B-2cmt-iv-prop,proposer,"2-cmt IV, linear, proportional, IIV Cl+V","Required +1 compartment comparator; expected to collapse","dOFV vs A < 9.2, RSE Q/V2 > 50%, or V2 < 0.1*V1 (T1)"
+C,C-1cmt-iv-logadd,proposer,"1-cmt IV, linear, log-additive (proportional class, log domain), diag IIV","DV spans 2.8 orders; EDA recommended log domain","Jacobian-corrected OFV no better than A and no better trough residuals"
+D,D-1cmt-iv-linmm-prop,proposer,"1-cmt IV, parallel linear + MM, proportional, diag IIV Cl+V","Weak concave day-1 curvature cue; nested with A at Vmax=0","dOFV vs A < 6.6, Km > 50 mg/L, RSE(Km) > 100% (T3)"
+E,E-1cmt-iv-comb,proposer,"1-cmt IV, linear, combined error, diag IIV","Very low troughs might need an additive floor","dOFV vs A < 3.84 or additive SD -> 0 / RSE > 100%"
+F,F-1cmt-iv-prop-blkClV,coordinator (2.4: proposer-named optional probe),"A + OMEGA block Cl,V","Proposer named a 1-df Cl+V block as an optional follow-up; empirical eta corr -0.30","dOFV vs A < 3.84"
+G,G-2cmt-iv-prop-fastQ,coordinator (step 4a review),"2-cmt IV, linear, proportional, fast-distribution start","Review: B's collapse was a single start","Collapses again (V2 -> 0) or dOFV vs A < 9.2"
+H,H-1cmt-iv-linmm-logadd,coordinator (step 4a review),"D with log-additive error","Review: is the MM gain error-model dependent?","dOFV vs C < 5.99 (2 df)"
+I,I-1cmt-iv-comb-add01,coordinator (step 4a review),"E from additive start 0.1","Review: E did not reach its own optimum","Additive SD -> 0 again"
+J,J-1cmt-iv-prop-blkClV-pert,coordinator (5a confirmation),"F from perturbed start","Confirm F optimum","Different optimum"

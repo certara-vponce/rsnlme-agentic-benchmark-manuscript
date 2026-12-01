@@ -1,0 +1,4 @@
+finalist_letter,ofv,converged,condition_number,rse_flags,shrinkage_flags
+A,-520.63,yes (RetCode 3; perturbed-start confirmed; Fisher-score SEs),558.2,"Ka 27%; omega2(Ka) 2.21 (~290% CV)","none >30% (Ka 26%)"
+C,-493.26,yes (RetCode 2),8.6,"none (max 17%)","none >30% (Ka 29%)"
+B,-592.96,yes (RetCode 2; submitted CL-V block fit; contested-elimination finalist cited the non-reproducible -632.31 diagonal optimum),146.1,"Q 28%; VP 21%","none >30% (MTT 28%)"

@@ -1,0 +1,33 @@
+tag: N-1cmt-transit8-blockclv
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 8
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.0195
+  prop_cv: 0.1515
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block_params: [Cl, V]
+  values: [0.10, 0.09, 0.5]
+initial_estimates:
+  tvMeanDelayTime: 0.535
+  tvV: 108
+  tvCl: 26.6
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

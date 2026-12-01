@@ -1,0 +1,33 @@
+tag: A-1cmt-transit5-mm-ltbs
+data: ../dataset3_nobase.csv   # nominal pre-first-dose baseline samples (TIME < 0.25 h) excluded
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 5
+  parameterization: clearance
+  elimination: michaelis-menten
+  tlag: false
+  closed_form: false
+residual:
+  model: log-additive
+  sd: 0.5
+iiv:
+  params: [Vmax, V, MeanDelayTime]
+  block: false
+  values: [0.09, 0.09, 0.25]
+initial_estimates:
+  tvVmax: 500
+  tvKm: 30
+  tvV: 55
+  tvMeanDelayTime: 1.5
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

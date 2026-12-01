@@ -1,0 +1,4 @@
+letter,borda_sum,borda_mean,n_reviewers,mechanism_class,firsts,lasts,advanced,advanced_reason
+A,6,2.00,3,linear-no_tmdd-single_analyte-no_ck,3,0,true,top_score
+C,3,1.50,2,linear-no_tmdd-single_analyte-no_ck,1,1,true,top_score
+B,6,1.20,5,linear-no_tmdd-single_analyte-no_ck,1,4,false,

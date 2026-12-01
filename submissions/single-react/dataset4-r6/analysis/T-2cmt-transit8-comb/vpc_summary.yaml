@@ -1,0 +1,63 @@
+tag: T-2cmt-transit8-comb
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-19T11:54:07+0100
+elapsed_sec: 43.6
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/T-2cmt-transit8-comb_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_T-2cmt-transit8-comb_20261119_114019.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 25.2720316
+    tvV: 95.163537
+    tvCl2: 12.8998647
+    tvV2: 21.7272767
+    tvMeanDelayTime: 0.5254191
+    tvCMultStdev: 0.172924
+  residual_sd: 0.0169809
+  omega_diag:
+    nCl: 0.1009652
+    nV: 0.1237821
+    nMeanDelayTime: 0.4493905
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_T-2cmt-transit8-comb_overall_npc.csv
+  plot: vpc_T-2cmt-transit8-comb_overall_npc.png

@@ -1,0 +1,33 @@
+tag: J-1cmt-transit8-comb-pert
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 8
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.01
+  prop_cv: 0.15
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.3, 0.3, 1.5]
+initial_estimates:
+  tvMeanDelayTime: 1.0
+  tvV: 65
+  tvCl: 40
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

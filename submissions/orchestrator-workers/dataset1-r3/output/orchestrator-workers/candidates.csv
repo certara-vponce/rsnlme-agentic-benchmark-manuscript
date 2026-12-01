@@ -1,0 +1,8 @@
+letter,tag,source,structure_summary,rationale_excerpt,falsification_criterion
+A,A-1cmt-iv-prop,proposer,"1-cmt IV linear, proportional (natural), diag IIV Cl,V","EDA base: single decline phase, accumulation matches first-interval t1/2","CWRES day-1 sign pattern, trough misfit, or significant dOFV win for C or a well-estimated B"
+B,B-2cmt-iv-prop-blk,proposer,"2-cmt IV linear, proportional, Cl+V IIV block","required +1 cmt contrast; rich-data block rule","T1: RSE(Q)/RSE(V2)>50%, V2<0.1 V1, Q at boundary, or dOFV<5.99"
+C,C-1cmt-iv-lmm-prop,proposer,"1-cmt IV parallel linear+MM, proportional, diag IIV Cl,V","within-profile concavity cue (26/39 steeper late, p=0.007)","T2: Km>20 or RSE(Km/Vmax)>50%, Vmax->0, or dOFV<5.99"
+D,D-1cmt-iv-logadd,proposer,"1-cmt IV linear, additive on log DV (proportional class, log domain)","DV spans 2.8 orders; paired with A per panel rule","trough residuals no better than A, or log-scale variance trend"
+E,E-1cmt-iv-comb,extension (6.2a; A/B/D diagnostics recommendations),"1-cmt IV linear, combined additive+proportional","trough over-prediction (T4) under proportional error","additive SD -> 0 / no dOFV gain vs A"
+F,F-1cmt-iv-lmm-comb,extension (2.4; C diagnostics recommendation),"1-cmt IV linear+MM, combined error","test whether MM dOFV survives the refined error model","additive SD -> 0; MM gain unchanged or lost"
+G,G-1cmt-iv-prop-blk,extension (6.2a; B diagnostics recommendation),"1-cmt IV linear, proportional, Cl+V IIV block","Cl-V covariance z~-2 in B","dOFV<3.84 on 1 df"

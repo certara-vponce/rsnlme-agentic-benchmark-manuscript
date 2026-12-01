@@ -1,0 +1,8 @@
+tag: H-2cmt-transit3-comb-blockClV
+data: ../dataset4.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 2, absorption: transit, n_transit: 3, parameterization: clearance, elimination: linear, tlag: false, closed_form: false}
+residual: {model: combined, sd: 0.013, prop_cv: 0.2}
+iiv: {params: [Cl, V, MeanDelayTime], block_params: [Cl, V], values: [0.1, 0.13, 0.47]}
+initial_estimates: {tvCl: 25.6, tvV: 87, tvCl2: 17, tvV2: 26, tvMeanDelayTime: 0.57}
+engine: {method: FOCE-ELS, num_iterations: 1000, fast_optimization: InnerAD, std_err: Sandwich}

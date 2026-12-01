@@ -1,0 +1,55 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: low
+  elimination: low
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: low
+  basis: >
+    Elimination: pure MM (C) and parallel linear+MM (D) were fitted. C was 4.38 better on -2LL but
+    its Km/Vmax were degenerate (Km 51 mg/L above the observed range, RSE 54%, corr 0.996), and D
+    had no standard errors. AIC favoured MM and BIC favoured linear, and there is a single dose level.
+    The data cannot separate the two, so this axis is low even though the stage-2 vote was 5/5.
+    TMDD: small molecule; the saturable approximation was tested and not established.
+    n_cmt: 2-cmt linear was fitted but collapsed (Vp 0.04 L, Q RSE 171%, -2LL identical). That loss
+    came from a degenerate fit, so this axis is capped at medium.
+    Absorption: IV bolus by design. The Chairman raised a possible unrecorded short infusion, which
+    was not fitted, hence medium.
+    Residual: only proportional error was fitted (CWRES clean, no low-concentration pattern); no
+    alternative was fit-tested, hence low.
+notes: >
+  Runner-up: finalist C, 1-cmt pure Michaelis-Menten, -2LL 1227.989 (vs winner 1232.365); not
+  validly nested; AIC favoured C by 2.38 and BIC favoured B by 2.01; QPC gap 0.019, within the 0.02
+  margin; Km/Vmax degenerate.
+  Also fitted: 2-cmt linear (-2LL 1232.363, degenerate peripheral) and 1-cmt linear+MM
+  (-2LL 1228.396, unusable: no SEs).
+  The contested-elimination escape hatch did not fire. Mechanism classes represented: 2 (linear,
+  saturable MM); both reached stage 2.
+  The winner was not directly proposed: it was promoted from the stage-1 risk sections (all 5
+  advisors named 1-cmt linear as their fallback). Its n_cmt (1) matches the promoted proposal, and
+  residual class/domain match the fitted PML (CObs = C*(1+CEps)).
+  The EDA-blind advisor proposed 2-cmt linear; the four EDA-informed advisors proposed 1-cmt MM.
+  Fit budget used: 6/30 estimation runs. Engine: RsNLME 3.2, FOCE-ELS; OFV is -2LL including the
+  constant.

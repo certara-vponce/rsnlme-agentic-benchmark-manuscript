@@ -1,0 +1,60 @@
+tag: 1cmt-iv-linmm-prop
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-06T09:55:41-0800
+elapsed_sec: 13.4
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 15
+xvar: TAD
+prepared_data: vpc/1cmt-iv-linmm-prop_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 1.0
+  p50: 0.933
+  p95: 1.0
+observation_var: CObs
+n_subjects: 40
+n_observations: 593
+fit_source: fitmodel_1cmt-iv-linmm-prop_20261106_095244.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 2.440233
+    tvVmax: 0.601913
+    tvKm: 0.374722
+    tvV: 30.5174217
+  residual_sd: 0.2077642
+  omega_diag:
+    nCl: 0.0791258
+    nV: 0.0847839
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_1cmt-iv-linmm-prop_overall_npc_tad.csv
+  plot: vpc_1cmt-iv-linmm-prop_overall_npc_tad.png

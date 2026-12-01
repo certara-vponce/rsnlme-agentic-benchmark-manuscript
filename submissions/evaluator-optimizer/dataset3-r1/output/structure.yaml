@@ -1,0 +1,64 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 5
+  elimination: mixed
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, VMAX, MTT]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: log
+confidence:
+  overall: low
+  elimination: medium
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: low
+  absorption: low
+  residual: medium
+  basis: >
+    elimination: parallel linear+MM beat pure MM by dOFV -28 to -34, but every pure-MM fit was
+    degenerate (no SEs, Hessian non-PD at Km) and linear elimination was never fitted on its own,
+    so not high; EDA dose-nonlinearity (AUC/dose +66%, beta 1.32) supports saturation. tmdd: small
+    molecule, saturable metabolic elimination, no TMDD structure fitted (mechanism argument only).
+    multi_analyte / cellular_kinetics: one DVID, monotone small-molecule profiles. n_cmt: 2-cmt
+    never fitted (EDA: single phase to ~1e-3 mg/L) - untested axis. absorption: first-order / lag
+    never fitted (EDA sigmoidal onset) - untested axis; n_transit=5 assumed. residual: combined
+    error fitted (iter3) and rejected, but that fit was degenerate (additive SD on its bound).
+    overall: the dominant time-varying (autoinduction) clearance is not expressible, and two base
+    axes were never fit-tested.
+notes: >
+  Evaluator-optimizer loop exited on BUDGET (3 of 3 iterations) WITHOUT an Evaluator ACCEPT; the
+  submission is the Evaluator's top-ranked usable structure. Iteration 1 (1-cmt, transit n=5, pure
+  Michaelis-Menten, log-additive; -2LL 5345.2) was unusable (no SEs; numerical Hessian non-PD at Km;
+  a retry without IIV on V, -2LL 5350.4, failed the same way) -> Evaluator demanded parallel linear+MM.
+  Iteration 2 (1-cmt, transit n=5, linear+MM, log-additive, IIV CL/Vmax/MTT; -2LL 5317.0) was usable;
+  Evaluator REVISE for an untested combined-error probe. Iteration 3 (same structure, combined
+  additive+proportional, natural domain) was unusable (additive SD on its 0.001 bound) and
+  Jacobian-corrected dAIC +314 worse -> rejected under the pre-committed rule. Submitted fit:
+  iter2q, a section-5a perturbed-start refit of the iteration-2 spec with the lowest -2LL (5309.17;
+  runner-up iter2p 5316.11, original iter2 5317.05), passing the Evaluator's QPC guard (200-rep
+  qpc 0.510, cov_p50 0.667). Transit uses the Savic convention: n_transit = 5 transit compartments,
+  Ktr = (n+1)/MTT, MTT = mean transit time (h), no Ka. Elimination = CL*C + Vmax*C/(Km+C);
+  tmdd.present false because the saturable path is metabolic on a small molecule, not target-mediated.
+  Disclosed caveats: (1) clearance rises with time on treatment (autoinduction; Day-8 AUC 0.67x Day 1)
+  and is NOT expressible on this engine - all candidates under-predict Day-1 troughs (mean CWRES +1.2)
+  and over-predict Day-7/8 troughs (-1.75); parameters describe a time-averaged, mostly induced state.
+  (2) Km location weakly identified: 0.81-1.14 mg/L across three starts of the identical spec (sandwich
+  CIs understate this) and 0.08 under combined error; robust: low-concentration CL + Vmax/Km ~24.7 L/h,
+  high-concentration CL ~12 L/h. (3) Evaluator iteration-1 criterion (low-concentration CWRES bias
+  <= 0.30) never met (~-0.35 over log PRED -7..-3; +0.9 tail from DV=1e-4 floor values fitted as exact).
+  (4) nVmax / nMTT shrinkage 60% / 51%. (5) VPC cov_p50 0.667 (< 0.80, binning-sensitive; 0.9 on
+  nominal bins). (6) Three fits of one spec spread 7.9 -2LL units (flat/noisy ODE objective).
+  Data: 80 pre-first-dose observations (TIME < 0.05 h, DV = 1e-4) excluded by a stated rule; 2274 fitted.

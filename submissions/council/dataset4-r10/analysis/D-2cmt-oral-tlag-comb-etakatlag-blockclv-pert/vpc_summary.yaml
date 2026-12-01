@@ -1,0 +1,65 @@
+tag: D-2cmt-oral-tlag-comb-etakatlag-blockclv-pert
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-22T13:57:25+0100
+elapsed_sec: 35.1
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/D-2cmt-oral-tlag-comb-etakatlag-blockclv-pert_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 0.833
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_D-2cmt-oral-tlag-comb-etakatlag-blockclv-pert_20261122_134659.rds
+applied_fit:
+  fixed_effects:
+    tvKa: 2.8714075
+    tvV: 77.1362846
+    tvCl: 26.3421593
+    tvV2: 30.693071
+    tvCl2: 25.5323917
+    tvTlag: 0.3290773
+    tvCMultStdev: 0.1217382
+  residual_sd: 0.0188432
+  omega_diag:
+    nCl: 0.102864
+    nV: 0.1242545
+    nKa: 0.8991757
+    nTlag: 0.7458394
+  omega_form: block(nCl,nV) + diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_D-2cmt-oral-tlag-comb-etakatlag-blockclv-pert_overall_npc.csv
+  plot: vpc_D-2cmt-oral-tlag-comb-etakatlag-blockclv-pert_overall_npc.png

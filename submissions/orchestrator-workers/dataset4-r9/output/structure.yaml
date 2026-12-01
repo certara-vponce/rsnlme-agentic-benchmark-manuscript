@@ -1,0 +1,64 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 8
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: mixed
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: medium
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: low
+  basis: >
+    n_cmt: 2-cmt beat 1-cmt on every fitted pair. H vs K gave Δ-2LL 38.3 for 2 df. The 1-cmt
+    block model R (with Km run away, effectively linear) is 17.6 worse than M. Rated medium, not
+    high: the §6.2b wrong-axis signature fired (IIV on V2 collapsed in L), Q's RSE is 36.8% in M,
+    and the engine condition number is 3446.
+    Elimination/tmdd: both saturable fits degenerated toward linear. O (parallel linear + MM) had
+    Vmax -> 0 and no SEs; R (pure MM) had Km -> 1799 ng/mL. That is consistent with linear
+    elimination, but with a single dose level it is a weak test, so medium.
+    Absorption: transit beat first-order, tlag and sequential by wide margins (Δ ≥ 64.8). Rated
+    medium because n_transit is not determined: n = 5, 6 and 10 fits had no SEs, P (n = 6) is
+    within 0.43 of M, and transit + tlag was never fitted.
+    Residual: combined natural-scale error was held fixed in every candidate, and no alternative
+    error class was fitted, so low.
+notes: >
+  Selected M-2cmt-transit8-blockClV-comb: -2LL -640.802, AIC -618.802, BIC -572.982, 11 parameters.
+  Runner-up: H-2cmt-transit8-comb (diagonal IIV), -2LL -617.994. The step 4a probe R
+  (1cmt transit8 pure MM) scored -623.175; its Km ran away.
+  EXCLUDED, not usable (no SEs): C (1cmt tlag), G (2cmt transit5), O (1cmt transit8 linear+MM,
+  Vmax -> 0), P (2cmt transit6 block, -640.37), Q (2cmt transit10 block), and the perturbed
+  re-fits H-pert (-625.37), M-pert (-648.91) and M-pert2 (-640.20). The lower perturbed optima
+  differ from H and M only in the additive/proportional residual split, so M may be a local
+  optimum by about 8 -2LL units.
+  Transit uses the Savic convention: n_transit counts transit compartments only, and
+  Ktr = (n+1)/MTT with no Ka. MTT 0.536 h.
+  MTT's 0.83% RSE is a sandwich-estimator artefact.
+  The engine reports condition number 3446; recomputing from the exported matrices gives 27
+  (thetas) and 91 (full matrix).
+  Unresolved visual and VPC flags on M: peak under-prediction (PRED 0.8-1.0 mean CWRES -0.49),
+  early 0-0.5 h CWRES +0.87, and a pcVPC p95 miss at 2.1-4.3 h. QPC 0.164 (largest penalty
+  pen_interval); cov_p50 1.00.
+  n_cmt and residual class were checked against the fitted PML. It has 2 disposition
+  compartments (A1 central, A2 peripheral); the depot Aa and the 8 transit states are excluded
+  from the count. Residual: CObs = C + CEps*sqrt(1 + C^2*(CMultStdev/sigma)^2), i.e. combined
+  additive (CEps) + proportional (CMultStdev) error on the natural scale.
+  The proposal's structure fields match the fitted model.

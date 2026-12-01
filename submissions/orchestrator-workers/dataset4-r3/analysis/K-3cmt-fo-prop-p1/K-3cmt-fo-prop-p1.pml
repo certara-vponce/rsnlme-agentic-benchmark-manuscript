@@ -1,0 +1,22 @@
+test(){
+    cfMicro(A1,Cl/V, Cl2/V, Cl2/V2, Cl3/V, Cl3/V3, first = (Aa = Ka))
+    dosepoint(Aa)
+    C = A1 / V
+    error(CEps=0.3)
+    observe(CObs=C * ( 1 + CEps))
+    stparm(Ka = tvKa * exp(nKa))
+    stparm(V = tvV * exp(nV))
+    stparm(Cl = tvCl * exp(nCl))
+    stparm(V2 = tvV2)
+    stparm(Cl2 = tvCl2)
+    stparm(V3 = tvV3)
+    stparm(Cl3 = tvCl3)
+    fixef(tvKa = c(,0.9,))
+    fixef(tvV = c(,160,))
+    fixef(tvCl = c(,12,))
+    fixef(tvV2 = c(,60,))
+    fixef(tvCl2 = c(,25,))
+    fixef(tvV3 = c(,80,))
+    fixef(tvCl3 = c(,1,))
+    ranef(diag(nCl,nV,nKa) = c(0.36,0.36,0.2))
+}

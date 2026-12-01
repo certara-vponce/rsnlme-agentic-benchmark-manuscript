@@ -1,0 +1,35 @@
+tag: C-2cmt-transit6-prop-excl-fs-blkClV
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 6
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.18
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  block_params: [Cl, V]
+  values: [0.10, 0.117, 0.45]
+initial_estimates:
+  tvCl: 25.8
+  tvV: 95
+  tvCl2: 11.7
+  tvV2: 19.4
+  tvMeanDelayTime: 0.54
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Fisher-Score

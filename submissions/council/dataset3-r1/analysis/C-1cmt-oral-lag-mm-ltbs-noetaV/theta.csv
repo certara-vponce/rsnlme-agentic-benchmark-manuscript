@@ -1,0 +1,7 @@
+Scenario,Parameter,Estimate,Units,Stderr,CV%,2.5%CI,97.5%CI,Var.Inf.factor
+WorkFlow,tvKa,3.0276599814915,,,,,,
+WorkFlow,tvV,76.273572855921,,,,,,
+WorkFlow,tvKm,6.62941304188147,,,,,,
+WorkFlow,tvVmax,164.693410308451,,,,,,
+WorkFlow,tvTlag,0.452531793587228,,,,,,
+WorkFlow,CEps,0.611832858070054,,,,,,

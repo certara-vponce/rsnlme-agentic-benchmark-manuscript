@@ -1,0 +1,13 @@
+source: submissions/evaluator-optimizer/dataset2-r1/analysis/dataset2_nm.csv
+translated: submissions/evaluator-optimizer/dataset2-r1/analysis/dataset2.csv
+translated_at: 2026-11-07T11:40:46-0800
+rows_in: 560
+rows_out: 560
+changes:
+- read the header from line 2 (1 C-flagged description row(s) above it)
+equivalence_claim: 'Dose amounts, dose times and observed concentrations are unchanged.
+  II/ADDL expansion re-represents the same regimen as explicit rows. The long-to-wide
+  analyte pivot re-represents the same observations as one column each. The ONE exception
+  is M3: on censored rows the observation column is deliberately set to the LLOQ,
+  because that is where observe(..., bql) reads the limit from. When that happened
+  it is listed in `changes` above, with the source of the limit.'

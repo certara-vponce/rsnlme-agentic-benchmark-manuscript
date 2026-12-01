@@ -1,0 +1,10 @@
+# Accept trace — evaluator-optimizer dataset4-r10 (RsNLME)
+
+Persistence mechanism: **primary (SendMessage)**. One Evaluator spawned on iteration 1; iterations 2+ re-address the same agent with only the new iteration's proposal, diagnostics and PNG paths. If SendMessage fails, the fallback (fresh Evaluator with full pasted history) will be recorded here.
+
+iter 1: REVISE — replace first-order + tlag with a Savic transit chain (1-cmt, IIV CL/V/MTT, combined error; profile n_transit 2/4/6), plus a 2-cmt companion on the best transit fit; cheap fallback 1-cmt first-order no-tlag.
+iter 2: REVISE - C2 (2-cmt, transit n=9, linear, combined) adopted as reference; required probe: 1-cmt Michaelis-Menten elimination on transit n=9 (>=3 starts), C2 extra-start re-fits, optional C2 + IIV on V2; iteration 3 is the final choice (VPC/QPC). Persistence: SendMessage to the same Evaluator succeeded.
+iter 3: ACCEPT - C2 = iter2-2cmt-transit9-comb (2-cmt, Savic transit n=9, linear elimination, combined error, IIV CL/V/MTT; -2LL -621.15). MM fitted (3 starts) and rejected (Km runaway, all unusable); C2 + IIV V2 rejected (eta V2 shrinkage ~100%); VPC 1000 reps qpc_score 0.202, cov_p50 1.00. Persistence: SendMessage to the same Evaluator succeeded on iterations 2 and 3 (fallback never used).
+
+## Termination
+Loop terminated on **ACCEPT at iteration 3 of 3** (not a budget exit). The accepted model was first fitted in iteration 2 (as the 2-cmt companion arm C2) and confirmed in iteration 3 after the demanded MM probe and multi-start re-fits. Disclosed caveats carried from the accepting critique: (1) VPC observed 95th percentile above the simulated CI in the 2-4.2 h bin (cov_p95 0.833; largest QPC penalty pen_interval 0.837); (2) optimizer non-reproducibility - -621.15 is the best usable optimum found, not a guaranteed global optimum (a same-structure start reached -634.82 without SEs); tvMTT and the residual split vary across starts, disposition parameters do not; (3) no IIV on the peripheral compartment (tested: unidentifiable).

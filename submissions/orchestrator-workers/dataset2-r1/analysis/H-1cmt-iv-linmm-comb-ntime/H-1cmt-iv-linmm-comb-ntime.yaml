@@ -1,0 +1,36 @@
+# §2.4 named-probe extension: D-ntime's structure with COMBINED error (additive + proportional).
+# Named by diagnostics D ("favours log-transform-both-sides or a combined error") and by the
+# proposer ("combined ... revisit if T7 fires"; T7 fired on the actual-time fits). Nested with
+# D-ntime (+ additive SD; 1 df, boundary). Nominal-time record set (primary).
+tag: H-1cmt-iv-linmm-comb-ntime
+data: ../dataset2_ntime.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.001
+  prop_cv: 0.21
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.073, 0.075]
+initial_estimates:
+  tvCl: 0.22
+  tvV: 2.9
+  tvVmax: 0.02
+  tvKm: 0.11
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

@@ -1,0 +1,32 @@
+tag: C-1cmt-transit-lin-ltbs
+data: ../dataset3_nofloor.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: log-additive
+  sd: 0.3
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.16, 0.09, 0.3]
+initial_estimates:
+  tvCl: 13
+  tvV: 60
+  tvMeanDelayTime: 1.5
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich
+  ode: MatrixExponent

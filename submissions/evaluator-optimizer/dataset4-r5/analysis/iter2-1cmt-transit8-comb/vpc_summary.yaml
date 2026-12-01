@@ -1,0 +1,61 @@
+tag: iter2-1cmt-transit8-comb
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-19T11:00:04+0100
+elapsed_sec: 28.4
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/iter2-1cmt-transit8-comb_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.667
+  p50: 0.833
+  p95: 0.667
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_iter2-1cmt-transit8-comb_20261119_104243.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 26.4293039
+    tvV: 108.2601724
+    tvMeanDelayTime: 0.5196281
+    tvCMultStdev: 0.1740247
+  residual_sd: 0.0205367
+  omega_diag:
+    nCl: 0.0952782
+    nV: 0.0885261
+    nMeanDelayTime: 0.5205319
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_iter2-1cmt-transit8-comb_overall_npc.csv
+  plot: vpc_iter2-1cmt-transit8-comb_overall_npc.png

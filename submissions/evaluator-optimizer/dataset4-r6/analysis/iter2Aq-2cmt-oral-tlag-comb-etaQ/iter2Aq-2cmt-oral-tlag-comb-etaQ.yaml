@@ -1,0 +1,36 @@
+tag: iter2Aq-2cmt-oral-tlag-comb-etaQ
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.015
+  prop_cv: 0.20
+iiv:
+  params: [Cl, V, Ka, Cl2]
+  block: false
+  values: [0.10, 0.10, 1.4, 0.20]
+initial_estimates:
+  tvCl: 26
+  tvV: 88
+  tvCl2: 11.5
+  tvV2: 26.5
+  tvKa: 2.9
+  tvTlag: 0.2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

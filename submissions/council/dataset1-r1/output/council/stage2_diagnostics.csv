@@ -1,0 +1,3 @@
+finalist_letter,ofv,converged,condition_number,rse_flags,shrinkage_flags
+C,1232.365,yes,13.1,none (max THETA RSE 5.0%),none (max 3.6%)
+B,1227.989,yes,55.0,"tvKm RSE 53.6% (CI crosses 0); tvVmax RSE 48.2%; corr(Km,Vmax) 0.996",none (max 3.8%)

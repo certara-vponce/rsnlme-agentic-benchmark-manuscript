@@ -1,0 +1,19 @@
+letter,structure_summary,rationale_excerpt,falsification_criterion
+A,1cmt first-order combined diag(Cl V Ka),Base: single-exponential decline in 39/68 subjects,Positive CWRES trend 2-8 h (T7) or structured absorption misfit (T2/T3)
+B,2cmt first-order combined diag(Cl V Ka),One-compartment-more contrast; 21/68 show biphasic decline,dOFV vs A < 9.21 or RSE Q/V2 > 50%
+C,1cmt first-order + tlag combined,Subset with near-zero early concentrations,dOFV vs A < 3.84 or Tlag at boundary
+D,1cmt transit n=3 combined diag(Cl V MTT),Smooth variable onset without hard lag,No gain over A/C; MTT -> 0; MTT shrinkage > 40%
+E,2cmt transit n=3,Coordinator extension (T7 + transit win),n/a
+F,1cmt transit n=5,Coordinator extension (n_transit profile),n/a
+G,2cmt transit n=5,Coordinator extension (n_transit profile),n/a
+H,2cmt transit n=8 diag,Coordinator extension (n_transit profile),n/a
+I,2cmt transit n=12 diag,Coordinator extension (n_transit profile),n/a
+J,2cmt first-order + tlag,Coordinator extension (tlag on 2cmt),n/a
+K,1cmt transit n=8 diag,Compartment-dropped alternative (6.2b),n/a
+L,H + IIV on V2,Coordinator extension (IIV on peripheral),n/a
+M,H + OMEGA block Cl-V,OMEGA block richness rule (1b),n/a
+N,2cmt sequential zero-then-first-order,Coordinator extension (absorption alternative),n/a
+O,1cmt transit n=8 linear+MM,Nonlinear-elimination alternative required by 6.2b,n/a
+P,2cmt transit n=6 block,n_transit profile under block,n/a
+Q,2cmt transit n=10 block,n_transit profile under block,n/a
+R,1cmt transit n=8 pure MM block(Vmax V),Step 4a reviewer probe: compartment vs saturable elimination,n/a

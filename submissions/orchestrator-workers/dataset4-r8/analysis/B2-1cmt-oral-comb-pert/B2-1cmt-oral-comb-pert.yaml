@@ -1,0 +1,31 @@
+tag: B2-1cmt-oral-comb-pert
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.03
+  prop_cv: 0.1
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.4, 0.3, 0.25]
+initial_estimates:
+  tvKa: 1.2
+  tvV: 200
+  tvCl: 50
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

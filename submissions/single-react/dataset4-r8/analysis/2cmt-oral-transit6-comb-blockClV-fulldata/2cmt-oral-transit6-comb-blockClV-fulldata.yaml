@@ -1,0 +1,36 @@
+tag: 2cmt-oral-transit6-comb-blockClV-fulldata
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 6
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.19
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  block_params: [Cl, V]
+  values: [0.09, 0.09, 0.25]
+initial_estimates:
+  tvCl: 26
+  tvV: 94
+  tvMeanDelayTime: 0.52
+  tvV2: 20
+  tvCl2: 12
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

@@ -1,0 +1,73 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 8
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, Q, MTT]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: low
+  basis: >
+    absorption high: transit (n=8) beat first-order on the same 1-cmt disposition by -101.6 -2LL.
+    The first-order fit was clean, converged and SE'd, and the transit fit halved the peak bow. The
+    Tlag comparator had no SEs (degenerate), so it adds nothing to that rating. n_transit itself is
+    only roughly identified (about 5-12; the profile is start-sensitive).
+    n_cmt medium: 2-cmt beat the 1-cmt transit model (fitted, converged, SE'd) by -24.2 for 3 df. Q
+    (RSE 16%) and V2 (RSE 12%) are precise and stable across starts, and the 2-cmt model removes the
+    named 1-cmt CWRES trends. But the peripheral IIV (on V2 or Q) is non-identifiable at a near-zero
+    boundary, and the -2LL depends on the start by 6-20 points.
+    elimination/tmdd low: single dose level, so linearity is untestable by design. The saturable
+    probe (1-cmt transit8 + parallel MM) was degenerate (Km above every observed concentration, no SEs).
+    residual low: combined error was used throughout to handle the TIME-0 observation. No
+    proportional-only candidate was ever fitted, although the additive SD is estimated with about 20% RSE.
+    multi_analyte/cellular_kinetics high: one analyte (one DVID), and a small-molecule oral depot
+    design; these are design facts, not model defaults.
+notes: >
+  Evaluator-optimizer loop: 3 of 3 iterations. The loop EXITED ON BUDGET WITHOUT AN ACCEPT (all three
+  verdicts REVISE). Selected by the persistent Evaluator's last ranking:
+    - iter1 (1-cmt first-order) was rejected for blunted peaks with 135% Ka IIV.
+    - iter2 replaced the input with a Savic transit chain (n profile 1-20; n=8 best), -2LL -591.2.
+      It was rejected because the sharper input unmasked a distribution phase (late CWRES drift
+      +0.45, monotone CWRES-vs-PRED trend), and it failed the pre-committed early-CWRES criterion.
+    - iter3 added a peripheral compartment. The selected model is iter3-2cmt-transit8-iivq-comb
+      (-2LL -615.4).
+  Runner-up: iter2-1cmt-transit8-comb, -2LL -591.208 (Δ +24.2, 3 df). DISCLOSED CAVEATS:
+    (1) The peripheral IIV is non-identifiable. omega2(Q) = 3.4e-5, RSE 419%, shrinkage 99.8%, at a
+        near-zero boundary; IIV on V2 failed the same way. The selected model therefore fails the
+        Evaluator's pre-committed peripheral-IIV criteria. A literal reading of its fallback rule
+        would have submitted iter2-1cmt-transit8-comb instead. The Evaluator ranked the 2-cmt model
+        first as a stated deviation (the fixed effects are determined, and the nonlinear-elimination
+        coverage fit was run and rejected).
+    (2) The VPC (1000 reps) under-covers the 95th percentile in the 2-4.2 h bin. CWRES vs PRED turns
+        down to about -0.5 above PRED 0.65.
+    (3) The transit-chain ODE fits are start-sensitive: the 2-cmt basin is -607 to -629, and the best
+        start (-629.1) had no SEs.
+  MTT uses the Savic convention: Ktr = (n+1)/MTT with n = 8 transit compartments, so MTT is a mean
+  transit time in h.
+  Section 2.6 sensitivity: one observation at the dose time (ID 33, TIME 0, DV 0.032) was excluded by
+  the rule "observations at or before their dose". The same structure gave CL 25.38, V 95.1, Q 13.1,
+  V2 21.7, MTT 0.533 (all within 5% of the submitted fit). That fit could not be confirmed usable
+  (RetCode 3; its perturbed confirmation had no SEs), so the full-data fit is submitted as primary.
+  The excluded record is absorbed by the additive error floor.
+  Saturable elimination (1-cmt transit8 + parallel linear+MM) was fitted under the section 6.2b
+  coverage rule: Δ-2LL -0.4 for 2 parameters, rejected.

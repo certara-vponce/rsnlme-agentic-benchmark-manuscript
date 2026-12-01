@@ -1,0 +1,9 @@
+# Normalise line endings; the repository stores LF.
+* text=auto
+
+# Binary files are never converted, diffed or merged
+*.png   binary
+*.xlsx  binary
+*.pptx  binary
+*.docx  binary
+*.rds   binary

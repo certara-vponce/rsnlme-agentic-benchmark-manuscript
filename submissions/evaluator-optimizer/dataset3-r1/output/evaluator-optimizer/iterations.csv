@@ -1,0 +1,7 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt; transit n=5; pure Michaelis-Menten; log-additive; IIV Vmax/V/MTT",iter1-1cmt-transit5-mm-ltbs,5345.195,"yes (RetCode 3) but UNUSABLE - no SEs",NA,"no SEs (Hessian non-PD at Km)","nV 99.7%; nMTT 50.6%",REVISE
+1r,"technical retry: iter1 minus IIV on V",iter1r-1cmt-transit5-mm-ltbs-nonV,5350.432,"yes (RetCode 2) but UNUSABLE - no SEs",NA,"no SEs (Hessian non-PD at Km)","nMTT 51.3%",(retry; not separately evaluated)
+2,"1-cmt; transit n=5; parallel linear + MM; log-additive; IIV CL/Vmax/MTT",iter2-1cmt-transit5-lmm-ltbs,5317.048,"yes (RetCode 3), usable",71.9,"none (max 15.5% Vmax)","nVmax 53.3%; nMTT 51.5%",REVISE
+2p,"iter2 spec, perturbed start #1 (section 5a)",iter2p-1cmt-transit5-lmm-ltbs-perturbed,5316.108,"yes (RetCode 2), usable",57.2,"none","nVmax 63.6%; nMTT 51.9%",(confirmation)
+2q,"iter2 spec, perturbed start #2 (Evaluator-named) - SELECTED",iter2q-1cmt-transit5-lmm-ltbs-perturbed2,5309.166,"yes (RetCode 2), usable",63.0,"none (max 6.5% Vmax)","nVmax 60.1%; nMTT 51.0%",(confirmation; selected)
+3,"iter2 structure with combined additive+proportional error (natural domain)",iter3-1cmt-transit5-lmm-comb,1217.800 (natural-DV scale; iter2 equiv. 905.64),"yes (RetCode 3) but UNUSABLE - CEps on bound, SEs aborted",NA,"no SEs","nVmax 81.7%; nMTT 57.5%",REVISE (budget exit)

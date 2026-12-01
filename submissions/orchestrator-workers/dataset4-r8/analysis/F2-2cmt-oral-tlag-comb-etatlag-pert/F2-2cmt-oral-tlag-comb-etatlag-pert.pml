@@ -1,0 +1,22 @@
+test(){
+    cfMicro(A1,Cl/V, Cl2/V, Cl2/V2, first = (Aa = Ka))
+    dosepoint(Aa, tlag = Tlag)
+    C = A1 / V
+    error(CEps=0.01)
+    observe(CObs=C + CEps * sqrt(1 + C^2 * (CMultStdev/sigma())^2))
+    stparm(Ka = tvKa * exp(nKa))
+    stparm(V = tvV * exp(nV))
+    stparm(Cl = tvCl * exp(nCl))
+    stparm(V2 = tvV2)
+    stparm(Cl2 = tvCl2)
+    stparm(Tlag = tvTlag * exp(nTlag))
+    stparm(CMultStdev = tvCMultStdev)
+    fixef(tvKa = c(,1.5,))
+    fixef(tvV = c(,120,))
+    fixef(tvCl = c(,15,))
+    fixef(tvV2 = c(,60,))
+    fixef(tvCl2 = c(,12,))
+    fixef(tvTlag = c(0,0.2,))
+    fixef(tvCMultStdev = c(,0.2,))
+    ranef(diag(nCl,nV,nKa,nTlag) = c(0.4,0.4,0.25,0.2))
+}

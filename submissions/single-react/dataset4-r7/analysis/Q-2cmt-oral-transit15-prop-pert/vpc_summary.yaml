@@ -1,0 +1,62 @@
+tag: Q-2cmt-oral-transit15-prop-pert
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-21T11:52:14+0100
+elapsed_sec: 24.5
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/Q-2cmt-oral-transit15-prop-pert_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 475
+fit_source: fitmodel_Q-2cmt-oral-transit15-prop-pert_20261121_113745.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 24.9978121
+    tvV: 100.4878851
+    tvCl2: 8.5806475
+    tvV2: 19.5089171
+    tvMeanDelayTime: 0.5202391
+  residual_sd: 0.1708038
+  omega_diag:
+    nCl: 0.1032099
+    nV: 0.1107121
+    nMeanDelayTime: 0.4179212
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_Q-2cmt-oral-transit15-prop-pert_overall_npc.csv
+  plot: vpc_Q-2cmt-oral-transit15-prop-pert_overall_npc.png

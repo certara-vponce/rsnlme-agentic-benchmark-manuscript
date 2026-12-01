@@ -1,0 +1,8 @@
+tag: B-1cmt-oral-lag-linear-ltbs-noetaV-perturb
+data: ../dataset3_nobase.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 1, absorption: first-order, parameterization: clearance, elimination: linear, tlag: true, closed_form: true}
+residual: {model: log-additive, sd: 0.35}
+iiv: {params: [Cl, Ka], block: false, values: [0.25, 0.6]}
+initial_estimates: {tvCl: 22, tvV: 45, tvKa: 1.2, tvTlag: 0.25}
+engine: {method: FOCE-ELS, num_iterations: 1000, fast_optimization: InnerAD, std_err: Sandwich}

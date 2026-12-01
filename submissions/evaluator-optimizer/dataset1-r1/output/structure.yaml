@@ -1,0 +1,59 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: low
+  residual: low
+  basis: >
+    Elimination: pure MM was fitted (-2LL 1227.99 vs 1232.37 linear). AIC favoured MM (-2.4) and
+    BIC favoured linear (+2.0). QPC tied (0.178 vs 0.184, within 0.02). Km/Vmax were ill-determined
+    (Km ~50 mg/L, about 5x Cmax, RSE 37-50%, correlation 0.994). The data cannot separate the two,
+    and with a single dose level dose proportionality is untestable, so this is low.
+    n_cmt: 2-cmt was fitted and collapsed (V2 -> 0.0024 L, identical -2LL, no SEs, unusable).
+    That was a degenerate alternative, so this is capped at medium.
+    tmdd: a small molecule; saturable elimination was fitted and not established.
+    Absorption: IV bolus into central by design (README); no alternative was fitted, so low by rule.
+    Residual: combined/log-additive error was never fitted, so low.
+    Single analyte, no expansion phase: high for multi_analyte and cellular_kinetics.
+notes: >
+  Selected at iteration 1 of 3 (Evaluator ACCEPT, confirmed after the final-choice VPC/QPC). The
+  Generator proposed 1-cmt IV pure Michaelis-Menten (iter1-1cmt-iv-mm-prop) on a mild concave
+  first-interval EDA cue. The persistent Evaluator rejected it in favour of the linear comparator
+  fitted in the same iteration (iter1-1cmt-iv-lin-prop). Reasons: Km ~48-51 mg/L sits ~5x above
+  observed Cmax, Vmax-Km correlation 0.994, and Delta(-2LL) 4.4 for +1 parameter (< 10/parameter).
+  BIC favours linear; QPC tied (0.184 vs 0.178).
+  Runner-up: iter1-1cmt-iv-mm-prop, -2LL 1227.989 (confirmed from a perturbed start); winner -2LL
+  1232.365. Saturable elimination is suggested but not established. This is a single-dose-level
+  design (250 mg only), so the linear declaration rests on identifiability and BIC, not on a
+  dose-proportionality test.
+  2-cmt coverage probe (iter1-2cmt-iv-lin-prop): V2 collapsed to ~0, -2LL identical, unusable.
+  Not fitted: parallel linear+MM (declined on identifiability), combined error (declined on
+  expected value), OMEGA block.
+  Comparability event: HEAD moved from 16e71cc to 455c715 (two commits by another session at
+  10:15-10:16) after setup but before the first fit (10:23). Neither commit changed any file outside
+  submissions/, scoring/ and session logs, so the instrument is unchanged. run_meta git_commit
+  reports 455c715.
+  Engine: RsNLME 3.2, FOCE-ELS, sandwich SEs; -2LL.

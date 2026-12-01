@@ -1,0 +1,87 @@
+tag: R2-2cmt-oral-tlag-comb-pert
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+r_version: 4.6.1
+fitted_at: 2026-11-09T13:46:40-0800
+elapsed_sec: 14.5
+parallel_method: LOCAL_MPI
+num_cores: 4
+method: FOCE-ELS
+method_requested: FOCE-ELS
+method_override: ~
+std_err: Sandwich
+infusion: no
+infusion_kind: ~
+infusion_rate_col: ~
+blq: no
+blq_col: ~
+aql: no
+aql_limit: ~
+return_code: 2
+converged: yes
+usable: yes
+quality_flags: []
+fit_notes: []
+neg2ll: -536.06874
+log_lik: 268.03437
+aic: -514.06874
+bic: -468.249144
+n_parm: 11
+n_obs: 476
+n_sub: 74
+condition_number: 383.37696
+eps_shrinkage: 0.18197
+structure:
+  n_cmt: 2
+  absorption: first_order
+  absorption_engine: FirstOrder
+  n_transit: ~
+  parameterization: Clearance
+  elimination: linear
+  elimination_engine: linear
+  tlag: yes
+  residual: AdditiveMultiplicative
+  iiv_params:
+  - Cl
+  - V
+  - Ka
+  omega_block: no
+  omega_block_params: ~
+  iiv_structure: diagonal
+files:
+- cols1.txt
+- compilelog.txt
+- ConvergenceData.csv
+- Covariance.csv
+- data1.txt
+- dmp.txt
+- doses.csv
+- err1.txt
+- Eta.csv
+- EtaCov.csv
+- EtaCovariate.csv
+- EtaCovariateCat.csv
+- EtaEta.csv
+- EtaStacked.csv
+- iniest.csv
+- jobArgsCombined.txt
+- jobControlFile.txt
+- launcher_fit.log
+- log.txt
+- nlme7engine.log
+- omega.csv
+- omega_stderr.csv
+- out.txt
+- Overall.csv
+- posthoc.csv
+- posthocStacked.csv
+- ps1err.txt
+- R2-2cmt-oral-tlag-comb-pert.pml
+- res.csv
+- residuals.csv
+- StatusWindow.txt
+- test.mdl
+- theta.csv
+- thetaCorrelation.csv
+- thetaCovariance.csv

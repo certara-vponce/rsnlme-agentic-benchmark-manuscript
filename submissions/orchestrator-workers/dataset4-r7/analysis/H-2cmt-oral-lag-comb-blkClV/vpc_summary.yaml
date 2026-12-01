@@ -1,0 +1,65 @@
+tag: H-2cmt-oral-lag-comb-blkClV
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-21T15:56:33+0100
+elapsed_sec: 22.4
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/H-2cmt-oral-lag-comb-blkClV_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 0.833
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_H-2cmt-oral-lag-comb-blkClV_20261121_154932.rds
+applied_fit:
+  fixed_effects:
+    tvKa: 2.9491096
+    tvV: 79.9740928
+    tvCl: 26.3470893
+    tvV2: 28.6447124
+    tvCl2: 22.0234243
+    tvTlag: 0.3278391
+    tvCMultStdev: 0.1300822
+  residual_sd: 0.0155944
+  omega_diag:
+    nCl: 0.1032815
+    nV: 0.1155247
+    nKa: 0.9861642
+    nTlag: 0.7030941
+  omega_form: block(nCl,nV) + diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_H-2cmt-oral-lag-comb-blkClV_overall_npc.csv
+  plot: vpc_H-2cmt-oral-lag-comb-blkClV_overall_npc.png

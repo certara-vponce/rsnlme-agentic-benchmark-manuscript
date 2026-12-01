@@ -1,0 +1,93 @@
+tag: Q4-2cmt-oral-tlagiiv-comb-blockClV-pertnear
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+r_version: 4.5.1
+fitted_at: 2026-11-19T15:57:30+0100
+elapsed_sec: 39.4
+parallel_method: LOCAL_MPI
+num_cores: 2
+method: FOCE-ELS
+method_requested: FOCE-ELS
+method_override: ~
+std_err: Sandwich
+infusion: no
+infusion_kind: ~
+infusion_rate_col: ~
+blq: no
+blq_col: ~
+aql: no
+aql_limit: ~
+return_code: 3
+converged: yes
+usable: no
+needs_perturbed_confirmation: yes
+quality_flags:
+- converged on return code 3 (last global step found no lower point) -- weaker than
+  codes 1-2; confirm from a perturbed start before ranking on this OFV
+neg2ll: -665.1689
+log_lik: 332.58445
+aic: -639.1689
+bic: -585.018468
+n_parm: 13
+n_obs: 476
+n_sub: 74
+condition_number: 741.04461
+eps_shrinkage: 0.23536
+structure:
+  n_cmt: 2
+  absorption: first_order
+  absorption_engine: FirstOrder
+  n_transit: ~
+  parameterization: Clearance
+  elimination: linear
+  elimination_engine: linear
+  tlag: yes
+  residual: AdditiveMultiplicative
+  iiv_params:
+  - Cl
+  - V
+  - Ka
+  - Tlag
+  omega_block: no
+  omega_block_params:
+  - Cl
+  - V
+  iiv_structure: mixed
+files:
+- cols1.txt
+- compilelog.txt
+- ConvergenceData.csv
+- Covariance.csv
+- data1.txt
+- dmp.txt
+- doses.csv
+- dryrun.log
+- err1.txt
+- Eta.csv
+- EtaCov.csv
+- EtaCovariate.csv
+- EtaCovariateCat.csv
+- EtaEta.csv
+- EtaStacked.csv
+- fit.log
+- iniest.csv
+- jobArgsCombined.txt
+- jobControlFile.txt
+- log.txt
+- nlme7engine.log
+- omega.csv
+- omega_stderr.csv
+- out.txt
+- Overall.csv
+- posthoc.csv
+- posthocStacked.csv
+- ps1err.txt
+- Q4-2cmt-oral-tlagiiv-comb-blockClV-pertnear.pml
+- res.csv
+- residuals.csv
+- StatusWindow.txt
+- test.mdl
+- theta.csv
+- thetaCorrelation.csv
+- thetaCovariance.csv

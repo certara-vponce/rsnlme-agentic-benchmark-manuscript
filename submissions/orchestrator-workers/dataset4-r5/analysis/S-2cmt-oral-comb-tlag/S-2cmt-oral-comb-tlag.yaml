@@ -1,0 +1,35 @@
+tag: S-2cmt-oral-comb-tlag
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.17
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.10, 0.13, 1.0]
+initial_estimates:
+  tvKa: 3.0
+  tvV: 90
+  tvCl: 25.5
+  tvCl2: 15
+  tvV2: 23
+  tvTlag: 0.2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

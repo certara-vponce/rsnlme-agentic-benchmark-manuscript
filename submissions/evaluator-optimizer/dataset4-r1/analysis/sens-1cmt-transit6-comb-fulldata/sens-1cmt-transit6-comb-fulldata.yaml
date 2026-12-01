@@ -1,0 +1,37 @@
+# SENSITIVITY FIT (aw-autonomous-execution 2.6 / EDA trigger T5): accepted structure (iter3f,
+# 1-cmt Savic transit n=6, linear, IIV Cl/V/MTT) on the FULL translated data set dataset4.csv,
+# i.e. including the ID 33 TIME 0 observation (DV 0.0322) excluded from the primary analysis set.
+# An oral model predicts exactly 0 at that record, so a pure proportional model cannot evaluate it;
+# a combined error (estimated additive floor) is therefore used here. Starts at iter3f's estimates.
+tag: sens-1cmt-transit6-comb-fulldata
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 6
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.01
+  prop_cv: 0.197
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.092, 0.081, 0.541]
+initial_estimates:
+  tvCl: 26.45
+  tvV: 108.9
+  tvMeanDelayTime: 0.506
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

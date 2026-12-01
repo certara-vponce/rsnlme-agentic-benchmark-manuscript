@@ -1,0 +1,11 @@
+letter,tag,origin,structure_summary,rationale_excerpt,falsification_criterion
+A,A-1cmt-iv-lin-logadd,proposer,"1-cmt IV, linear CL, log-additive error, IIV Cl+V","Linear reference for T1 and for the saturable comparison","C beats it by >10.8 OFV, or dose-ordered late CWRES (T1)"
+B,B-2cmt-iv-lin-logadd,proposer,"2-cmt IV, linear CL, log-additive","Required +1 compartment contrast; mAb prior of a hidden shallow distribution phase","Distribution half-life <0.04 d or V2 RSE >50% (T4)"
+C,C-1cmt-iv-linmm-logadd,proposer (lead),"1-cmt IV, parallel linear+MM, log-additive","EDA saturable signature: AUC/D 1.95-fold, CL 0.38->0.18 L/d, concave-down log profiles","dOFV vs A <5.99, Km >700 mg/L or RSE >100% (T2), Km <0.001 (T3)"
+D,D-1cmt-iv-linmm-prop,proposer,"1-cmt IV, parallel linear+MM, natural proportional","Error-domain contrast to C (log-domain not adopted on appearance alone)","Low-conc CWRES compressed near -1 (T8) or worse Jacobian-adjusted OFV than C"
+E,E-2cmt-iv-linmm-prop,proposer (conditional) / coordinator §2.4,"2-cmt IV, parallel linear+MM, natural proportional","Tests a residual distribution phase once saturable elimination is modelled (T5)","dOFV vs D <=6.6 or any RSE >=50% or t1/2alpha <0.04 d"
+F,F-1cmt-iv-linmm-prop-blockClV,coordinator §1b/§6.2c,"D + OMEGA block Cl-V","Rich-data rule: test correlated IIV","dOFV <3.84 (1 df)"
+G,G-1cmt-iv-linmm-prop-ntime-iivKm,coordinator §6.2a (diagnostics C),"D' + IIV on Km","Late per-subject divergence not captured by Cl/V IIV","dOFV <3.84 or eta shrinkage >30%"
+H,H-1cmt-iv-linmm-comb-ntime,coordinator §2.4 (diagnostics D / proposer),"D' with combined additive+proportional error","Low-concentration over-dispersion on actual TIME","dOFV <3.84 (1 df)"
+I,I-1cmt-iv-linmm-prop-ntime-hiKm,coordinator §2.4 (final diagnostics),"D' from a Km=10 mg/L start","Is Km=0.11 a local optimum given the 100 mg under-prediction?","Converges to a different optimum"
+J,J-2cmt-iv-linmm-prop-ntime-mabstart,coordinator step 4a (selection review A1),"2-cmt+MM from V2 2.5 L, Q 0.5 L/d","Earlier 2-cmt fits all degenerate; test a mAb-typical peripheral","dOFV vs D' <5.99 or degenerate"

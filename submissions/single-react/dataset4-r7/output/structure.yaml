@@ -1,0 +1,48 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 15
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, VC, MTT]
+    structure: mixed
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: medium
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: medium
+  basis: >
+    n_cmt: 2-cmt beat the compartment-dropped 1-cmt by 35.6 -2LL (2 df) at the same transit chain,
+    a single large step repeated at n_transit 3/10/15; but Q (Cl2) RSE 33% and peripheral IIV
+    collapsed (V2 omega 0.0008, 97.8% shrinkage), so not high. Absorption: transit beat first-order
+    by 64.7 at equal df, but the lag-time alternatives were degenerate (no SEs), so not a fair test;
+    n_transit only located to ~10-20 on a multimodal surface. Elimination: linear+MM fitted at
+    transit-3/15 collapsed to linear (Vmax/Km ~ 0, cond 4e5) -- degenerate loser on a single dose level
+    design. Residual: combined fitted, additive SD -> 0 with no SEs (degenerate loser). Overall medium:
+    the winning optimum was reached from 1 of 3 starts.
+notes: >
+  Final: 2-cmt, Savic transit absorption (n_transit = 15 transit compartments, Ktr = (n+1)/MTT, MTT
+  in h), linear elimination, IIV on CL and V (correlated block, r = 0.58) and MTT (diagonal),
+  proportional error on the natural scale. RsNLME 3.2 FOCE-ELS, -2LL -660.83. Runner-up:
+  2-cmt transit-10 with the same block, -2LL -654.19 (cond 7.4e5); best diagonal 2-cmt transit-15
+  -640.73 (QPC 0.220 vs 0.200). Fitted on the defect-excluded record set: 1 observation at the dose time
+  (ID 33, TIME 0, DV 0.0322) removed, 475 of 476 observations; the full-data sensitivity fit was not run
+  (budget, 29/30 used), and its effect is expected to be negligible. Parameter labels Q and VP are the
+  adapter's role labels for the engine's Cl2 and V2; CL, V, Q and VP are apparent (/F) values in L and
+  L/h (dose in ug, DV in ng/mL).

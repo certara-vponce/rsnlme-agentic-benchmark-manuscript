@@ -1,0 +1,14 @@
+tag: D-1cmt-iv-logadd-pert
+data: ../dataset1.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual: {model: log-additive, sd: 0.2}
+iiv: {params: [Cl, V], block: false, values: [0.36, 0.16]}
+initial_estimates: {tvCl: 1.5, tvV: 60}
+engine: {method: FOCE-ELS, num_iterations: 1000, ode: MatrixExponent, fast_optimization: InnerAD, std_err: Sandwich}

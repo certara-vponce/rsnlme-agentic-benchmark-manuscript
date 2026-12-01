@@ -1,0 +1,32 @@
+# Nominal-time record set (primary per analysis/data_policy_decision.md). §5a perturbed start of D-ntime (OMEGA ~4x, THETA ~2-fold, Km from below).
+tag: D-1cmt-iv-linmm-prop-ntime-pert
+data: ../dataset2_ntime.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.4
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.3, 0.3]
+initial_estimates:
+  tvCl: 0.4
+  tvV: 6.0
+  tvVmax: 0.05
+  tvKm: 0.03
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

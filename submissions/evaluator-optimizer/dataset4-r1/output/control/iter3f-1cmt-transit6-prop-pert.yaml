@@ -1,0 +1,33 @@
+# Evaluator-optimizer iteration 3 (Generator proposal analysis/eo/iter3/proposal.md)
+tag: iter3f-1cmt-transit6-prop-pert
+# Perturbed-start confirmation of iter3b (panel skill 5a): OMEGA ~3x moved, THETA ~2x moved.
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 6
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.211
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.30, 0.25, 0.20]
+initial_estimates:
+  tvCl: 40
+  tvV: 60
+  tvMeanDelayTime: 1.0
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

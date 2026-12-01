@@ -1,0 +1,40 @@
+schema_version: 1
+run_id: dataset4
+architecture: orchestrator-workers
+model: claude-opus-5-5
+rsnlme_version: RsNLME 3.2.0
+methodology_version: v7
+git_commit: "f893210"
+engine: rsnlme
+replicate: 3
+wall_clock_sec: 2076
+n_rsnlme_runs: 30
+n_fit_attempts: 30
+tokens_total: 51375447
+tokens_scope: complete
+converged: yes
+minimization_problems: no
+covariance_step: successful
+condition_number: 211.10758
+vpc_performed: yes
+n_vpc_candidates: 1
+final_ofv: -665.329
+final_ofv_definition: neg2ll_rsnlme
+engine_return_code: 1
+fit_tag: I-2cmt-fo-tlag-prop-fulliiv-r
+quality_flags: []
+eta_shrinkage_pct:
+  nCl: 4.34
+  nV: 20.21
+  nKa: 25.48
+  nTlag: 22.88
+eta_shrinkage_definition: sd_scale_1_minus_sd_eta_over_omega_sd
+dv_ipred_corr: 0.9768
+n_observations: 475
+n_subjects: 74
+vpc_replicates: 1000
+vpc_seed: 1234
+vpc_pred_correction: none
+vpc_band_estimator: tidyvpc
+record_set: "primary = analysis/dataset4_excl.csv (475 obs): excluded ID 33 TIME=0 EVID=0 DV 0.0322 (observation at the time of the only dose; rule: obs records with TIME equal to the subject's single dose time). Full-data sensitivity: N-2cmt-fo-tlag-comb-fulliiv-fulldata on analysis/dataset4.csv (476 obs)."
+notes: "n_fit_attempts = n_rsnlme_runs = 30: no technical retries; -DryRun model builds (no estimation) not counted. Restarts B-r and I-r are counted fits. n_vpc_candidates 1: VPC run at the final choice only (panel skill 1c). tokens_trail.csv cumulative total = main-thread transcript total + harness-measured subagent_tokens (methodology 2026-09-16); see tokens_trail_note.md."

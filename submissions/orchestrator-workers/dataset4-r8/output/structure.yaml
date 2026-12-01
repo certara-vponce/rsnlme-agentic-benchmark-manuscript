@@ -1,0 +1,60 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: first_order
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, KA, ALAG1]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: low
+  basis: >
+    n_cmt: 2-cmt beat its nested 1-cmt counterpart (same IIV/error) by 69.2 -2LL for 2 df with Q/VP
+    RSE <=16% and removed the 1-cmt terminal-tail bias; held at medium because the distribution
+    phase overlaps absorption (alpha ~2x Ka), the sibling fit with IIV on VP showed 53% shrinkage
+    (wrong-axis signature) and the flexible-absorption 1-cmt alternative (sequential) was
+    degenerate. absorption: first-order + lag (IIV on Ka and lag) beat no-lag (B), transit n=3
+    (D, a fair usable 1-cmt test, -57) and sequential (degenerate); 2-cmt transit was degenerate,
+    so medium. elimination/tmdd: single dose level makes saturable elimination untestable; the MM
+    candidate collapsed to the infinite-Km limit -> low. residual: combined error was used on
+    every candidate and never compared with an alternative -> low. multi_analyte /
+    cellular_kinetics: single measured analyte, small molecule, by design.
+notes: >
+  Final model = structure F (2-cmt, first-order absorption with lag time ALAG1, linear
+  elimination, diagonal IIV on CL, V, KA, ALAG1, combined additive+proportional error on the
+  natural scale), fitted on the defect-excluded record set (one observation dropped: ID 33 at
+  TIME=0, timestamped at its own oral dose; rule = drop observation records with TIME <= dose
+  time). -2LL -679.62 (475 obs; RsNLME neg2ll). Full-data sensitivity fit of the same structure: -2LL -680.44 (476 obs); KA, V, CL, VP,
+  Q, ALAG1 and the proportional SD all within 1% of the primary fit; additive SD 0.0142 vs
+  0.0120 (-15%). Runner-up: E (1-cmt, same absorption/IIV/error), -2LL -611.26 on full data
+  (delta 69.2 vs F's -680.44). Other candidates: C (2-cmt, no IIV on lag) -536.07; D (1-cmt
+  transit n=3) -554.35; B (1-cmt, no lag) -489.59. EXCLUDED - unusable (SE step failed): A
+  (1-cmt lag, IIV Ka only) -516.02, G (2-cmt transit) -588.34, L (1-cmt sequential) -558.78.
+  Degenerate / did not reach the nested optimum (uninformative): H (+IIV on VP) -677.30, I
+  (+CL-V block, 3 starts) -463.45, J (1-cmt pure MM, Km -> 32,900) -606.44. Unresolved
+  diagnostics carried by the winner: early onset under-predicted (VPC 0.25-1 h median above the
+  simulated CI), typical Cmax over-predicted (CWRES-vs-PRED to about -0.6 at PRED > 0.6),
+  upper-tail variability under-predicted at about 2-4 h (VPC p95); QPC 0.367 (largest penalty
+  pen_interval), cov_p50 0.833. The lag-with-IIV models have start-dependent optima (up to ~66
+  -2LL units apart); the best of three starts is reported. The proposal and the fitted model
+  agree on n_cmt (2 for C/F), the residual class (combined) and the absorption class
+  (first_order + lag).

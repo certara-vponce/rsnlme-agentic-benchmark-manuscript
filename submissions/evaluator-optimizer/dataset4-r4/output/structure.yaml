@@ -1,0 +1,70 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 5
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: medium
+  n_cmt: medium
+  absorption: medium
+  residual: low
+  basis: >
+    n_cmt is medium. The 2-cmt candidate was fitted against 1-cmt at every transit depth and won
+    by at least 27.7 -2LL points (2 df) across five starts. It also removed the late CWRES drift
+    (+0.5 at 8-9 h) that every 1-cmt fit showed. However, the sandwich covariance at that optimum
+    was near-singular (condition number 1422; SE step failed on 2 of 3 starts). Precision comes
+    from a Hessian re-estimate (condition number 828). The peripheral compartment carries no IIV,
+    so the shrinkage limb was never evaluated.
+    absorption is medium. The transit chain beat a confirmed first-order no-lag fit by more than
+    100 -2LL points. The first-order + Tlag alternative was degenerate (no SEs, non-PD Hessian),
+    so it was not a fair test. n_transit is poorly resolved (multimodal surface; n = 5 chosen on
+    reproducibility).
+    elimination and tmdd are low. There is only one dose level. The Michaelis-Menten probe
+    degenerated to linear (Km -> 3e5), so the axis is untestable by design.
+    residual is low. Combined error was used in every fit (required by the TIME = 0 record);
+    proportional-only and log-domain alternatives were never fitted.
+    multi_analyte is high (one DVID in the data). cellular_kinetics is medium (small-molecule oral
+    brief; no alternative fitted).
+notes: >
+  Evaluator-optimizer loop. Exited on budget at iteration 3 of 3 WITHOUT an Evaluator ACCEPT; the
+  model was selected by the Evaluator's final ranking.
+  Iteration history:
+  - Iter 1: 1-cmt first-order + Tlag, -2LL -516.0. REVISEd as unusable (no SEs, omega2 Ka 2.16).
+  - Iter 2: Savic transit chain plus a no-lag comparator. A delay was decisively supported (no-lag
+    -489.6, confirmed). 1-cmt transit optima were multimodal across starts. REVISEd for a late
+    positive CWRES drift.
+  - Iter 3: the 2-cmt transit Evaluator demand was fit-tested at n = 5 and n = 10. n = 10 was not
+    reproducible across starts (span 39 points).
+  Selected model: iter3-2cmt-transit5-comb-hessA, -2LL -599.48 (RsNLME neg2ll). It is a re-estimate from the 2-cmt n5 cluster (-605.5 to -608.4 across 3 starts) with
+  stdErr = Hessian. The SE method deviates from the shared sandwich setting, because the sandwich
+  covariance was near-singular.
+  The Evaluator ruled its pre-committed -2LL window (rule ii) met by intent, not by letter.
+  Runner-up: 1-cmt transit n3, combined error (iter2-1cmt-transit3-comb), -2LL -554.35, reproduced.
+  Disclosed caveats on the selected model:
+  - VPC observed 95th percentile above the simulated band around 2-4 h (1000-replicate QPC 0.209,
+    cov_p05/p50/p95 0.83/1.00/0.83, largest penalty pen_interval).
+  - CWRES-vs-PRED dips to about -0.5 near PRED 0.87.
+  Transit uses the Savic convention: n_transit = 5 transit compartments plus the absorption depot,
+  all at Ktr = (n+1)/MTT, with no separate Ka.
+  MM probe (iter3-1cmt-transit5-mm-comb) degenerated to linear (Vmax/Km = 26.5 L/h = CL); nonlinear
+  elimination is untestable on a single-dose design.
+  Log-domain residual model not tested.

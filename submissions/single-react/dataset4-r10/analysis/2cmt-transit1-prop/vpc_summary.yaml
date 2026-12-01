@@ -1,0 +1,62 @@
+tag: 2cmt-transit1-prop
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-22T14:43:37+0100
+elapsed_sec: 25.7
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/2cmt-transit1-prop_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 0.833
+  p95: 0.667
+observation_var: CObs
+n_subjects: 74
+n_observations: 475
+fit_source: fitmodel_2cmt-transit1-prop_20261122_141746.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 25.5489354
+    tvV: 81.0046425
+    tvCl2: 17.8140891
+    tvV2: 29.9902806
+    tvMeanDelayTime: 0.6132166
+  residual_sd: 0.2165997
+  omega_diag:
+    nCl: 0.1015508
+    nV: 0.1351843
+    nMeanDelayTime: 0.5374947
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_2cmt-transit1-prop_overall_npc.csv
+  plot: vpc_2cmt-transit1-prop_overall_npc.png

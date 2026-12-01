@@ -1,0 +1,14 @@
+tag: G-1cmt-iv-comb
+data: ../dataset1.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual: {model: combined, sd: 0.05, prop_cv: 0.2}
+iiv: {params: [Cl, V], block: false, values: [0.08, 0.09]}
+initial_estimates: {tvCl: 2.6, tvV: 30}
+engine: {method: FOCE-ELS, num_iterations: 1000, fast_optimization: InnerAD, std_err: Sandwich}

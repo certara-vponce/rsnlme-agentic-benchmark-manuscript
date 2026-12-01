@@ -1,0 +1,21 @@
+letter,ofv,converged,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,-489.586,yes,204,none,none,"peaks blunted above IPRED 0.8; early CWRES funnel; omega(KA) 1.04",NOT RUN,usable (confirmed)
+B,-511.630,yes,250,none,"nV 28.7 (near)","peaks blunted; alpha overlaps absorption",NOT RUN,confirmed RC3
+C,-451.718,yes,259,"KA runaway",none,"T7 fired: early over-prediction",NOT RUN,degenerate
+D,-516.019,yes,NA,"no SEs",none,"terminal CWRES +0.23; omega(KA) 2.16",NOT RUN,unusable (no SE)
+E,-554.347,yes,246,none,none,"CWRES-vs-PRED loess 1.19",NOT RUN,confirmed RC3
+F,-589.403,yes,288,none,none,"CWRES-vs-PRED loess 0.50",NOT RUN,RC3 two starts (1.4 apart)
+G,-451.733,yes,NA,"no SEs; Tlag at 0",none,"same as C",NOT RUN,degenerate
+H,-586.351,yes,280,none,none,"loess 0.52 vs PRED",NOT RUN,usable
+I,-587.988,yes,281,none,"nV2 99.4",loess 0.49 vs PRED,NOT RUN,usable
+J,-554.054,yes,286,none,none,loess 0.19 vs PRED,NOT RUN,usable
+K,-616.203,yes,NA,"no SEs",none,loess 0.53 vs PRED,NOT RUN,unusable (no SE); p1 -613.76 RC3
+L,-578.073,yes,266,none,none,loess 1.06 vs PRED,NOT RUN,RC3 unconfirmed
+M,-634.815,yes,NA,"no SEs",none,loess 0.61 vs PRED,NOT RUN,unusable; multimodal
+N,-583.171,yes,290,none,none,loess 0.98 vs PRED,NOT RUN,usable
+O,-578.047,yes,NA,"no SEs; Vmax at 0",none,loess 1.06 vs PRED,NOT RUN,degenerate
+P,-606.878,yes,432,none,none,"CWRES-vs-PRED to -0.5 at PRED 0.75-0.87; VPC p95 under 2-4 h","0.21 (pen_interval), cov_p50 1.00",usable - SELECTED
+Q,-588.071,yes,320,none,none,loess 0.68 vs PRED,NOT RUN,RC3 single start
+R,-573.385,yes,353,none,none,loess 0.76 vs PRED,NOT RUN,usable
+S,-536.723,yes,375,none,none,loess 0.40 vs PRED; omega(KA) 1.40,NOT RUN,usable
+T,-632.262,yes,1280,"cond > 1000",none,loess 0.54 vs PRED,NOT RUN,RC3 unconfirmed (budget)

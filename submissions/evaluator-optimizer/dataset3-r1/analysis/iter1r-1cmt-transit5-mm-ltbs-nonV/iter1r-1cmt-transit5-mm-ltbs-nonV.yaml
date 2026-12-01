@@ -1,0 +1,33 @@
+tag: iter1r-1cmt-transit5-mm-ltbs-nonV
+data: ../dataset3_fit.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 5
+  parameterization: clearance
+  elimination: michaelis-menten
+  tlag: false
+  closed_form: false
+residual:
+  model: log-additive
+  sd: 0.56
+iiv:
+  params: [Vmax, MeanDelayTime]
+  block: false
+  values: [0.08, 0.15]
+initial_estimates:
+  tvVmax: 190
+  tvKm: 8.3
+  tvV: 72
+  tvMeanDelayTime: 1.08
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

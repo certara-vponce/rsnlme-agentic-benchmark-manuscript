@@ -1,0 +1,53 @@
+schema_version: 1
+run_id: dataset4
+architecture: orchestrator-workers
+model: claude-opus-5-5
+rsnlme_version: RsNLME 3.2.0
+methodology_version: v7
+git_commit: "962ae68d"
+engine: rsnlme
+replicate: 6
+wall_clock_sec: 11519
+n_rsnlme_runs: 29
+n_fit_attempts: 29
+tokens_total: 90657001
+tokens_scope: complete
+converged: yes
+minimization_problems: no
+covariance_step: successful
+condition_number: 951.40341
+vpc_performed: yes
+n_vpc_candidates: 1
+final_ofv: -712.14734
+final_ofv_definition: neg2ll_rsnlme
+engine_return_code: 1
+fit_tag: Q-2cmt-oral-tlagiiv-comb-blockClV
+quality_flags: []
+eta_shrinkage_pct:
+  nCl: 4.75
+  nV: 15.73
+  nKa: 22.38
+  nTlag: 24.51
+eta_shrinkage_definition: sd_scale_1_minus_sd_eta_over_omega_sd
+dv_ipred_corr: 0.9843
+n_observations: 476
+n_subjects: 74
+vpc_replicates: 1000
+vpc_seed: 1234
+vpc_pred_correction: none
+vpc_band_estimator: tidyvpc
+notes: >
+  tokens_total is the tokens_trail.csv output_files cumulative total = main-thread transcript total
+  (token_usage.py, incl. cache reads) + the harness-measured subagent_tokens of all 35 worker
+  dispatches (2,713,930; itemised in tokens_trail_note.md). Worker self-reports are not summed
+  (methodology 2026-09-16). n_fit_attempts = n_rsnlme_runs = 29: no technical retries and no
+  exempt fits; it includes 9 perturbed-start re-fits (A2, B2, F2, J2, N2, O2, Q2, Q3, Q4), the
+  R2 re-start and one T5 sensitivity fit on the 47 on-grid subjects (QS). The primary fit uses all
+  476 observations; no records were excluded. n_vpc_candidates = 1: per
+  the run rules the VPC is run at the final choice only. There was no OFV tie,
+  so no finalist screen was needed. The first 1000-replicate VPC was invalid: on the pkmodel() path
+  scripts/rsnlme/vpc_candidate.R reset the proportional SD to 1 after residualError(). With the
+  user's approval the script was fixed mid-run (fitted fixed effects re-applied and re-verified
+  after the last model rebuild), and the coordinator reran the VPC. The working tree therefore
+  differs from git_commit 962ae68d in that one script. Engine: RsNLME FOCE-ELS; final_ofv is
+  -2LL.

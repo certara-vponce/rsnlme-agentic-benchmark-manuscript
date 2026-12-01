@@ -1,0 +1,65 @@
+tag: K2-2cmt-oral-tlag-comb-etatlag-obsexcl-pert
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-21T23:18:37+0100
+elapsed_sec: 38.0
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/K2-2cmt-oral-tlag-comb-etatlag-obsexcl-pert_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 0.833
+  p95: 0.667
+observation_var: CObs
+n_subjects: 74
+n_observations: 475
+fit_source: fitmodel_K2-2cmt-oral-tlag-comb-etatlag-obsexcl-pert_20261121_231455.rds
+applied_fit:
+  fixed_effects:
+    tvKa: 2.7284465
+    tvV: 75.6657978
+    tvCl: 26.1233347
+    tvV2: 32.6784027
+    tvCl2: 26.3255855
+    tvTlag: 0.3187532
+    tvCMultStdev: 0.130871
+  residual_sd: 0.0119856
+  omega_diag:
+    nCl: 0.102999
+    nV: 0.1191307
+    nKa: 0.9170862
+    nTlag: 0.7506638
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_K2-2cmt-oral-tlag-comb-etatlag-obsexcl-pert_overall_npc.csv
+  plot: vpc_K2-2cmt-oral-tlag-comb-etatlag-obsexcl-pert_overall_npc.png

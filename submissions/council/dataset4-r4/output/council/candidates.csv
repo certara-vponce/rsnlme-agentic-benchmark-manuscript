@@ -1,0 +1,4 @@
+letter,persona,structure_summary,rationale_excerpt
+A,"diagnostics-skeptic; mechanistic-advocate (duplicate)","1-cmt, first-order + Tlag, linear, combined error, IIV CL/V/KA diagonal","Mono-exponential decline -> 1-cmt; delayed variable onset -> lag time; additive term for lowest concentrations"
+B,"none (promoted from 5/5 risk sections)","2-cmt, first-order, linear, proportional, IIV CL/V/KA diagonal; re-specified via contested elimination as 2-cmt + Savic transit n=15","0-9 h window may hide a slow distribution phase; 49/69 subjects concave-up post-peak"
+C,"minimalist; pragmatist, Naive Fitter (duplicates)","1-cmt, first-order, linear, proportional, IIV CL/V/Ka diagonal","Mono-exponential decline; early variability via IIV on Ka before adding structure"

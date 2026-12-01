@@ -1,0 +1,35 @@
+tag: iter3-2cmt-transit8-noperiiv-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 8
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.019
+  prop_cv: 0.16
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.104, 0.13, 0.434]
+initial_estimates:
+  tvCl: 25.5
+  tvV: 92.4
+  tvCl2: 15.3
+  tvV2: 23.1
+  tvMeanDelayTime: 0.567
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

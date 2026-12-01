@@ -1,0 +1,21 @@
+test(){
+    dosepoint(Aa, tlag = Tlag)
+    C = A1 / V
+    deriv(Aa =  -  Ka * Aa)
+    deriv(A1 =  Ka * Aa  -  Vmax * C / (Km +C))
+    error(CEps=0.01)
+    observe(CObs=C + CEps * sqrt(1 + C^2 * (CMultStdev/sigma())^2))
+    stparm(Ka = tvKa * exp(nKa))
+    stparm(V = tvV * exp(nV))
+    stparm(Km = tvKm)
+    stparm(Vmax = tvVmax * exp(nVmax))
+    stparm(Tlag = tvTlag)
+    stparm(CMultStdev = tvCMultStdev)
+    fixef(tvKa = c(,1.5,))
+    fixef(tvV = c(,110,))
+    fixef(tvKm = c(0,0.5,))
+    fixef(tvVmax = c(0,12,))
+    fixef(tvTlag = c(0,0.2,))
+    fixef(tvCMultStdev = c(,0.2,))
+    ranef(block(nVmax,nV) = c(0.09,0.009,0.09),diag(nKa) = c(0.25))
+}

@@ -1,0 +1,36 @@
+schema_version: 1
+run_id: dataset4
+architecture: council
+model: claude-opus-5-5
+rsnlme_version: RsNLME 3.2.0
+methodology_version: v7
+git_commit: "3d3f3beb"
+engine: rsnlme
+replicate: 9
+wall_clock_sec: 2127
+n_rsnlme_runs: 25
+tokens_total: 64251284
+tokens_scope: complete
+converged: yes
+minimization_problems: no
+covariance_step: successful
+condition_number: 410.88989
+vpc_performed: yes
+n_vpc_candidates: 2
+final_ofv: -646.50632
+final_ofv_definition: neg2ll_rsnlme
+engine_return_code: 3
+fit_tag: D-2cmt-transit12-comb-blk
+quality_flags: []
+eta_shrinkage_pct:
+  nCl: 6.56
+  nV: 11.14
+  nMeanDelayTime: 20.81
+eta_shrinkage_definition: sd_scale_1_minus_sd_eta_over_omega_sd
+dv_ipred_corr: 0.968
+n_observations: 476
+n_subjects: 74
+vpc_replicates: 1000
+vpc_seed: 1234
+vpc_pred_correction: none
+vpc_band_estimator: tidyvpc

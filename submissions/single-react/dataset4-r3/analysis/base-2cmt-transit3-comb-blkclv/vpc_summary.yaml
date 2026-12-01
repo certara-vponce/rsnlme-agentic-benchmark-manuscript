@@ -1,0 +1,63 @@
+tag: base-2cmt-transit3-comb-blkclv
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-09T09:56:32-0800
+elapsed_sec: 20.5
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/base-2cmt-transit3-comb-blkclv_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 1.0
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_base-2cmt-transit3-comb-blkclv_20261109_094620.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 26.1239227
+    tvV: 88.5508395
+    tvCl2: 15.6638109
+    tvV2: 23.3641858
+    tvMeanDelayTime: 0.5814185
+    tvCMultStdev: 0.1927001
+  residual_sd: 0.0131194
+  omega_diag:
+    nCl: 0.0990459
+    nV: 0.122139
+    nMeanDelayTime: 0.4777221
+  omega_form: block(nCl,nV) + diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_base-2cmt-transit3-comb-blkclv_overall_npc.csv
+  plot: vpc_base-2cmt-transit3-comb-blkclv_overall_npc.png

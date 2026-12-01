@@ -1,0 +1,64 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 5
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: medium
+  n_cmt: medium
+  absorption: high
+  residual: low
+  basis: >
+    absorption HIGH: Savic transit beat first-order and first-order+Tlag at matched compartment
+    count on clear margins against non-degenerate fits (1-cmt: transit n3 -554.35 vs first-order
+    -489.59, both confirmed; 2-cmt: transit n5 -606.88 vs first-order+Tlag -536.72, both usable).
+    The stage count n_transit is much less certain than the absorption class (see notes).
+    n_cmt MEDIUM: 2-cmt beat 1-cmt at every matched absorption, but only two of those pairs rest on
+    confirmed optima (B vs A -22.0, F vs E -35.1); 3-cmt (n3) did not improve. The distribution
+    half-life (0.75 h) overlaps the absorption timescale (MTT 0.54 h), so part of the peripheral
+    compartment may be absorbing absorption-shape misfit. IIV on V2 collapsed (99.4% shrinkage).
+    elimination LOW / tmdd LOW: single dose level; the only saturable fit (1-cmt transit6 +
+    parallel MM) put Vmax on its 0 boundary with no SEs - a degenerate, uninformative test.
+    residual LOW: only combined error was ever fitted; no alternative error class was tested.
+    multi_analyte HIGH: one analyte in the data. cellular_kinetics MEDIUM: small molecule; no
+    expansion/contraction candidate fitted, none indicated (monotone post-peak profile).
+notes: >
+  Engine RsNLME 3.2 (FOCE-ELS, sandwich SE). Selected P-2cmt-transit5-comb, -2LL -606.878
+  (RetCode 2, usable, all theta RSE < 6%, condition 432); transit uses the Savic convention
+  (n_transit = 5 transit compartments, Ktr = (n+1)/MTT = 6/MTT, MTT = mean transit time in h).
+  Selected as the best fit that passes the engine's usability gate; it is NOT the lowest -2LL
+  found. Runner-ups / better-but-unusable fits: T (P + CL-V OMEGA block) -632.26, RetCode 3,
+  unconfirmed because the 30-run budget was exhausted, condition 1280; 2-cmt transit n=9
+  -634.81 (no SEs; three starts gave three optima -579.8/-618.3/-634.8); 2-cmt transit n=6
+  -616.20 (no SEs; perturbed start -613.76). P's own perturbed start reached -613.80 (RetCode 3,
+  condition 25,270, additive-SD RSE 3099%), so the submitted optimum is local. The 2-cmt
+  transit -2LL kept improving with n up to 9 on a multimodal surface; n=5 is a usability choice,
+  not a likelihood optimum. Best usable alternatives: I (2-cmt transit3 + IIV on V2) -587.99,
+  H (3-cmt transit3) -586.35, N (1-cmt transit9) -583.17.
+  EXCLUDED - degenerate: C (1-cmt no ETA-Ka, Ka runaway), G (Tlag at 0 boundary), O (parallel
+  MM, Vmax at 0 boundary), D (1-cmt Tlag, Hessian not PD). Visual flags on the winner:
+  CWRES-vs-PRED trends to -0.5 at PRED 0.75-0.87 ng/mL (peak region) and DV-vs-PRED bends below
+  identity above PRED 0.55; VPC p95 under-predicted in the 2-4 h bin; QPC 0.21 (pen_interval),
+  cov_p50 1.0. The proposer's original panel was 1-cmt first-order based; transit absorption,
+  2-cmt-transit and the stage-count profile were coordinator extensions driven by worker
+  diagnostics. CL/F 25.4 L/h is below the NCA proxy (33.7 L/h), which over-states CL/F because
+  AUClast truncates at 8-9 h.

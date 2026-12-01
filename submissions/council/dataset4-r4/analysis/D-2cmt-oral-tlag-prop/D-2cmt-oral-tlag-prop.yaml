@@ -1,0 +1,37 @@
+tag: D-2cmt-oral-tlag-prop
+# Panel extension (aw-autonomous-execution §2.4 / panel §6.2e / EDA trigger T5): both finalists show a
+# positive terminal-phase CWRES trend (+0.4 at 8-9 h); combined error already tested (additive SD -> 0).
+# Stage-1 candidate B (2-cmt) re-specified with A's absorption (Tlag) as 4/5 stage-1 reviewers required.
+# SE method Fisher-Score: the Sandwich Hessian fails at a Tlag optimum (see A-1cmt-oral-tlag-prop).
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: proportional
+  sd: 0.2
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.09, 0.09, 1.0]
+initial_estimates:
+  tvCl: 26
+  tvV: 80
+  tvKa: 4
+  tvTlag: 0.2
+  tvV2: 40
+  tvCl2: 10
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Fisher-Score

@@ -1,0 +1,516 @@
+design:
+  n_subjects: 40
+  dose_levels: 250
+  n_doses_per_subject: 7.0
+  dose_times:
+  - 0.0
+  - 24.0
+  - 48.0
+  - 72.0
+  - 96.0
+  - 120.0
+  - 144.0
+  n_obs: 593
+  obs_per_subject:
+  - 15.0
+  - 14.0
+  - 15.25
+  min_obs_per_subject: 12
+  dvid: 1
+  rate_populated: no
+  n_rich: 40
+  n_sparse: 0
+binning:
+  max_in_bin: 40
+  n_subjects: 40
+  n_assigned: 593
+  max_abs_log_ratio: 0.213
+integrity:
+  duplicate_obs_id_time: 0
+  obs_dose_collisions: 0
+  near_dose:
+    DTIME:
+    - 24.0
+    - 48.0
+    - 72.0
+    - 96.0
+    - 120.0
+    - 144.0
+    side:
+    - pre-dose
+    - pre-dose
+    - pre-dose
+    - pre-dose
+    - pre-dose
+    - pre-dose
+    'n':
+    - 37
+    - 37
+    - 39
+    - 38
+    - 38
+    - 40
+  bracket: 'not computable: trough-only design (no post-dose samples within +/-1 h
+    of doses 2-7)'
+  monotonicity:
+    n_pairs: 322
+    n_rises: 97
+    n_subjects_with_rise: 40
+    max_rise_fold: 2.816
+  earliest_obs_h:
+  - 0.0671
+  - 0.2606
+  earliest_obs_frac_cmax_range:
+  - 0.498
+  - 1.0
+  obs_before_first_dose: 0
+  trough_deviation:
+    'n': 229
+    n_after_nominal: 0
+    min_dev: -0.4911
+    max_dev: -0.004
+  dose_free_trough_ratio_168_over_144:
+  - 0.97
+  - 0.798
+  - 1.099
+  jitter:
+    NTIME:
+    - 0.083
+    - 0.25
+    - 0.5
+    - 1.0
+    - 2.0
+    - 4.0
+    - 6.0
+    - 8.0
+    - 12.0
+    - 24.0
+    - 48.0
+    - 72.0
+    - 96.0
+    - 120.0
+    - 144.0
+    - 168.0
+    'n':
+    - 35.0
+    - 37.0
+    - 37.0
+    - 38.0
+    - 36.0
+    - 36.0
+    - 36.0
+    - 35.0
+    - 35.0
+    - 37.0
+    - 37.0
+    - 39.0
+    - 38.0
+    - 38.0
+    - 40.0
+    - 39.0
+    dev_min:
+    - -0.0159
+    - -0.0163
+    - -0.024
+    - -0.0495
+    - -0.0998
+    - -0.156
+    - -0.191
+    - -0.196
+    - -0.378
+    - -0.484
+    - -0.461
+    - -0.49
+    - -0.491
+    - -0.48
+    - -0.488
+    - -0.497
+    dev_max:
+    - 0.0157
+    - 0.0166
+    - 0.024
+    - 0.0494
+    - 0.0966
+    - 0.194
+    - 0.199
+    - 0.198
+    - 0.384
+    - -0.0334
+    - -0.0076
+    - -0.007
+    - -0.006
+    - -0.023
+    - -0.004
+    - -0.013
+    med_abs_reldev_pct:
+    - 10.7
+    - 4.64
+    - 2.8
+    - 2.93
+    - 3.15
+    - 2.04
+    - 1.97
+    - 1.22
+    - 1.8
+    - 0.993
+    - 0.47
+    - 0.421
+    - 0.318
+    - 0.191
+    - 0.15
+    - 0.171
+    rho:
+    - -0.263
+    - -0.288
+    - 0.193
+    - -0.106
+    - -0.345
+    - 0.0775
+    - -0.0891
+    - 0.044
+    - -0.541
+    - -0.178
+    - 0.0768
+    - -0.1
+    - -0.166
+    - -0.132
+    - 0.206
+    - 0.0183
+    p:
+    - 0.127
+    - 0.0838
+    - 0.253
+    - 0.528
+    - 0.0395
+    - 0.653
+    - 0.605
+    - 0.802
+    - 0.000788
+    - 0.291
+    - 0.651
+    - 0.543
+    - 0.319
+    - 0.429
+    - 0.202
+    - 0.912
+    slope_ldv_per_h:
+    - -8.11
+    - -7.92
+    - 4.48
+    - -0.49
+    - -2.01
+    - 0.248
+    - -0.257
+    - -0.0259
+    - -0.769
+    - -1.14
+    - 0.207
+    - -0.588
+    - -1.78
+    - -1.04
+    - 1.29
+    - -0.322
+    expected_sign:
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+    - negative (declining profile)
+median_bins_dropped: []
+missing:
+  total_missing: 47
+  subjects_with_missing: 30
+dv_span:
+  min: 0.0298
+  max: 18.9
+  median: 3.47
+  orders_of_magnitude: 2.8
+  day1_orders: 2.65
+phases:
+  median_k_early: 0.135
+  median_k_mid: 0.0682
+  median_k_late: 0.0979
+  ratio_early_late_median_IQR:
+  - 1.67
+  - -0.273
+  - 3.64
+  n_ratio_gt_1.5: 21
+  n_ratio_gt_2: 16
+  t_half_early_h: 5.12
+  t_half_late_h: 7.08
+  n_mid_slower_than_late: 29
+  n_mid_slower_than_late_by_25pct: 24
+  ratio_mid_late_median_IQR:
+  - 0.647
+  - 0.248
+  - 1.04
+  binom_p_mid_slower: 0.00643
+  median_profile_k:
+  - 0.0733
+  - 0.0469
+  - 0.11
+  - 0.0857
+outliers_untuned:
+  rule: troughs vs nominal-time cohort median (measures IIV, not outliers)
+  'n': 53
+outliers:
+  rule: 'day 1: within-subject loess(log10 DV ~ log TIME, degree 2, span 0.75); troughs
+    (48-168 h): vs subject''s own trough median; |resid|>0.5'
+  n_flagged: 0
+  rate_pct: 0.0
+  resid_sd_day1: 0.0517
+  flagged: none
+secondary_peaks:
+  sweep:
+  - 5
+  - 5
+  - 4
+  - 0
+  thresholds_x_resid_sd:
+  - 2.0
+  - 3.0
+  - 5.0
+  - 10.0
+covariates:
+  continuous:
+    name:
+    - AGE
+    - WT
+    'N':
+    - 40.0
+    - 40.0
+    missing:
+    - 0.0
+    - 0.0
+    mean:
+    - 45.31
+    - 70.47
+    SD:
+    - 16.31
+    - 12.08
+    median:
+    - 43.45
+    - 68.9
+    Q1:
+    - 32.7
+    - 61.15
+    Q3:
+    - 57.22
+    - 78.93
+    min:
+    - 19.0
+    - 48.6
+    max:
+    - 74.8
+    - 101.2
+  sexf:
+    SEXF:
+    - 0
+    - 1
+    'n':
+    - 15
+    - 25
+    pct:
+    - 37.5
+    - 62.5
+  wt_age_cor:
+  - -0.194
+  - -0.152
+  by_sex:
+    name:
+    - AGE
+    - AGE
+    - WT
+    - WT
+    SEXF:
+    - 0.0
+    - 1.0
+    - 0.0
+    - 1.0
+    median:
+    - 38.1
+    - 45.9
+    - 78.7
+    - 62.9
+    Q1:
+    - 31.55
+    - 32.8
+    - 67.15
+    - 57.7
+    Q3:
+    - 49.05
+    - 63.9
+    - 87.3
+    - 71.1
+c0_nondeclining_first_two:
+  'n': 20
+  of: 40
+  ids:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 16
+  - 17
+  - 18
+  - 25
+  - 30
+  - 32
+  - 38
+  - 40
+  handling: C0 set to first observed conc when the first two samples do not decline
+nca:
+  interval: 0-24 h after dose 1 (first rich interval); C0 back-extrapolated log-linearly
+    from first two samples (IV bolus)
+  coverage:
+  - 1.0
+  - 1.0
+  - 0.975
+  table:
+    metric:
+    - C0
+    - auclast
+    - cav
+    - half.life
+    - lambda.z
+    - adj.r.squared
+    - lambda.z.n.points
+    - aucinf.obs
+    - aucpext.obs
+    - CL_nca
+    - V0
+    - Vz
+    median_IQR:
+    - 8.03 [6.52-10.2]
+    - 81.5 [67.4-99]
+    - 3.4 [2.81-4.13]
+    - 8.15 [4.99-9.62]
+    - 0.085 [0.0721-0.139]
+    - 0.987 [0.958-0.997]
+    - 3 [3-5]
+    - 101 [78.9-121]
+    - 13.9 [5.71-19]
+    - 2.47 [2.06-3.17]
+    - 31.1 [24.5-38.4]
+    - 26.4 [21.9-37.9]
+  n_thalf_lt3pts_or_r2_lt_0.8: 7
+accumulation:
+  table:
+    k:
+    - 1.0
+    - 2.0
+    - 3.0
+    - 4.0
+    - 5.0
+    - 6.0
+    - 7.0
+    'n':
+    - 37.0
+    - 34.0
+    - 36.0
+    - 36.0
+    - 35.0
+    - 37.0
+    - 36.0
+    med_R_obs:
+    - 1.0
+    - 1.04
+    - 1.16
+    - 1.15
+    - 1.14
+    - 1.19
+    - 1.05
+    med_R_pred_indiv:
+    - 1.0
+    - 1.08
+    - 1.13
+    - 1.14
+    - 1.15
+    - 1.14
+    - 1.15
+    R_pred_medlz:
+    - 1.0
+    - 1.13
+    - 1.15
+    - 1.15
+    - 1.15
+    - 1.15
+    - 1.15
+    n_above_pred:
+    - 0.0
+    - 12.0
+    - 18.0
+    - 19.0
+    - 14.0
+    - 18.0
+    - 10.0
+    med_trough:
+    - 1.01
+    - 1.17
+    - 1.28
+    - 1.08
+    - 1.26
+    - 1.07
+    - 1.17
+  lambda_z_median: 0.085
+  thalf_first_interval: 8.15
+  implied_thalf_k6: 9.04
+  implied_thalf_k7: 5.61
+exposure_cov:
+  continuous:
+    metric:
+    - AUC0-24/dose
+    - AUC0-24/dose
+    - C0/dose
+    - C0/dose
+    - Ctrough168/dose
+    - Ctrough168/dose
+    cov:
+    - AGE
+    - WT
+    - AGE
+    - WT
+    - AGE
+    - WT
+    fold_p10_p90:
+    - 1.01
+    - 0.989
+    - 0.813
+    - 1.08
+    - 1.99
+    - 1.49
+    r:
+    - 0.0105
+    - -0.0173
+    - -0.195
+    - 0.0697
+    - 0.262
+    - 0.149
+  sex:
+    metric:
+    - AUC0-24/dose
+    - C0/dose
+    - Ctrough168/dose
+    ratio_F_over_M:
+    - 1.04
+    - 1.01
+    - 1.16

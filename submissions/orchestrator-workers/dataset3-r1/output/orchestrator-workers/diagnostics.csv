@@ -1,0 +1,13 @@
+letter,ofv,converged,usable,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,5528.66,yes,yes,20998.5,"Ka RSE 274%","omega-V shrink 99.5%","T1 trough misfit; S1 dose trend; tlag at bound",,ranked (near-degenerate)
+B,5356.26,yes,no,,"no SEs (non-PD Hessian)","omega-V 99.6%",,,EXCLUDED - unusable
+C,5338.96,yes,yes,47.2,,"omega-V 99.9%","T1; S1 dose-normalised trend",,ranked
+D,5195.27,yes,yes,298.8,,"omega-V 97.5%","T1",,ranked
+E,5547.93,yes,no,,"no SEs; V2 -> 0.0018",,,,EXCLUDED - unusable
+H,5338.97,yes,yes,56.5,,"MDT 42.1%","T1; S1 dose trend",,ranked; confirmed (H2 5338.97)
+F,5240.29,yes,yes,257.1,"Vmax-Km corr 0.988","MDT 50.0%","T1; over-corrects S1 dose trend",0.407 (200 rep),finalist; confirmed (F2 5240.29)
+G,5195.19,yes,yes,394.2,"Vmax-Km corr -0.97","MDT 50.1%","T1 (Day-1 troughs x8-14 under, SS troughs x1.8-2.2 over); peak spread overstated","0.296 (1000 rep); 0.388 (200 rep)",WINNER; confirmed (G2 5195.28)
+J,6371.11,yes,yes,86.2,,"53.6%","early-time misfit",,ranked
+I,5187.42,yes,yes,210.5,,"omega-Vmax 71.5%","as G","0.374 (1000 rep)",finalist; confirmed (I2 5187.78)
+K,~5195.3 (engine trace),pending at submission,,,"V2 -> 0.028 L",,,,degenerate peripheral compartment
+S,6128.10 (2354 obs),yes,yes,486.4,"Vmax RSE 259%","45.2%",,,sensitivity only

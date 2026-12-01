@@ -1,0 +1,2 @@
+"file","model","strat","pc","dvid","xvar","n_obs","n_replicates","bin_method","n_bins","n_bin_cells","log_x","log_y","cov_p05","cov_p50","cov_p95","stats_file","caption"
+"vpc_A-1cmt-iv-prop_overall_npc_tad.png","A-1cmt-iv-prop","overall",FALSE,NA,"TAD",593,1000,"eqcut",15,15,FALSE,FALSE,1,0.933,1,"vpc_stats_A-1cmt-iv-prop_overall_npc_tad.csv","VPC, 15 bins (eqcut), 1000 replicates, x = TAD"

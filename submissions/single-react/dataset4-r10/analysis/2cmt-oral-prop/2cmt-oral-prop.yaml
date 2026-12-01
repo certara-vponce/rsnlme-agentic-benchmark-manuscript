@@ -1,0 +1,32 @@
+tag: 2cmt-oral-prop
+data: ../dataset4_nlme_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: proportional
+  sd: 0.2
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.09, 0.09, 0.5]
+initial_estimates:
+  tvCl: 26
+  tvV: 60
+  tvV2: 60
+  tvCl2: 10
+  tvKa: 2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

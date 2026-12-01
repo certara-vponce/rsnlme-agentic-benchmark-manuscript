@@ -1,0 +1,62 @@
+tag: T-2cmt-transit6-prop-blockClV
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-08T20:55:09-0800
+elapsed_sec: 32.9
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/T-2cmt-transit6-prop-blockClV_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 475
+fit_source: fitmodel_T-2cmt-transit6-prop-blockClV_20261108_204917.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 25.7433318
+    tvV: 94.0250946
+    tvCl2: 11.3197898
+    tvV2: 19.4519622
+    tvMeanDelayTime: 0.5178616
+  residual_sd: 0.1850088
+  omega_diag:
+    nCl: 0.0980542
+    nV: 0.1080741
+    nMeanDelayTime: 0.4814154
+  omega_form: block(nCl,nV) + diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_T-2cmt-transit6-prop-blockClV_overall_npc.csv
+  plot: vpc_T-2cmt-transit6-prop-blockClV_overall_npc.png

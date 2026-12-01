@@ -1,0 +1,36 @@
+tag: iter3-2cmt-transit9-iivv2-comb-c1
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+# Iteration 3 arm C start C1: C2 + IIV on V2 from C2 best estimates: 2-cmt, transit n=9, linear elimination, combined error.
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 9
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.0175
+  prop_cv: 0.169
+iiv:
+  params: [Cl, V, MeanDelayTime, V2]
+  block: false
+  values: [0.101, 0.123, 0.439, 0.10]
+initial_estimates:
+  tvCl: 25.31
+  tvV: 95.8
+  tvCl2: 12.69
+  tvV2: 21.45
+  tvMeanDelayTime: 0.535
+
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

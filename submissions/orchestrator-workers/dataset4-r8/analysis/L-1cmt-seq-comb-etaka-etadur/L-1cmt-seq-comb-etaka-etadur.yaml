@@ -1,0 +1,32 @@
+tag: L-1cmt-seq-comb-etaka-etadur
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: sequential
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.015
+  prop_cv: 0.15
+iiv:
+  params: [Cl, V, Ka, DurZero]
+  block: false
+  values: [0.1, 0.07, 0.8, 0.6]
+initial_estimates:
+  tvKa: 3
+  tvV: 105
+  tvCl: 26
+  tvDurZero: 0.6
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

@@ -1,0 +1,49 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 8
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: mixed
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    Absorption: transit vs first-order fitted on equal parameter count, -2LL -585.0 vs -493.3 (1-cmt)
+    with clean usable fits; lag time never produced SEs. n_transit=8 best of {1,3,5,8,12} on 1-cmt and
+    {5,6,8,10} on 2-cmt, several 2-cmt chain lengths unusable. n_cmt: 2-cmt beats the compartment-dropped
+    model by 51.8 (3 df) and removes a named terminal CWRES trend, but Q has RSE 104%, peripheral IIV
+    collapsed to the boundary (98% shrinkage) when tried, and -2LL is reproducible only to ~+/-10.
+    Elimination/TMDD: single dose level, untestable by design; the parallel linear+MM candidate ran
+    Vmax to its zero boundary (degenerate), so it is not a fair rejection. Residual: the combined model
+    collapsed its additive SD to ~0 with no SEs (degenerate alternative). Single analyte, small molecule.
+notes: >
+  Moxonidine, single 100 ug oral dose, 74 subjects. Final model 2cmt-transit8-prop-blockClV (RsNLME 3.2,
+  FOCE-ELS): 2-compartment linear disposition, Savic transit absorption with n_transit = 8 transit
+  compartments (n+1 = 9 stages, Ktr = 9/MTT, MTT a mean transit time in hours, no Ka), proportional
+  error on the natural scale, IIV on CL, V, MTT with a CL-V covariance (MTT diagonal).
+  Fitted on the defect-excluded record set (ID 33's TIME-0 observation with DV>0 removed, 475 obs);
+  the full-data sensitivity fit (476 obs) changes no parameter by more than 2.1%.
+  Runner-up: 1cmt-transit8-prop (compartment-dropped), -2LL -585.03 vs -636.81 (delta 51.8, 3 df);
+  best first-order absorption candidate base-2cmt-oral-prop -516.66.
+  Parameter labels: V = central volume (V/F), VP = peripheral volume, Q = intercompartmental clearance
+  (all apparent, F not estimated).

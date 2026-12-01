@@ -1,0 +1,68 @@
+schema_version: 1
+model:
+  n_cmt: 2                    # central (A1) + peripheral (A2); the 6 chain compartments (Aa, At1-At4, Ad) are absorption, not disposition
+  absorption: transit
+  n_transit: 5                # Savic convention: 5 transit compartments + 1 absorption compartment, all emptying at Ktr = (5+1)/MTT
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: mixed          # CL-V correlated block (r = 0.67) + diagonal MTT; no IIV on Q or VP
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: low
+  basis: >
+    n_cmt: on a usable fit at a confirmed optimum, 2-cmt beats 1-cmt (J) by -29.2 -2LL
+    for 2 df (14.6 per parameter; Q RSE 18%, VP RSE 12.5%, no boundary). The 3-cmt
+    alternative (Q) was degenerate (no SEs). IIV on VP gave 85.8% shrinkage. The
+    selection review also noted that sampling ends at 9 h and the EDA saw a
+    mono-exponential 2-8 h decline, so part of the gain could be absorption-phase misfit.
+    Rated medium.
+    absorption: transit beats first-order at equal parameter count (D vs A, -64.8, both
+    clean and confirmed). The stage-count bracket peaks at n=5 on 1-cmt and n=5 beats n=3
+    on 2-cmt by 18.3. But first-order+Tlag (C) and 2-cmt n=7 (P) were degenerate, and
+    Tlag on 2-cmt was never fitted. Rated medium.
+    elimination: a single dose level makes linearity untestable by design. Parallel
+    linear+MM collapsed to Vmax ~ 0 on 1-cmt (R). On 2-cmt (S) it landed at a local
+    optimum 6.2 worse than the nested linear model, with Km correlating 0.95 with VP.
+    The linear declaration is an assumption. Rated low.
+    tmdd: oral small molecule, so target-mediated disposition is mechanistically
+    implausible, and the only saturable fits gave no gain. Not identifiable on this design.
+    residual: combined error was used on every candidate because the t = 0 record of
+    ID 33 is predicted as 0. No proportional-only or log-domain alternative was fitted.
+    Rated low (axis not exercised).
+notes: >
+  Final model L-2cmt-transit5-comb-blockClV, at its perturbed-start optimum (run dir
+  L-2cmt-transit5-comb-blockClV-pert): -2LL -635.727 (RsNLME, FOCE-ELS), 11 parameters,
+  condition number 334. All SEs were estimated and no estimate is at a bound.
+  Runner-up (usable): O-2cmt-transit3-comb-blockClV, -2LL -617.40 (+18.3).
+  Best 1-cmt: J-1cmt-transit5-comb-blockClV, -2LL -606.53 (+29.2, 2 fewer parameters).
+  EXCLUDED as unusable: C (1cmt FO+Tlag), F (2cmt transit3 diag), K (1cmt transit7+block),
+  N (L + IIV on VP), P (2cmt transit7+block, -2LL -637.27, no SEs), Q (3cmt transit5+block),
+  R (1cmt transit5 + linear+MM, Vmax at its bound). All failed the plausibility gate, almost
+  all on a refused covariance step. E (no ETA on KA) is usable, but KA runs to the bolus limit.
+  Transit convention is Savic: MTT is the mean transit time in hours, Ktr = (n+1)/MTT = 6/MTT;
+  there is no KA parameter. Residual: combined, natural domain. The proportional SD is a fixed
+  effect in RsNLME and is reported as a SIGMA (prop-err).
+  Unresolved signatures on the winner:
+  - the population peak is mildly over-predicted (PRED 0.6-0.85 ng/mL, 1-2 h);
+  - the VPC observed 95th percentile is above its simulated band at 2-4 h (cov_p95 0.83).
+  QPC 0.181 (pen_interval); cov_p50 1.00.
+  The structure proposer's panel did not contain the final structure. It was reached
+  by worker-recommended and rule-triggered extensions over four fitting waves.

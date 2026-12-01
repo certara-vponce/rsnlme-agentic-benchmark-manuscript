@@ -1,0 +1,49 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: low
+  basis: >
+    n_cmt medium: a 2-cmt linear alternative was fitted (probe-2cmt-iv-prop) and gained only
+    0.003 in -2LL for 2 extra parameters, but that fit was degenerate (V2 collapsed to 0.05 L, no
+    standard errors, plausibility gate refused it), so it is not rated high. elimination low:
+    never fitted -- single dose level, saturable elimination not identifiable by design; linear is
+    an assumption supported only indirectly (trough accumulation matches linear superposition,
+    R_obs 1.19 vs 1.15). tmdd low: never fitted (small molecule, no cue). residual low: no
+    alternative error class (combined/additive) was fitted; proportional chosen on clean
+    diagnostics only. absorption/multi_analyte/cellular_kinetics high: fixed by design (IV bolus
+    into central, one analyte, small molecule with monotone decline).
+notes: >
+  Evaluator-optimizer loop (RsNLME 3.2, FOCE-ELS): ACCEPT at iteration 1 of 3 -- the Evaluator
+  found clean GOF/CWRES (0% beyond +/-4, no CWRES-vs-PRED trend), RSE <= 21%, shrinkage <= 6.5%,
+  condition number 13, and confirmed the ACCEPT after the final-choice VPC/QPC (qpc 0.185,
+  largest penalty pen_interval, cov_p50 0.933). The loop never changed the structure: the first
+  proposal (1-cmt IV linear, IIV CL+V, proportional) was accepted. By the autonomy rules a
+  perturbed-start re-fit reproduced the optimum (-2LL 1232.3646 vs 1232.3645) and the
+  Generator's named 2-cmt probe was fitted and found degenerate. Runner-up: probe-2cmt-iv-prop,
+  -2LL 1232.362 (unusable: no SEs, V2 -> 0.05 L). Elimination linearity is untested by design
+  (single 250 mg dose level). Final -2LL 1232.365 (RsNLME).

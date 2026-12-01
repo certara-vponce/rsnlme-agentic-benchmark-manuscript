@@ -1,0 +1,33 @@
+# Candidate F: D's structure with an OMEGA block over Cl+V (panel §1b / §6.2c; 40 subj x ~13 obs).
+# Nested with D: +1 covariance term (1 df).
+tag: F-1cmt-iv-linmm-prop-blockClV
+data: ../dataset2.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.25
+iiv:
+  params: [Cl, V]
+  block_params: [Cl, V]
+  values: [0.08, 0.07]
+initial_estimates:
+  tvCl: 0.21
+  tvV: 2.95
+  tvVmax: 0.036
+  tvKm: 0.21
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

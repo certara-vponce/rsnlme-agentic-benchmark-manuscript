@@ -1,0 +1,34 @@
+tag: iter3-2cmt-transit10-comb-start3
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 10
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.018
+  prop_cv: 0.167
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.15, 0.15, 0.80]   # third start
+initial_estimates:
+  tvCl: 25.3
+  tvV: 96.7
+  tvMeanDelayTime: 0.526
+  tvV2: 30
+  tvCl2: 10
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

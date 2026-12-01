@@ -1,0 +1,4 @@
+Scenario,Label,nCl,nV,nMeanDelayTime
+WorkFlow,nCl,0.0132443653514249,0,0
+WorkFlow,nV,0,0.0196516794350373,0
+WorkFlow,nMeanDelayTime,0,0,0.122720118981488

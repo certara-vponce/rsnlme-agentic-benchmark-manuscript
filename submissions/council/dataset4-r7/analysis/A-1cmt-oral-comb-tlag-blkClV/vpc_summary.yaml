@@ -1,0 +1,62 @@
+tag: A-1cmt-oral-comb-tlag-blkClV
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-21T12:51:22+0100
+elapsed_sec: 12.6
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/A-1cmt-oral-comb-tlag-blkClV_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_A-1cmt-oral-comb-tlag-blkClV_20261121_125014.rds
+applied_fit:
+  fixed_effects:
+    tvKa: 4.1014189
+    tvV: 103.6228417
+    tvCl: 26.9161203
+    tvTlag: 0.2062027
+    tvCMultStdev: 0.2255758
+  residual_sd: 0.0125283
+  omega_diag:
+    nCl: 0.0971149
+    nV: 0.0738646
+    nKa: 1.9956275
+  omega_form: block(nCl,nV) + diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_A-1cmt-oral-comb-tlag-blkClV_overall_npc.csv
+  plot: vpc_A-1cmt-oral-comb-tlag-blkClV_overall_npc.png

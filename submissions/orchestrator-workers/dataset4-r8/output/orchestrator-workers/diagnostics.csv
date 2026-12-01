@@ -1,0 +1,13 @@
+letter,ofv,n_obs,converged,usable,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,-516.02,476,yes,no,NA,"no SEs (non-pos-def Hessian)",none,not rendered,NOT RUN,EXCLUDED - unusable
+B,-489.59,476,yes,yes,203,none,none,"CWRES +-4 0.0%; 0.5-1 h -0.14 / 1-2 h +0.20 (missing delay); 6-9 h +0.26",NOT RUN,ranked
+C,-536.07,476,yes,yes,422,none,none,"CWRES +-4 0.2%; 0.5-1 h -0.28; top PRED decile widest spread",NOT RUN,ranked
+D,-554.35,476,yes,yes,240,none,none,"CWRES +-4 0.2%; 6-9 h +0.38; CWRES-vs-PRED monotone +0.44 -> -0.40",NOT RUN,ranked (ODE solver)
+E,-611.26,476,yes,yes,416,"tvKa 62%; omega Ka RSE 93%","Ka 35.3%","CWRES +-4 0.0%; 0.5-1 h -0.52; 6-9 h +0.47; PRED quintiles +0.54 -> -0.37",NOT RUN,ranked (runner-up)
+F,-680.44,476,yes,yes,866,none,none,"CWRES +-4 0.0%; 0.5-1 h -0.65; top PRED quintile -0.57; 6-9 h +0.08",NOT RUN,winner structure (best of 3 starts: -674.08 / -680.44 / -614.58)
+G,-588.34,476,yes,no,NA,"no SEs (Cholesky failure)",none,not rendered,NOT RUN,EXCLUDED - unusable
+H,-677.30,476,yes,yes,2722,"Q 45%; omega V2 RSE 62%","V2 53.1%","CWRES +-4 0.0%; loess 0.95 vs PRED",NOT RUN,uninformative - did not reach nested optimum (2 starts)
+I,-463.45,476,yes,yes,345,"prop SD 44%",none,"CWRES +-4 0.0%; loess 1.03 vs PRED",NOT RUN,uninformative - 3 starts all ~217 worse than nested F
+J,-606.44,476,yes,yes,3827128,none,"Ka 37.3%","CWRES +-4 0.0%; loess 1.20 vs PRED",NOT RUN,degenerate - Km -> 32900 (linear limit); attempt 1 unusable
+K,-679.62,475,yes,yes,675,none,none,"CWRES +-4 0.0%; 0.25-1 h onset under-predicted; CWRES-vs-PRED to -0.6 at PRED>0.6","0.367 (pen_interval), cov_p50 0.833",FINAL (K2; best of 3 starts: -664.19 / -679.62 / -664.19)
+L,-558.78,476,yes,no,NA,"no SEs (non-pos-def Hessian)","Ka 41.9%, DurZero 43.6%",not rendered,NOT RUN,EXCLUDED - unusable

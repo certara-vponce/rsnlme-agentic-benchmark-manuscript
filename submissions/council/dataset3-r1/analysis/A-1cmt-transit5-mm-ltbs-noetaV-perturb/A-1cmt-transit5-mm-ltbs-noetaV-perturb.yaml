@@ -1,0 +1,8 @@
+tag: A-1cmt-transit5-mm-ltbs-noetaV-perturb
+data: ../dataset3_nobase.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 1, absorption: transit, n_transit: 5, parameterization: clearance, elimination: michaelis-menten, tlag: false, closed_form: false}
+residual: {model: log-additive, sd: 0.4}
+iiv: {params: [Vmax, MeanDelayTime], block: false, values: [0.2, 0.5]}
+initial_estimates: {tvVmax: 260, tvKm: 15, tvV: 55, tvMeanDelayTime: 1.6}
+engine: {method: FOCE-ELS, num_iterations: 1000, ode: DVERK, fast_optimization: InnerAD, std_err: Sandwich}

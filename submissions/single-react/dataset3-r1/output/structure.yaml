@@ -1,0 +1,57 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 12
+  elimination: mixed
+  tmdd:
+    present: false
+    approximation: mm
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, MTT]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: log
+confidence:
+  overall: medium
+  elimination: medium
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    Absorption: first-order (B) and lag-time (A/A2) fitted and rejected by >600 on -2LL against every
+    transit chain; chain length scanned 3/5/8/12/20 and peaks at 12 (only to that resolution).
+    Elimination: parallel linear+MM beats linear on every chain by 144-315 (2 df, nested), Vmax/Km
+    RSE <= 20%, and day-1 SAD AUC/dose rises with dose - but unmodelled autoinduction (strong in EDA)
+    also makes late/low concentrations fall faster, so part of the saturable term may be absorbing it:
+    medium. TMDD absent: oral small molecule; saturation read as enzyme-capacity MM, full TMDD not
+    fitted: medium. n_cmt: the 2-cmt alternative (G) collapsed (V2 -> 0.12 L), a degenerate test:
+    medium. Residual: constant CV on the log scale (L) beats constant CV on the natural scale (N, proportional)
+    by 361.6 on Jacobian-corrected -2LL at equal parameter count, and N shows a CWRES-vs-PRED trend; combined
+    (additive + proportional) error was not fitted: medium.
+notes: >
+  Final model L-1cmt-transit12-linmm-logadd (RsNLME 3.2, FOCE-ELS): 1-cmt, Savic transit absorption with
+  n_transit = 12 transit compartments (13 stages in series, Ktr = (n+1)/MTT, no Ka; MTT is the mean transit
+  time in h), parallel linear + Michaelis-Menten elimination (Cl*C + Vmax*C/(Km+C); Vmax in mg/h, Km in
+  mg/L), log-additive residual (constant CV, log domain), diagonal IIV on CL and MTT. -2LL 4699.78,
+  confirmed from a perturbed start (L2, -2LL 4699.78). Runner-up J-1cmt-transit8-linmm-logadd, -2LL
+  4745.79 (BIC 4807.3 vs 4761.3; QPC 0.407 vs 0.399, within the 0.02 tie margin). Residual-domain probe
+  N (same structure, natural-scale proportional error): -2LL 2123.66 vs L's Jacobian-corrected 1762.03; L kept.
+  The 1000-replicate pcVPC of L gives QPC 0.434 (pen_cov_med, cov_p50 0.667). IIV on V was dropped:
+  it collapsed to ~0 in every model that carried it. Primary record set excludes the 160 observation
+  records with DV == 1e-4 (dataset floor placeholder; 88 are first-dose predose samples timestamped
+  0.001-0.099 h after the dose); 2194 observations. Full-data sensitivity fit K2 (2354 obs) moves the
+  structural parameters by < 7% (Cl +2.8%, Vmax -6.7%, Km -2.0%, V -0.8%, MTT 0.0%) and the residual SD by
+  +20%. Not modelled: time-varying clearance (autoinduction - MAD day-8/day-1 AUC 0.72, troughs 9-fold
+  below superposition, t1/2 3.6 -> 2.3 h); neither the spec grammar nor this schema has a time-varying-CL
+  axis. CWRES vs TIME retains the signature (day 1 +0.4, day 7-8 -0.7), and the time-constant CL/Vmax/Km
+  are averages over pre- and post-induction states.

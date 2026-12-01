@@ -1,0 +1,64 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  n_cmt_per_analyte: ~
+  absorption: transit
+  n_transit: 4
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, VC, MTT]
+    structure: mixed
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: low
+  basis: >
+    n_cmt: the 1-cmt alternative was fitted at every transit count and loses at matched
+    absorption (nested Q vs T, 1-cmt transit4 block: d(-2LL) 25.5 for 2 df; F vs E +33.6),
+    with Q/V2 RSE 13%/11%; held at medium because the peripheral alpha phase (t1/2 0.79 h)
+    overlaps the absorption window, IIV on V2 collapsed when tried (G, 99.6% shrinkage, so the
+    shrinkage limb is effectively unsupported), the 2-cmt fits at n_transit >= 5 all lost the
+    Hessian at V2, and BIC favours the best 1-cmt (O, n=7) by 4.2.
+    absorption: transit beat first-order by >60 points at equal k, and the hard-lag model was
+    degenerate (Hessian kink); the stage count n=4 is the largest usable 2-cmt value, while
+    unusable n=5-7 fits reached lower -2LL, so the n_transit value is partly a usability call.
+    elimination/tmdd: one dose level makes saturable elimination untestable by design; the one
+    parallel linear+MM fit (K) collapsed to Vmax=0 (degenerate), so its rejection is
+    uninformative. residual: combined error was imposed on every candidate (TIME=0 observation)
+    and never compared against an alternative class. multi_analyte / cellular_kinetics: one
+    measured analyte, oral small molecule (design facts).
+notes: >
+  Final model = candidate Q (2-cmt, Savic transit chain n_transit=4 with Ktr=(n+1)/MTT=5/MTT,
+  no Ka; linear elimination; IIV Cl-V covariance block + diagonal IIV on MTT; combined additive +
+  proportional error on the natural scale), at its perturbed-start optimum Q-p1 (-2LL -624.645;
+  reference start -623.133). RsNLME -2LL includes N*log(2*pi). Runner-up: O-1cmt-transit7-comb-blockClV (best start -616.52, 9 params; AIC -598.5 vs Q
+  -602.6, BIC -561.0 vs Q -556.8; QPC 0.198 vs Q 0.177). Nested 1-cmt comparator T (transit4
+  block) -599.13. EXCLUDED - usability gate (converged, no standard errors): D (1-cmt FO + Tlag,
+  -515.78), J (2-cmt transit5 diag, -607.21), K (1-cmt transit3 + parallel linear+MM, Vmax at 0
+  bound), L/R/M (2-cmt transit5/6/7 block, -632.70/-640.93/-644.79; Hessian not PD at V2),
+  S (sensitivity, 16 shifted-schedule subjects excluded; central parameters stable). Winner's
+  unresolved visual/VPC flags: population peak over-predicted at 0.75-1.25 h (CWRES -0.41;
+  shared by every transit candidate, partly carried by the 16 shifted and 5 slow-onset
+  subjects), and one VPC p95 miss in the 2.1-4.3 h bin; final 1000-replicate QPC 0.158
+  (pen_interval), cov_p50 1.00. The structure-proposer's 4-candidate batch (1-cmt FO base,
+  2-cmt FO, no ETA-Ka, Tlag) did not contain the final structure; transit absorption, the
+  Cl-V block and the stage-count bracket were coordinator extensions driven by the diagnostics
+  workers (14 further structures + 5 perturbed starts + 1 sensitivity fit; 25/30 fit budget).
+  n_cmt counted from the fitted PML (A1 central + A2 peripheral; the Aa/At1-At3/Ad transit
+  stages excluded), matching the proposal-time definition.

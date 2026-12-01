@@ -1,0 +1,58 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  n_cmt_per_analyte: ~
+  absorption: transit
+  n_transit: 9
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, VC, MTT]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: low
+  basis: >
+    Absorption: usable first-order (2-cmt, -2LL -511.6) and lag-time (-536.7)
+    alternatives were fitted and lost to the Savic transit chain by 109 and 84
+    points, at equal or fewer parameters. n_cmt: 2-cmt beat 1-cmt by 22 points
+    (2 df) and the peripheral thetas are precise (V2 14%, Q 31% RSE). Rated
+    medium because IIV on V2 collapsed to the boundary (shrinkage 99.9%), the
+    1-cmt transit comparator has no SEs, and 3-cmt was degenerate. Elimination:
+    single 100 ug dose level, so linearity is untestable; the parallel-MM fit
+    put Vmax on its 0 boundary (degenerate), hence low. Residual: combined was
+    used panel-wide (TIME=0 record); no proportional-only or additive-only fit
+    exists, hence low. Multi-analyte and cellular kinetics are design facts
+    (one DVID; oral small molecule).
+notes: >
+  Final model 2cmt-transit9-comb (RsNLME 3.2, FOCE-ELS, -2LL -621.16, 10
+  estimated parameters, cond 505). Transit uses the Savic convention: n_transit
+  = 9 transit compartments, i.e. a 10-stage Erlang chain, each stage emptying at
+  Ktr = (n+1)/MTT = 10/MTT, no Ka; MTT is a mean transit time in hours. The
+  n_transit profile is non-smooth: n = 7 gave -611.3, n = 8 -617.4, n = 10
+  -584.5 and n = 12 -567.8, so the stage count is poorly determined in 7-9.
+  Runner-up: 2cmt-transit7-comb (-2LL -611.32; QPC 0.299 vs 0.265). Better optima
+  exist but are unusable (no SEs): the same structure from a perturbed start
+  (-635.5), and a Cl-V OMEGA block (-643.2, reproduced from two starts,
+  r = 0.61). Fit on 2-cmt first-order absorption, the block was usable and
+  significant (r = 0.83), so the diagonal IIV declared here is very probably an
+  under-statement of a real Cl-V correlation. Combined error everywhere because
+  one observation sits at TIME = 0 (ID 33), where the oral model predicts 0.
+  No covariates (benchmark scope). Parameters are apparent (CL/F, V/F, Q/F,
+  VP/F); oral bioavailability is not identifiable.

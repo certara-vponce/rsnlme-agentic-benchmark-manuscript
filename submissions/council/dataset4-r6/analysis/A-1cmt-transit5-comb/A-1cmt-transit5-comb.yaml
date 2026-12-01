@@ -1,0 +1,32 @@
+tag: A-1cmt-transit5-comb
+data: dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+residual:
+  model: combined
+  sd: 0.03
+  prop_cv: 0.2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 5
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.09, 0.09, 0.25]
+initial_estimates:
+  tvCl: 26
+  tvV: 105
+  tvMeanDelayTime: 0.5

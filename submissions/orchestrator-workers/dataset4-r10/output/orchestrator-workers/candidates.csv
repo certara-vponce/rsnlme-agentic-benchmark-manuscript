@@ -1,0 +1,21 @@
+letter,structure_summary,rationale_excerpt,falsification_criterion
+A,1-cmt first-order absorption; IIV Cl/V/Ka; combined error,EDA lead: log-linear median decline 2-8 h,B or D beats it by >10 -2LL
+B,2-cmt first-order absorption; IIV Cl/V/Ka; combined error,Required +1 compartment contrast; mixed per-subject phases,dOFV vs A <10 or Q/V2 RSE >50%
+C,1-cmt first-order; no ETA on Ka; combined error,Ka poorly informed (median 1 pre-Cmax sample),clearly worse than A with early CWRES misfit
+D,1-cmt first-order + population Tlag; combined error,5 slow-onset subjects; delay candidate on closed form,dOFV vs A <=10 or Tlag ~0 / RSE >50%
+E,1-cmt Savic transit n=3; IIV Cl/V/MTT (coordinator extension),All four diagnostics workers: smooth delayed absorption instead of hard lag,usable fit not reaching D's -2LL
+F,2-cmt transit n=3 (coordinator extension),Test whether B's compartment survives once absorption is fixed,dOFV vs E <10 or Q/V2 RSE >50%
+G,F + IIV on V2 (6.2b shrinkage limb),Evaluate the added compartment's IIV,ETA(V2) shrinkage >50% / boundary
+H,F + Cl-V OMEGA block (6.2c),Rich data and 2-cmt: block required,dOFV vs F <3.84
+I,2-cmt transit n=2,Stage-count bracket,worse -2LL than n=3
+J,2-cmt transit n=5,Stage-count bracket,worse -2LL than n=3
+K,1-cmt transit n=3 + parallel linear+MM (6.2b binding),Wrong-axis limb fired on G,Vmax to 0 / no gain vs E
+L,2-cmt transit n=5 + block,Combine block and sharper absorption,unusable / no gain vs H
+M,2-cmt transit n=7 + block,Stage-count bracket upward,unusable / no gain vs L
+N,1-cmt transit n=5 + block (compartment-dropped converse),6.2b converse at sharper absorption,matched 2-cmt beats it by >5.99
+O,1-cmt transit n=7 + block (converse),6.2b converse at sharper absorption,matched 2-cmt beats it by >5.99
+P,1-cmt transit n=10 + block,1-cmt stage-count bracket,worse than n=7
+Q,2-cmt transit n=4 + block,Seek a usable 2-cmt with sharper absorption than n=3,unusable or Q/V2 RSE >50%
+R,2-cmt transit n=6 + block,Stage-count bracket for usable 2-cmt,unusable
+S,Q structure on 58 subjects (16 shifted excluded) - sensitivity,EDA timing flag (T2 on A),central parameters shift materially
+T,1-cmt transit n=4 + block (step-4a review),Exact nested 1-cmt partner of Q,Q beats it by <5.99

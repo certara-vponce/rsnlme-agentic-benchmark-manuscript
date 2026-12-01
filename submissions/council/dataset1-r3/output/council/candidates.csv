@@ -1,0 +1,4 @@
+letter,persona,structure_summary,rationale_excerpt
+A,Naive Fitter (EDA-blind),"2-cmt IV linear, IIV CL+V1 diagonal, proportional","Dense first-hour sampling implies an expected distribution phase; 2-cmt linear is the conventional small-molecule IV base"
+B,"none (promoted from risk sections of all 5 advisors)","1-cmt IV linear, IIV CL+V diagonal, proportional","Null on both contested axes; the model saturable elimination degenerates to if Km runs away"
+C,"pragmatist (canonical); minimalist; mechanistic-advocate; diagnostics-skeptic","1-cmt IV Michaelis-Menten, IIV V+Vmax diagonal, proportional","Concave day-1 log profile (0.047/h 1-6 h vs 0.110/h 6-12 h, 29/40 subjects) cannot come from any linear mammillary model"

@@ -1,0 +1,9 @@
+step,input_tokens,output_tokens,cumulative_tokens
+read_brief,74,7145,2230724
+eda,150,46135,7374679
+council_stage1_proposals,238,331982,16855705
+council_stage2_fit,388,411115,39493327
+council_stage2_review,466,635440,50608362
+council_chairman,520,656710,60671122
+output_files,570,679072,72182401
+final_submission,588,685879,76397242

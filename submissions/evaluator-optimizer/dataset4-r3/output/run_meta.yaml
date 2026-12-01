@@ -1,0 +1,39 @@
+schema_version: 1
+run_id: dataset4
+architecture: evaluator-optimizer
+model: claude-opus-5-5
+rsnlme_version: RsNLME 3.2.0
+methodology_version: v7
+git_commit: "1a97c27"
+engine: rsnlme
+replicate: 3
+wall_clock_sec: 1852
+n_rsnlme_runs: 11
+tokens_total: 62758349
+tokens_scope: complete
+converged: yes
+minimization_problems: no
+covariance_step: successful
+condition_number: 140.50563
+vpc_performed: yes
+n_vpc_candidates: 1
+final_ofv: -592.51672
+final_ofv_definition: neg2ll_rsnlme
+engine_return_code: 2
+fit_tag: iter3-2cmt-transit3-prop-excl
+quality_flags: []
+eta_shrinkage_pct:
+  nCl: 5.85
+  nV: 15.13
+  nMeanDelayTime: 15.38
+eta_shrinkage_definition: sd_scale_1_minus_sd_eta_over_omega_sd
+dv_ipred_corr: 0.9655
+n_observations: 475
+n_subjects: 74
+vpc_replicates: 1000
+vpc_seed: 1234
+vpc_pred_correction: none
+vpc_band_estimator: tidyvpc
+data_exclusion: "ID 33 observation at TIME=0 (EVID=0, DV 0.0322) -- observation timestamped at the oral dose time in a single-dose study (rule: observations at or before the dose time)"
+data_exclusion_clause: "row filter: drop EVID==0 & ID==33 & TIME<=0 (analysis/dataset4_excl.csv)"
+n_observations_full_data: 476

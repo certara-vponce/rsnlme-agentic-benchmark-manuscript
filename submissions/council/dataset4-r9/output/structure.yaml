@@ -1,0 +1,57 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 12
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: mixed
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: low
+  basis: >
+    n_cmt: the 1-cmt alternative was fitted at five absorption variants and lost each time
+    (dOFV -16 to -28 on 2 df; dBIC -15.7 for the final pair), with a late positive CWRES trend
+    on every 1-cmt fit; held at medium because IIV on the peripheral volume collapsed to zero
+    (100% shrinkage), Q/F RSE is 28%, and a shared peak over-prediction could partly be
+    absorbed by the peripheral compartment. A unanimous 1-cmt stage-1 consensus is not evidence
+    either way. Absorption: transit beat first-order (dOFV ~ -135) and first-order + lag
+    (dOFV ~ -73) on non-degenerate fits; the chain length n is weakly determined (flat,
+    multimodal likelihood for n >= 5, several fits without SEs). Elimination/TMDD: the only
+    nonlinear fit (parallel linear+MM) was degenerate (Vmax at the zero bound, no SEs) and the
+    design has a single dose level, so linearity is an assumption, not a finding. Residual:
+    combined error was imposed on every candidate for the TIME-0 observation; a
+    proportional-only alternative was never fitted. Multi-analyte/cellular kinetics: one
+    analyte, oral small molecule.
+notes: >
+  Winner: council finalist B (2-cmt linear, Savic transit absorption n=12 with Ktr=(n+1)/MTT
+  so MTT is a mean transit time, CL-V IIV block + IIV on MTT, combined error), -2LL -646.51
+  (RsNLME FOCE-ELS). Runner-up: finalist A, the same model with one compartment, -2LL -618.49
+  (dOFV 28.0, 2 df). Stage-2 vote 5/5 for B; Chairman concurred; the contested-elimination
+  escape hatch did not fire. All five stage-1 advisors (including the EDA-blind one) proposed
+  1-cmt first-order; 2-cmt was promoted from the risk sections (5/5 named it), so the winning
+  n_cmt (2) differs from the five proposals' n_cmt (1). The winning absorption (transit)
+  also differs from every proposal (first_order): it was added in stage 2 when omega(Ka) stayed
+  above 1.5 after a lag time, and was applied to both finalists. Mechanism classes represented:
+  1 (linear disposition) - reservation inapplicable. A parallel linear + Michaelis-Menten
+  candidate was fitted under the binding coverage rule (Vmax -> 0, dOFV 0, no SEs). The
+  transit-count fits at n=5,6,8,10 reached lower -2LL (best -659.7 at n=10) but failed the
+  covariance step and were not usable; n=12 is the best usable fit.

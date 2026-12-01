@@ -1,0 +1,13 @@
+iter,structure_summary,ctl_tag,ofv,converged,usable,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt, first-order + Tlag, linear, combined; IIV CL V Ka",iter1-1cmt-oral-lag-comb,-515.785,yes (RetCode 2),no (no SEs),NA,"no SEs (Hessian failed)","none >30% (Ka 26%)",REVISE
+2,"2-cmt, first-order + Tlag, linear, combined; IIV CL V1 Ka V2",iter2-2cmt-oral-lag-comb,-536.680,yes (RetCode 1),no (no SEs),NA,"no SEs (Cholesky failure)","eta V2 96%",REVISE
+2,"(perturbed-start refit of iter2, x1.3)",iter2-2cmt-oral-lag-comb-pert,-121.247,yes (RetCode 2),yes,NA,"worse local optimum (dOFV +415)","n/a",(confirmation)
+3,"comparator B: 2-cmt FO + Tlag, IIV CL V1 Ka (no eta V2)",iter3B-2cmt-oral-lag-comb-noetaV2,-536.722,yes (RetCode 3),yes,359.8,"none (max theta RSE 19%; omega2 Ka 1.40)","none >30%",(comparator; ranked 5th)
+3,"probe A: 2-cmt transit n=2, IIV CL V1 MTT",iter3A-2cmt-transit2-comb,-576.297,yes (RetCode 3),yes,278.3,"none (max 20.5%)","none >30%",(ranked 3rd)
+3,"(perturbed-start refit of A)",iter3A-2cmt-transit2-comb-pert,-577.601,yes (RetCode 1),yes,7506.9,"cond >1000; RSE Q 546%","none >30%",(confirmation; same basin)
+3,"2-cmt transit n=3, IIV CL V1 MTT",iter3C-2cmt-transit3-comb,-587.990,yes (RetCode 3),yes,248.1,"none","none >30%",(ranked 2nd)
+3,"2-cmt transit n=4, IIV CL V1 MTT",iter3D-2cmt-transit4-comb,-597.764,yes (RetCode 2),yes,826.5,"none (max 22.8%)","none >30% (MTT 19%)",ACCEPT
+3,"1-cmt transit n=2, IIV CL V MTT",iter3E-1cmt-transit2-comb,-542.847,yes (RetCode 2),yes,380.3,"none","none >30%",(ranked 4th)
+3,"2-cmt transit n=5",iter3F-2cmt-transit5-comb,-607.186,yes (RetCode 3),no (no SEs),NA,"no SEs","n/a",(unusable)
+3,"2-cmt transit n=6",iter3F-2cmt-transit6-comb,-616.131,yes (RetCode 3),no (no SEs),NA,"no SEs","n/a",(unusable)
+3,"2-cmt transit n=8",iter3F-2cmt-transit8-comb,-629.117,yes (RetCode 2),no (no SEs),NA,"no SEs","n/a",(unusable)

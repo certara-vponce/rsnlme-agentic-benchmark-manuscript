@@ -1,0 +1,5 @@
+letter,borda_sum,borda_mean,n_reviewers,mechanism_class,firsts,lasts,advanced,advanced_reason
+A,12,3.00,4,linear,4,0,true,top_score
+D,5,2.50,2,linear,1,0,true,top_score
+B,9,1.80,5,linear,0,1,false,
+C,4,1.00,4,linear,0,4,false,

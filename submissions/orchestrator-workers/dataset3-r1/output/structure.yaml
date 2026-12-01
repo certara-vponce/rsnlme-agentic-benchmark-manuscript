@@ -1,0 +1,61 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 3
+  elimination: mixed
+  tmdd:
+    present: false
+    approximation: mm
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, MTT]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: log
+confidence:
+  overall: medium
+  elimination: medium
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: low
+  basis: >
+    Elimination: linear vs parallel linear+MM fitted and rejected on a clear margin (H vs G
+    dOFV 143.8, 2 df; C vs D 143.7) with Km (0.39 mg/L) well determined, and pure MM rejected on
+    AIC (dAIC 43) - but clearance induction (visible in falling troughs) cannot be expressed on
+    this engine, so the MM term may partly be an induction surrogate; this alternative was never
+    fitted, capping the axis at medium. TMDD: small-molecule antitubercular, saturable term read
+    as metabolic, not target-mediated. n_cmt: both 2-cmt alternatives were degenerate (E: V2 ->
+    0.0018, no SEs; K: V2 -> 0.028 L vs V 67 L, dOFV ~0 for +2 parameters), so their rejection
+    is uninformative beyond "no peripheral compartment is supported". Absorption: transit beat
+    first-order + lag (dAIC 192; A near-degenerate) and first-order without lag (J, dOFV 1176 at
+    equal k, non-degenerate), but n_transit was fixed at 3 and never varied. Residual: only one
+    error model (log-additive / LTBS) was ever fitted; no alternative class was tested.
+notes: >
+  Winner G-1cmt-transit-linmm-ltbs-noetaV, -2LL 5195.19 (RsNLME FOCE-ELS, 2194 obs).
+  Runner-ups: I (G + IIV on Vmax) -2LL 5187.42, AIC 5205.42 / BIC 5256.66 vs G 5211.19 / 5256.74 -
+  clears chi2 (7.77, 1 df) but its added omega is shrinkage-dominated (71.5%), doubles max THETA
+  RSE, and its QPC is worse (0.374 vs 0.296 at 1000 replicates); identical declared structure.
+  F (pure MM) -2LL 5240.29; H (linear) 5338.97; D (G + IIV on V) 5195.27; J (first-order, no lag)
+  6371.11; K (2-cmt + transit + linear+MM) degenerate (V2 collapsed), -2LL ~5195.3.
+  EXCLUDED - unusable: B-1cmt-lag-mm-ltbs (no SEs, non-PD Hessian) and E-2cmt-lag-lin-ltbs
+  (V2 -> 0.0018, no SEs).
+  Transit chain uses the Savic convention: n_transit = 3 transit compartments plus the absorption
+  depot, Ktr = (n+1)/MTT, MTT (0.977 h) is the mean transit time.
+  Known misspecification: clearance induction is visible in the data (Day-1 troughs under-predicted
+  ~8-14x, steady-state troughs over-predicted ~1.8-2.2x) and cannot be expressed; Cl is a
+  time-averaged value and the MM term (Km ~0.4 mg/L) acts mainly at trough concentrations, so it
+  is a phenomenological description of the dose/time nonlinearity, not an established mechanism.
+  Data exclusion: 160 observation records with DV exactly 1e-4 mg/L (undocumented sentinel; README
+  states no BLQ) excluded. Full-data sensitivity S: same structure, point estimates within ~10%
+  (Cl 13.80, Vmax 3.63, Km 0.394, V 65.35) but MM RSEs ~200-260% and CEps 0.66 vs 0.574.
+  IIV on V collapsed to ~0 in every fit that carried it and was dropped.
+  Declared structure matches the fitted PML (generated, checked by the coordinator).

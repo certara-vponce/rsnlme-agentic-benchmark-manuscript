@@ -1,0 +1,34 @@
+tag: iter1-1cmt-oral-tlag-comb
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.16, 0.10, 0.6]
+initial_estimates:
+  tvCl: 26
+  tvV: 110
+  tvKa: 2.5
+  tvTlag: 0.2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

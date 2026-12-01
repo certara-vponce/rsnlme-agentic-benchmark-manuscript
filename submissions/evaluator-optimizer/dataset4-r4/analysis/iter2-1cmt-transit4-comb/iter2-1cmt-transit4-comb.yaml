@@ -1,0 +1,32 @@
+tag: iter2-1cmt-transit4-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 4
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.23
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.30, 0.20, 1.50]   # perturbed (panel 5a)
+initial_estimates:
+  tvCl: 40
+  tvV: 60
+  tvMeanDelayTime: 1.0
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

@@ -1,0 +1,4 @@
+letter,persona,structure_summary,rationale_excerpt
+C,Minimalist (also Diagnostics Skeptic; Pragmatist),"1-cmt IV bolus, linear CL, proportional; IIV CL, V diagonal","No early distribution phase (flat 0-0.5 h, 0/40 convex); accumulation at/below linear prediction; concavity cue weak on a single dose level"
+A,Naive Fitter,"2-cmt IV bolus, linear CL, proportional; IIV CL, V1, Q, V2 diagonal","Standard IV small-molecule default given dense early sampling; EDA-blind (README + raw data only)"
+B,Mechanistic Advocate,"1-cmt IV bolus, pure Michaelis-Menten, proportional; IIV V, Vmax diagonal; Km fixed effect","Log-concave day-1 decline (26/40 concave) is the MM signature with Km near Cmax; saturable hepatic metabolism plausible at 8-10 mg/L"

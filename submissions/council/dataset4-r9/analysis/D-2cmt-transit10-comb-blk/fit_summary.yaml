@@ -1,0 +1,88 @@
+tag: D-2cmt-transit10-comb-blk
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+r_version: 4.5.1
+fitted_at: 2026-11-22T10:12:01+0100
+elapsed_sec: 62.1
+parallel_method: LOCAL_MPI
+num_cores: 4
+method: FOCE-ELS
+method_requested: FOCE-ELS
+method_override: ~
+std_err: Sandwich
+infusion: no
+infusion_kind: ~
+infusion_rate_col: ~
+blq: no
+blq_col: ~
+aql: no
+aql_limit: ~
+return_code: 3
+converged: yes
+usable: no
+quality_flags:
+- 'no standard errors: Stderr is empty for every parameter (precision unassessable)'
+fit_notes:
+- converged on return code 3 (last global step found no lower point); a successful
+  convergence
+neg2ll: -659.64556
+log_lik: 329.82278
+aic: -637.64556
+bic: -591.825964
+n_parm: 11
+n_obs: 476
+n_sub: 74
+condition_number: ~
+eps_shrinkage: 0.20475
+structure:
+  n_cmt: 2
+  absorption: transit
+  absorption_engine: Transit
+  n_transit: 10
+  parameterization: Clearance
+  elimination: linear
+  elimination_engine: linear
+  tlag: no
+  residual: AdditiveMultiplicative
+  iiv_params:
+  - Cl
+  - V
+  - MeanDelayTime
+  omega_block: no
+  omega_block_params:
+  - Cl
+  - V
+  iiv_structure: mixed
+files:
+- cols1.txt
+- compilelog.txt
+- ConvergenceData.csv
+- D-2cmt-transit10-comb-blk.pml
+- data1.txt
+- dmp.txt
+- doses.csv
+- err1.txt
+- Eta.csv
+- EtaCov.csv
+- EtaCovariate.csv
+- EtaCovariateCat.csv
+- EtaEta.csv
+- EtaStacked.csv
+- iniest.csv
+- jobArgsCombined.txt
+- jobControlFile.txt
+- launcher.log
+- log.txt
+- nlme7engine.log
+- omega.csv
+- out.txt
+- Overall.csv
+- posthoc.csv
+- posthocStacked.csv
+- ps1err.txt
+- res.csv
+- residuals.csv
+- StatusWindow.txt
+- test.mdl
+- theta.csv

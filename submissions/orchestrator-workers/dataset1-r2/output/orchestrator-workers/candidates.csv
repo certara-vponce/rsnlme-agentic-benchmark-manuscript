@@ -1,0 +1,8 @@
+letter,structure_summary,rationale_excerpt,falsification_criterion
+A,"1-cmt IV linear, proportional error (natural), diagonal IIV CL+V","EDA base: single log-linear decline, accumulation matches superposition","2-cmt or MM improves OFV >10 with well-estimated parameters; day-1 CWRES trend; trough bias"
+B,"2-cmt IV linear, proportional, diagonal IIV CL+V","Mandatory +1 cmt contrast; 15/40 subjects prefer 2 segments by BIC","dOFV vs A <10, Q/V2 RSE >50% or collapse (T1)"
+C,"1-cmt IV parallel linear + Michaelis-Menten, proportional, diagonal IIV CL+V","Concave day-1 curvature in 26/40 subjects = saturable signature; nests A at Vmax=0","dOFV vs A <10, Km >> Cmax or at bound, Vmax -> 0"
+D,"1-cmt IV linear, constant-CV error in log domain (LTBS)","DV span 2.8 orders; ID 31 troughs could drag natural-scale proportional","No trough bias in A and estimates essentially unchanged"
+E,"1-cmt IV linear, proportional, OMEGA block CL-V","Rich data make CL-V correlation estimable; nests A with 1 df","dOFV vs A <3.84 or correlation poorly estimated"
+F,"2-cmt IV linear, proportional, distribution-phase initials (coordinator extension §2.4)","A's VPC worker named a 2-cmt mid-interval probe; B's 2-cmt test was degenerate","V2 or Q collapse again / no dOFV gain"
+G,"1-cmt IV linear, combined additive+proportional error (coordinator extension, step 4a)","Selection review: low-concentration signal could be residual-error form, not MM","Additive SD -> 0 / no dOFV gain"

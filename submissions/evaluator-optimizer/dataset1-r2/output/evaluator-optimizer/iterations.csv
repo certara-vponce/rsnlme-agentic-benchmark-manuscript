@@ -1,0 +1,2 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt IV bolus, linear elimination, IIV CL+V diagonal, proportional error",iter1-1cmt-iv-prop,1232.365,yes,13.1,none,none,ACCEPT

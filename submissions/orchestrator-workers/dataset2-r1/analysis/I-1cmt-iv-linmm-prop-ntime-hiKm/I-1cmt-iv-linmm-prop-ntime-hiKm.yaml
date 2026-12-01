@@ -1,0 +1,35 @@
+# §2.4 named-probe extension (final-choice diagnostics worker, recommendation 3): D-ntime's
+# structure refit from a HIGH-Km start, to test whether Km = 0.11 mg/L is a local optimum while
+# the VPC under-predicts the 100 mg cohort. Same structure, error model and record set as D-ntime;
+# only the starting point differs (Km 10 mg/L, Vmax scaled so Vmax/Km ~ 0.2 L/d).
+tag: I-1cmt-iv-linmm-prop-ntime-hiKm
+data: ../dataset2_ntime.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.21
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.073, 0.075]
+initial_estimates:
+  tvCl: 0.12
+  tvV: 2.9
+  tvVmax: 2.0
+  tvKm: 10.0
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

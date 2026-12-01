@@ -1,0 +1,94 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+__pycache__/
+*.pyc
+
+# renv
+renv/library/
+renv/local/
+renv/lock/
+renv/staging/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temporary files and process state
+*.pid
+*.tmp
+*.lnk
+*.LNK
+tmp-smoke/
+
+# Rendered and cached artifacts under analysis/ (regenerable from the committed specs)
+submissions/*/*/analysis/eda-report.html
+submissions/*/*/analysis/*.png
+submissions/*/*/analysis/*_files/
+submissions/*/*/analysis/**/diagnostics/**/*.png
+submissions/*/*/analysis/**/finalist-*-plots/*.png
+submissions/*/*/analysis/**/vpc/*.png
+submissions/*/*/analysis/**/vpc/*.rds
+
+# A prepared VPC cache is never part of a deliverable
+submissions/*/*/output/vpc/*.rds
+
+# RsNLME engine output under analysis/ (regenerable by re-running the <tag>.yaml spec).
+# Kept: fit_summary.yaml, theta.csv, omega.csv, omega_stderr.csv, Overall.csv and the <tag>.pml.
+submissions/*/*/analysis/**/posthoc.csv
+submissions/*/*/analysis/**/posthocStacked.csv
+submissions/*/*/analysis/**/residuals.csv
+submissions/*/*/analysis/**/res.csv
+submissions/*/*/analysis/**/doses.csv
+submissions/*/*/analysis/**/ConvergenceData.csv
+submissions/*/*/analysis/**/Eta.csv
+submissions/*/*/analysis/**/EtaStacked.csv
+submissions/*/*/analysis/**/EtaEta.csv
+submissions/*/*/analysis/**/EtaCov.csv
+submissions/*/*/analysis/**/EtaCovariate.csv
+submissions/*/*/analysis/**/EtaCovariateCat.csv
+submissions/*/*/analysis/**/Covariance.csv
+submissions/*/*/analysis/**/thetaCovariance.csv
+submissions/*/*/analysis/**/thetaCorrelation.csv
+submissions/*/*/analysis/**/iniest.csv
+submissions/*/*/analysis/**/initest.csv
+
+# Engine scratch, logs and the serialized fit object
+submissions/*/*/analysis/**/dmp.txt
+submissions/*/*/analysis/**/data1.txt
+submissions/*/*/analysis/**/cols1.txt
+submissions/*/*/analysis/**/out.txt
+submissions/*/*/analysis/**/err[0-9]*.txt
+submissions/*/*/analysis/**/ps1err.txt
+submissions/*/*/analysis/**/log.txt
+submissions/*/*/analysis/**/compilelog.txt
+submissions/*/*/analysis/**/nlme7engine.log
+submissions/*/*/analysis/**/StatusWindow.txt
+submissions/*/*/analysis/**/jobArgsCombined.txt
+submissions/*/*/analysis/**/jobControlFile.txt
+submissions/*/*/analysis/**/progress.txt
+submissions/*/*/analysis/**/test.mdl
+submissions/*/*/analysis/**/bluptable.dat
+submissions/*/*/analysis/**/fitmodel_*.rds
+
+# VPC scratch from vpcmodel(); the computed bands (vpc_stats_*.csv, manifest.csv) are kept
+submissions/*/*/analysis/**/predout.csv
+submissions/*/*/analysis/**/predcheck*.csv
+submissions/*/*/analysis/**/simtbl*.csv
+
+# Per-scenario MPI status files and the generated dispatch script
+submissions/*/*/analysis/**/S_[0-9]*.status
+submissions/*/*/analysis/**/cmd.ps1
+submissions/*/*/analysis/**/launch_out.txt
+submissions/*/*/analysis/**/launch_err.txt
+
+# Translated dataset copy (regenerable with scripts/rsnlme/nm_to_nlme_data.R)
+submissions/*/*/analysis/*_nlme.csv
+
+# Engine scratch directories and binaries (GEN<timestamp>/ is written beside the working directory)
+submissions/*/*/analysis/**/GEN*/
+/GEN*/
+submissions/*/*/analysis/**/mpiNLME7.exe

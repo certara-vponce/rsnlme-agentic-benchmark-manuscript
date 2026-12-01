@@ -1,0 +1,4 @@
+letter,persona,structure_summary,rationale_excerpt
+A,naive-fitter,"1-cmt, first-order absorption, linear, IIV CL/V/KA diagonal, proportional error","Standard default for single oral dose of a renally cleared small molecule; lag time as first extension"
+B,promoted (risk sections 5/5),"1-cmt, Savic transit n=3 (no KA), linear, IIV CL/V/MTT diagonal, combined error","Flat-then-steep onsets in several subjects; transit chain gives a smooth subject-variable delay"
+C,minimalist; diagnostics-skeptic; mechanistic-advocate; pragmatist,"1-cmt, first-order absorption, linear, IIV CL/V/KA diagonal, combined error (one version + population tlag)","Mono-exponential 2-8 h decline; add tlag only if early CWRES negative; combined error for the TIME-0 record"

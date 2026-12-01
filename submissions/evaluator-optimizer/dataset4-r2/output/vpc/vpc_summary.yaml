@@ -1,0 +1,63 @@
+tag: iter3D-2cmt-transit4-comb
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-08T20:04:54-0800
+elapsed_sec: 32.8
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/iter3D-2cmt-transit4-comb_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 1.0
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_iter3D-2cmt-transit4-comb_20261108_200109.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 25.3682712
+    tvV: 88.9461587
+    tvCl2: 15.5084008
+    tvV2: 24.2551998
+    tvMeanDelayTime: 0.5130135
+    tvCMultStdev: 0.1845478
+  residual_sd: 0.0146711
+  omega_diag:
+    nCl: 0.0976804
+    nV: 0.1181539
+    nMeanDelayTime: 0.5373556
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_iter3D-2cmt-transit4-comb_overall_npc.csv
+  plot: vpc_iter3D-2cmt-transit4-comb_overall_npc.png

@@ -1,0 +1,4 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt IV pure Michaelis-Menten, IIV Vmax+V, proportional (Generator proposal)",iter1-1cmt-iv-mm-prop,1227.989,yes,39.3,"Km RSE 41-50%; Vmax RSE 37-45%; Km-Vmax corr 0.994",none,"not accepted (REJECTED in favour of the linear comparator)"
+1,"1-cmt IV linear CL, IIV CL+V, proportional (comparator)",iter1-1cmt-iv-lin-prop,1232.365,yes,13.1,none,none,ACCEPT
+1,"2-cmt IV linear CL, IIV CL+V, proportional (autonomy §2.4 coverage probe)",iter1-2cmt-iv-lin-prop,1232.364,"yes (usable: no)",NA,"no SEs (V2 -> 0.0024 L)",none,"not adoptable (unusable)"

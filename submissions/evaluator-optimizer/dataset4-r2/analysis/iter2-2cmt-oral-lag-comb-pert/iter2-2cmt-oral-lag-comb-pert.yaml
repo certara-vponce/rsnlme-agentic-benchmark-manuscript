@@ -1,0 +1,34 @@
+tag: iter2-2cmt-oral-lag-comb-pert
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.013
+  prop_cv: 0.20
+iiv:
+  params: [Cl, V, Ka, V2]
+  block: false
+  values: [0.09, 0.10, 0.25, 0.15]
+initial_estimates:
+  tvCl: 33.8
+  tvV: 91
+  tvCl2: 13
+  tvV2: 52
+  tvKa: 3.9
+  tvTlag: 0.26
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

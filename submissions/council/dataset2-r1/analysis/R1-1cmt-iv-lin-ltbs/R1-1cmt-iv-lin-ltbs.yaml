@@ -1,0 +1,8 @@
+tag: R1-1cmt-iv-lin-ltbs
+data: ../dataset2.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 1, absorption: intravenous, parameterization: clearance, elimination: linear, tlag: false, closed_form: true}
+residual: {model: log-additive, sd: 0.2}
+iiv: {params: [Cl, V], block: false, values: [0.09, 0.09]}
+initial_estimates: {tvCl: 0.25, tvV: 2.7}
+engine: {method: FOCE-ELS, num_iterations: 1000, fast_optimization: InnerAD, std_err: Sandwich}

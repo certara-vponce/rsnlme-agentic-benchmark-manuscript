@@ -1,0 +1,53 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 6
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: mixed
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: high
+  absorption: high
+  residual: medium
+  basis: >
+    n_cmt: 1-cmt rejected by 23-34 -2LL units for 2 df across three absorption variants (25.2 on
+    the final IIV structure), and 3-cmt made the fit worse with 2 more parameters. Peripheral
+    THETAs are determined (RSE 22-26%). Caveats: condition number 1245, and IIV on V2 is not
+    supported. Absorption: transit beats first-order by >60 and a lag by 51, with fewer
+    parameters than the lag. n_transit=6 comes from a discrete profile (1/3/6/8/10/15) and is
+    less certain than the transit call itself. Residual: combined error was fitted twice and
+    collapsed (additive SD 0.001, no SEs), so it is a degenerate alternative and rated medium.
+    Elimination/TMDD: single dose level, so linearity is untestable by design; the linear+MM
+    probe ran Vmax to its zero boundary (degenerate), so the call is low. multi_analyte and
+    cellular_kinetics are fixed by the brief (one analyte, small-molecule oral dose), not by a
+    fitted alternative.
+notes: >
+  RsNLME 3.2 FOCE-ELS. Savic transit chain, n = 6 transit compartments (7 stages, Ktr = (n+1)/MTT),
+  no Ka; MTT is a mean transit time in hours. Peripheral clearance is labelled Q and peripheral
+  volume VP. IIV: CL-V block (r = 0.71) plus diagonal MTT. Proportional error on the natural scale.
+  Primary record set excludes one observation (ID 33, TIME 0, DV 0.0322 ng/mL) recorded at its own
+  oral dose time (the run rules). The full-data sensitivity fit (combined
+  error as additive floor) moved CL -0.1%, V +0.1%, Q +4.6%, VP +6.6%, MTT +7.8%.
+  Runner-up: same structure with n_transit = 3 (-2LL -622.10 vs -636.29, equal parameter count;
+  QPC 0.186 vs 0.162). Best simpler disposition model: 1-cmt transit3 with CL-V block (-596.93).
+  Condition number 1245; Q is the least-determined parameter (RSE 26%, 38% on the perturbed re-fit).
+  Elimination linearity is untestable from a single dose level; the linear + Michaelis-Menten
+  probe collapsed to Vmax = 0.

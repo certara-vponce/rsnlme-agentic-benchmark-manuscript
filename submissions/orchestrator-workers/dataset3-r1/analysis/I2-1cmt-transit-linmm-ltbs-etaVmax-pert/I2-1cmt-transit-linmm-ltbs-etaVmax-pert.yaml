@@ -1,0 +1,34 @@
+tag: I2-1cmt-transit-linmm-ltbs-etaVmax-pert
+data: ../dataset3_nofloor.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: log-additive
+  sd: 0.3
+iiv:
+  params: [Cl, MeanDelayTime, Vmax]
+  block: false
+  values: [0.3, 0.06, 0.4]
+initial_estimates:
+  tvCl: 7
+  tvV: 120
+  tvMeanDelayTime: 2
+  tvVmax: 10
+  tvKm: 1
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich
+  ode: DVERK

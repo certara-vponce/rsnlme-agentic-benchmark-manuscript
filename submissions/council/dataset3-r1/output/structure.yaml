@@ -1,0 +1,59 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 5
+  elimination: michaelis_menten
+  tmdd:
+    present: false
+    approximation: mm
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [VMAX, MTT]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: log
+confidence:
+  overall: medium
+  elimination: medium
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: low
+  absorption: medium
+  residual: low
+  basis: >
+    Elimination: linear was fitted and lost by dBIC -510 (same parameter count), and MM beat linear by
+    d(-2LL) -153 with absorption held at lag; but the linear finalist's fit sat on a degenerate lag
+    (Tlag at the first sample time, cond 10626), mixed linear+MM was never fitted, and a refit on
+    uninduced data only moved Km from 7.6 to 22.4 mg/L (RSE 50%) -- MM is partly absorbing
+    autoinduction, which this engine cannot express. Absorption: transit beat first-order+lag by
+    d(-2LL) -357 at equal parameter count, but both lag fits were degenerate (Tlag pinned at 0.452 h,
+    one unusable), so medium. n_cmt: no 2-cmt candidate was fitted (EDA washout showed no slow phase;
+    council unanimous) -- never tested, so low. Residual: the only alternative class fitted (combined,
+    natural scale) was degenerate (additive SD at the engine's 0.001 floor, no SEs) and the owed
+    natural-scale proportional comparator was not fitted, so low. TMDD: no target-mediated model was
+    fitted (oral small molecule; MM is the reduced form), low by rule. Single analyte (one DVID) and
+    no cellular kinetics are design facts, high. The 5/5 stage-2 vote is not counted as evidence.
+notes: >
+  Council verdict: finalist A (1-cmt, transit n=5 Savic Ktr=(n+1)/MTT, pure Michaelis-Menten), stage-2
+  vote 5/5, Chairman concurred; contested-elimination escape hatch NOT invoked (eliminated candidate C,
+  lag+MM, had already been fit-tested as an extension probe: -2LL 5588.30, unusable -- no SEs).
+  Runner-up: finalist B (1-cmt, first-order+lag, linear) -2LL 5741.14, AIC 5755.14, BIC 5795.18 vs
+  A -2LL 5231.28, AIC 5245.28, BIC 5285.32 (same 7 parameters).
+  Divergences from the winning stage-1 proposal: (1) residual changed from combined/natural to
+  proportional/log -- combined error was unusable on this engine (additive SD pinned at the fixed
+  0.001 floor; the spec cannot FIX a residual parameter); (2) IIV on V dropped (omega^2 V at the
+  boundary, 3.4e-7, shrinkage 99.8%, no SEs) on both finalists; n_cmt unchanged at 1.
+  Data rule applied to every candidate: 101 nominal pre-first-dose baseline observations (TIME < 0.25 h,
+  DV <= 5.2e-4) excluded; 2253 observations, 408 subjects.
+  Standard errors are Fisher-score (Sandwich failed: numerical Hessian not positive definite on the
+  ODE fit; identical estimates and OFV).
+  Primary limitation: autoinduction (day-8 AUC x0.67 of day 1; occasion-structured CWRES) is not
+  representable; Vmax and Km are a compromise between uninduced and induced states (uninduced-only
+  refit: Vmax 287 mg/h, Km 22.4 mg/L, both RSE >40%).

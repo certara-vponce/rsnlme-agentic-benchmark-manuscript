@@ -1,0 +1,34 @@
+tag: iter3-1cmt-oral-mm-comb
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: michaelis-menten
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.0136
+  prop_cv: 0.249
+iiv:
+  params: [Vmax, V, Ka]
+  block: false
+  values: [0.092, 0.066, 1.04]
+initial_estimates:
+  tvVmax: 52
+  tvKm: 2
+  tvV: 105
+  tvKa: 2.7
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

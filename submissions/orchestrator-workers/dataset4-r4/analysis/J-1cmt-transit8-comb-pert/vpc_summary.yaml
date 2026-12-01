@@ -1,0 +1,61 @@
+tag: J-1cmt-transit8-comb-pert
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-18T14:31:46+0100
+elapsed_sec: 29.0
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/J-1cmt-transit8-comb-pert_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.667
+  p50: 0.833
+  p95: 0.5
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_J-1cmt-transit8-comb-pert_20261118_141747.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 26.5663244
+    tvV: 108.2104094
+    tvMeanDelayTime: 0.5345
+    tvCMultStdev: 0.1691395
+  residual_sd: 0.0200563
+  omega_diag:
+    nCl: 0.1011294
+    nV: 0.0896706
+    nMeanDelayTime: 0.5442193
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_J-1cmt-transit8-comb-pert_overall_npc.csv
+  plot: vpc_J-1cmt-transit8-comb-pert_overall_npc.png

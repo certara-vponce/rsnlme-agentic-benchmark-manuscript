@@ -1,0 +1,33 @@
+tag: iter3-1cmt-transit5-mm-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 5
+  parameterization: clearance
+  elimination: michaelis-menten
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.018
+  prop_cv: 0.185
+iiv:
+  params: [Vmax, V, MeanDelayTime]
+  block: false
+  values: [0.10, 0.084, 0.61]
+initial_estimates:
+  tvVmax: 52        # ug/h; Vmax/Km = 26 L/h = linear CL at low C
+  tvKm: 2.0         # ng/mL, above observed Cmax median 0.84
+  tvV: 107.4
+  tvMeanDelayTime: 0.519
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

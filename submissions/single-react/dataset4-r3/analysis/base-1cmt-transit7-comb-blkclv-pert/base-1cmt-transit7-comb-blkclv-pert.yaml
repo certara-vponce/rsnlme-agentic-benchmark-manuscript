@@ -1,0 +1,32 @@
+tag: base-1cmt-transit7-comb-blkclv-pert
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 7
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block_params: [Cl, V]
+  values: [0.3, 0.3, 0.08]
+initial_estimates:
+  tvCl: 50
+  tvV: 200
+  tvMeanDelayTime: 1.0
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

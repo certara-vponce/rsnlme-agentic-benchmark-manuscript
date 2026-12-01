@@ -1,0 +1,32 @@
+# Nominal-time record set (primary per analysis/data_policy_decision.md). §6.2a: D-ntime + IIV on Km (diagnostics C recommendation; nested, 1 df).
+tag: G-1cmt-iv-linmm-prop-ntime-iivKm
+data: ../dataset2_ntime.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.21
+iiv:
+  params: [Cl, V, Km]
+  block: false
+  values: [0.08, 0.08, 0.1]
+initial_estimates:
+  tvCl: 0.22
+  tvV: 2.9
+  tvVmax: 0.02
+  tvKm: 0.11
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

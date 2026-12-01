@@ -1,0 +1,34 @@
+tag: iter3Bp-2cmt-transit3-comb-noetaP-pert
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.25
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.15, 0.08, 0.35]
+initial_estimates:
+  tvCl: 30
+  tvV: 70
+  tvCl2: 9
+  tvV2: 40
+  tvMeanDelayTime: 0.70
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

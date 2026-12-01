@@ -1,0 +1,2 @@
+"file","model","strat","pc","dvid","xvar","n_obs","n_replicates","bin_method","n_bins","n_bin_cells","log_x","log_y","cov_p05","cov_p50","cov_p95","stats_file","caption"
+"vpc_M-2cmt-transit8-blockClV-comb_overall_npc.png","M-2cmt-transit8-blockClV-comb","overall",FALSE,NA,"TIME",476,1000,"eqcut",6,6,FALSE,FALSE,0.833,1,0.833,"vpc_stats_M-2cmt-transit8-blockClV-comb_overall_npc.csv","VPC, 6 bins (eqcut), 1000 replicates, x = TIME"

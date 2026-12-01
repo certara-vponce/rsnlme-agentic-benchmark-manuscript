@@ -1,0 +1,4 @@
+finalist_letter,ofv,converged,condition_number,rse_flags,shrinkage_flags
+A,5231.28,true,208,none,ETA-MTT 57%
+B,5741.14,true,10626,none (Tlag RSE 0.1% at data edge),ETA-Ka 52%
+C (extension probe),5588.30,true (unusable: no SEs),NA,no SEs,ETA-Ka 56%

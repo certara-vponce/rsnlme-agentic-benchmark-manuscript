@@ -1,0 +1,19 @@
+letter,ofv,converged,usable,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,-489.59,yes (RetCode3; A2 confirms),confirmed,204,none,none,"loess 1.02 vs PRED; CWRES +0.27 at 6-8 h; omega Ka 1.04",NOT RUN,ranked
+B,-511.63,yes (RetCode3; B2 confirms),confirmed,248,none,none,"0-1.5 h onset signature; blunted individual Cmax",NOT RUN,ranked
+C,-516.02,yes (RetCode1),no,NA,no SEs,,not rendered,NOT RUN,EXCLUDED - no standard errors
+D,-451.74,yes (RetCode1),no,NA,no SEs,,not rendered,NOT RUN,EXCLUDED - Ka runaway / no SEs
+E,-536.72,yes (RetCode3),unconfirmed,359,none,none,"loess 0.40 vs PRED; omega Ka 1.40",NOT RUN,ranked (unconfirmed)
+F,-587.99,yes (RetCode1),yes,308,none,none,"loess 0.50 vs PRED; F2 non-PD Hessian flat in Q-V2",NOT RUN,ranked
+G,-511.63,yes (RetCode3),unconfirmed,235,none,V2 99.9%,"omega V2 collapsed",NOT RUN,ranked (wrong-axis signature)
+H,-546.32,yes (RetCode1),yes,304,none,none,"loess 0.29 vs PRED",NOT RUN,ranked
+J,-617.40,yes (RetCode1; J2 confirms),yes,282,none,none,"loess 0.60 vs PRED",NOT RUN,ranked
+K2,-554.35,yes (RetCode1),no,NA,no SEs,,Vmax->0,NOT RUN,EXCLUDED - degenerate MM
+L,-554.35,yes (RetCode1),yes,239,none,none,"loess 1.19 vs PRED",NOT RUN,ranked
+M,-609.40,yes (RetCode1),yes,664,Q 56.7%,none,"loess 0.51 vs PRED",NOT RUN,ranked
+N,-632.78,yes (RetCode2),no,NA,no SEs (N2: cond 44193; RSE up to 2364%),,not rendered,NOT RUN,EXCLUDED - non-PD Hessian
+O,-624.64,yes (RetCode3; O2 confirms),confirmed,244-294,none,none,"loess 0.61 vs PRED",NOT RUN,ranked
+P,-647.25,yes (RetCode3),no,NA,no SEs,,not rendered,NOT RUN,EXCLUDED - non-PD Hessian
+Q,-712.15,yes (RetCode1),yes,951,none,none,"CWRES 0% >+-4; CWRES -0.58 at PRED 0.78-0.85 ng/mL (peak over-prediction); VPC 0-1 h median under-simulated","0.293 (pen_interval), cov_p50 0.83",SELECTED
+R,-638.38,yes (R2 RetCode3; R -416.19 local minimum),unconfirmed,302,none,Ka 36.8% / Tlag 31.4%,"loess 1.25 vs PRED",NOT RUN,ranked (unconfirmed)
+S,-573.56,yes (RetCode2),yes,412,none,none,"loess 0.50 vs PRED; omega Ka 1.60",NOT RUN,ranked

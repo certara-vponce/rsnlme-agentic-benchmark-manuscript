@@ -1,0 +1,4 @@
+finalist_letter,ofv,converged,condition_number,rse_flags,shrinkage_flags
+A (as proposed: 1-cmt transit n3),-554.35,"yes (RetCode 2, usable)",235,none (max THETA RSE 25.4% add-err),none (max 24.7% MTT)
+"A (refined, submitted: 2-cmt transit n15)",-641.27,"yes (RetCode 3, usable)",503,none >50% (Q 29.7%),none (max 15.1% MTT); IIV on Vp tested and unsupported (92-98%)
+B (1-cmt first-order),-489.58,"yes (RetCode 3, usable)",204,none (max 15.4% add-err),"none >30% (Ka 28.7%, V 26.4%)"

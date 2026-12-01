@@ -1,0 +1,49 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: first_order
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, KA]
+    structure: mixed
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: low
+  residual: medium
+  basis: >
+    n_cmt: 2-cmt beat the nested 1-cmt by -2LL 18.4-22.0 (2 df) at every refinement step, with
+    Q/F and V2/F RSE 15%/10%. Rated medium, not high, because the gain per added parameter (~9)
+    is under the stricter 10-per-parameter convention and peripheral IIV was not identifiable
+    (boundary). Elimination/TMDD: single dose level, so linearity is untestable by design. The
+    parallel linear+MM fit was degenerate (Vmax at boundary, no SEs), so it was not a fair test.
+    Absorption: first-order with lag; no transit or zero-order alternative was ever fitted.
+    Residual: combined beat additive-only by 228 (1 df); proportional-only was not fittable
+    (one TIME=0 record with predicted concentration 0). Single analyte, small molecule.
+notes: >
+  Final model: 2-cmt oral, first-order absorption with an estimated lag time (Tlag 0.20 h), linear
+  elimination, IIV CL-V block (corr 0.81) + Ka, combined error, RsNLME FOCE-ELS; -2LL -574.07
+  (best of two starts). Runner-up finalist A: 1-cmt with the same lag/block/error, -2LL -555.69
+  (dOFV 18.4, 2 df). Council: all 5 stage-1 advisors proposed 1-cmt (n_cmt 1). The winning 2-cmt
+  structure was promoted automatically from their risk sections (5/5). The declared n_cmt (2)
+  therefore differs from every advisor's proposal (1). Mechanism classes represented: 1 (linear);
+  reservation inapplicable. Stage-2 vote 5/5 for B. Chairman contested-elimination escape hatch
+  not used. Nonlinear-elimination candidate (1-cmt parallel linear+MM) added under the
+  post-fit coverage requirement after peripheral IIV hit a boundary; it collapsed to linear.
+  16 estimation runs of 30.

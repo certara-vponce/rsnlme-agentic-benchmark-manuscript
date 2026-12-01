@@ -1,0 +1,62 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: first_order
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, KA]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: low
+  elimination: low
+  tmdd: low
+  multi_analyte: medium
+  cellular_kinetics: medium
+  n_cmt: medium
+  absorption: low
+  residual: low
+  basis: >
+    n_cmt: 1-cmt was fitted and rejected (ΔOFV -22.0 on 2 df vs D, with V2/Q RSE 11%/14%,
+    cond 263). The shrinkage limb is unevaluated because there is no IIV on V2/Q, so the rating
+    is capped at medium. Absorption: a 3-transit Savic chain was fitted on the same 2-cmt base
+    and reached a reproducible -2LL 76 points lower (same parameter count, cond 287, QPC 0.298
+    vs 0.478). It was rejected only on the Chairman's pre-set visual criterion: the
+    DV-vs-IPRED peak bow persisted and a CWRES-vs-PRED dip to -0.5 at PRED > 0.6 appeared.
+    The first-order absorption call is therefore weak. Elimination and TMDD cannot be tested
+    with a single dose level, and no nonlinear model was fitted. Residual: proportional-only
+    was never fitted because the TIME=0 zero-prediction record makes it degenerate, so
+    combined is a design-driven default, not a finding. Multi-analyte and cellular kinetics:
+    a single small-molecule analyte, with no alternative fittable.
+notes: >
+  Winner: candidate B (2-cmt, first-order absorption, no lag, combined error), RsNLME FOCE-ELS
+  -2LL -511.63, confirmed from two starts. n_cmt recounted against the fitted PML: central +
+  peripheral = 2, matching B's proposal.
+  Council path: B was eliminated at stage 1 (Borda 1.80) and the finalists were A (1-cmt +
+  Tlag) and D (1-cmt). The Chairman's contested-elimination escape hatch FIRED for B, citing
+  terminal-phase CWRES under-prediction that neither 1-cmt finalist could test. B was
+  fit-tested (-511.63) and won the final, binding Chairman call over D (-489.59, the
+  stage-2 vote winner 3-2) and A (-614.71 with IIV on Tlag; multimodal, cond 1009).
+  Runner-ups: D -2LL -489.59; A -614.71. Strongest alternative overall:
+  E-2cmt-transit3-comb (2-cmt, 3-transit Savic absorption, MTT 0.57 h), -2LL -587.99,
+  reproducible over 4 starts, cond 287, QPC 0.298. It was fitted under the Chairman's
+  conditional next step and rejected on his pre-set acceptance criterion (peak bow not
+  flattened; new CWRES-vs-PRED dip at high PRED), so B stands.
+  Disclosure: the stage-2 dossiers and the Chairman prompts told readers that every VPC's
+  negative simulated 5th percentile was a shared artifact inflating tail penalties equally.
+  The transit model's VPC later showed tails covered (cov_p05/p95 0.83), so that statement
+  was wrong; the tail misfit is specific to the models with large Ka or Tlag IIV.
+  Other extension fits: 2-cmt + Tlag (-536.07, V2/Q RSE > 50%) and 2-cmt + Tlag + Tlag IIV
+  (-680.44 from 1 of 4 starts, cond 1923).
+  Fit budget: 19/30. Std-err: sandwich on B; Fisher-score on Tlag models.

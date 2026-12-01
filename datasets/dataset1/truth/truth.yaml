@@ -1,0 +1,46 @@
+schema_version: 1
+run_id: dataset1
+modality: small_molecule_iv
+archetype: PK_1cmt
+seed: 42
+time_unit: hour
+n_subj: 40
+source_model_file: nlmixr2lib/inst/modeldb/PK_1cmt.R
+structure:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: no
+    approximation: none
+  multi_analyte:
+    present: no
+    analytes: []
+  cellular_kinetics:
+    present: no
+  iiv:
+    terms:
+    - CL
+    - VC
+    structure: diagonal
+  residual:
+    model: proportional
+fixed_effects_natural:
+  cl: 2.7182818
+  vc: 31.5003923
+fixed_effects_log_scale:
+  lcl: 1.0
+  lvc: 3.45
+  propSd: 0.2
+omega_diagonal:
+  etalcl: 0.09
+  etalvc: 0.09
+omega_blocks: []
+residual_model:
+  Cc: prop(propSd)
+residual_registry_override:
+  prop_cv: 0.2
+  add_sd: ~
+  pd_add_sd_frac: ~
+generated_at: 2026-09-17T15:47:27+0200

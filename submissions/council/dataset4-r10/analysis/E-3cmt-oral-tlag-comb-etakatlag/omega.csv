@@ -1,0 +1,12 @@
+Scenario,Label,nCl,nV,nKa,nTlag
+WorkFlow,Omega
+WorkFlow,nCl,0.0446565181091128,0,0,0
+WorkFlow,nV,0,0.122395501234845,0,0
+WorkFlow,nKa,0,0,0.902226247721796,0
+WorkFlow,nTlag,0,0,0,0.758882288599762
+WorkFlow,Correlation
+WorkFlow,nCl,1,0,0,0
+WorkFlow,nV,0,1,0,0
+WorkFlow,nKa,0,0,1,0
+WorkFlow,nTlag,0,0,0,1
+WorkFlow,Shrinkage,0.0471973739574999,0.205575741474802,0.223305036246812,0.230142877511351

@@ -1,0 +1,63 @@
+tag: A3-1cmt-oral-tlagiiv-comb-conf
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-21T12:24:09+0100
+elapsed_sec: 34.8
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/A3-1cmt-oral-tlagiiv-comb-conf_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.667
+  p50: 0.833
+  p95: 0.333
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_A3-1cmt-oral-tlagiiv-comb-conf_20261119_092902.rds
+applied_fit:
+  fixed_effects:
+    tvKa: 5.3678645
+    tvV: 105.2701182
+    tvCl: 26.6525422
+    tvTlag: 0.3397381
+    tvCMultStdev: 0.1542585
+  residual_sd: 0.0148693
+  omega_diag:
+    nCl: 0.0967585
+    nV: 0.0658177
+    nKa: 1.7337607
+    nTlag: 0.6528081
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_A3-1cmt-oral-tlagiiv-comb-conf_overall_npc.csv
+  plot: vpc_A3-1cmt-oral-tlagiiv-comb-conf_overall_npc.png

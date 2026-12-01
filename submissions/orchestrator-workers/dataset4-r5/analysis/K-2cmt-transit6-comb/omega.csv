@@ -1,0 +1,10 @@
+Scenario,Label,nCl,nV,nMeanDelayTime
+WorkFlow,Omega
+WorkFlow,nCl,0.100830542933993,0,0
+WorkFlow,nV,0,0.126655628447048,0
+WorkFlow,nMeanDelayTime,0,0,0.465542195767913
+WorkFlow,Correlation
+WorkFlow,nCl,1,0,0
+WorkFlow,nV,0,1,0
+WorkFlow,nMeanDelayTime,0,0,1
+WorkFlow,Shrinkage,0.0605440215152879,0.103350317158524,0.163067495840976

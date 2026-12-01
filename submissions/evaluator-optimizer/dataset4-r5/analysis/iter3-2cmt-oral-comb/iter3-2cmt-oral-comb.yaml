@@ -1,0 +1,35 @@
+tag: iter3-2cmt-oral-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.015
+  prop_cv: 0.22
+iiv:
+  params: [Cl, V, V2, Ka]
+  block: false
+  values: [0.09, 0.07, 0.10, 0.80]
+initial_estimates:
+  tvCl: 26.1
+  tvV: 60
+  tvCl2: 30
+  tvV2: 45
+  tvKa: 2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

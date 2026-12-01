@@ -1,0 +1,33 @@
+# Evaluator-optimizer iteration 2, primary (Generator proposal analysis/eo/iter2/proposal.md)
+# Refit per the Evaluator's pre-committed rule: additive SD collapsed to 0.001 in iter2-1cmt-transit3-comb (no SEs) -> drop it, proportional only.
+tag: iter2b-1cmt-transit3-prop
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.2
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.10, 0.07, 0.40]
+initial_estimates:
+  tvCl: 26
+  tvV: 105
+  tvMeanDelayTime: 0.7
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

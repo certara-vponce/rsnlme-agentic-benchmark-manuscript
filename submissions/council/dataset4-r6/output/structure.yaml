@@ -1,0 +1,54 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: first_order
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, KA, ALAG1]
+    structure: mixed
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: medium
+  basis: >
+    n_cmt: 1-cmt was fitted and rejected on every absorption model (dOFV 22.0 / 33.6 / 36.6 on
+    smooth fits, 56.1 on the lag-IIV pair, 2 df), but Q carries 27% RSE, the best optimum was not
+    reproduced from other starts, and 3-cmt was never fitted. Absorption: Savic transit (3/5/8/12
+    stages) was fitted and lost to first-order + lag with IIV by >= 95 -2LL units, but the lag-IIV
+    surface is multi-modal under FOCE-ELS and zero-order/sequential input were not fitted.
+    Elimination/TMDD: one dose level makes saturability untestable; the Michaelis-Menten coverage
+    fit was degenerate (Km -> 5365 ng/mL, cond 4e5), so it was no fair test. Residual: pure
+    proportional cannot be fitted (t=0 record with zero prediction); both combined-error components
+    are precisely estimated (RSE 8% / 14%), but no additive-only alternative was fitted.
+    Multi-analyte / cellular kinetics: one measured analyte (single DVID); an oral small molecule
+    dosed into a depot, so neither structure is expressible in this design.
+notes: >
+  Council verdict: finalist B (2-cmt, first-order absorption with lag time, linear), stage-2 vote 5/5,
+  Chairman concurred. Runner-up: finalist A, the 1-cmt model with the same absorption/IIV/error,
+  -2LL -656.04 (B -712.15; RsNLME -2LL, includes N*log(2*pi)). All five advisors independently
+  proposed 1-cmt; B entered the panel by automatic promotion from 5/5 risk sections (no stage-1
+  review ran: 1 collapsed candidate + 1 promoted). Mechanism classes represented: 1 (linear),
+  reservation inapplicable. The Chairman's contested-elimination escape hatch did NOT fire. Declared
+  n_cmt (2) differs from every advisor proposal (1): the fitted winner is the promoted risk
+  alternative, not any advisor's base proposal. Absorption is first-order with an absorption lag
+  (Tlag 0.33 h, IIV on Tlag and Ka); no transit chain in the submitted model. IIV: CL-V covariance
+  block (corr 0.71) plus diagonal Ka and Tlag; no peripheral IIV (V2 IIV tested: dOFV 4.4, 51%
+  shrinkage). Caveat: the lag-IIV fits are multi-modal; this is the best of four starts (-712.15,
+  others -699.46 / -649.68 / -463.35). Elimination linearity untestable (single 100 ug dose level).

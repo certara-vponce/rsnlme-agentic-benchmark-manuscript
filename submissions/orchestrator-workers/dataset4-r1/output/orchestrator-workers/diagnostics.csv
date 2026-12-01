@@ -1,0 +1,20 @@
+letter,tag,neg2ll,n_params,converged,usable,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,A-1cmt-oral-comb,-489.59,8,yes,yes,203,none,none (max 28.6% Ka),"omega2(Ka) 1.04 (T3); DV>IPRED above 0.7 ng/mL; CWRES-vs-PRED +0.55 at PRED<0.15; 0.0% |CWRES|>4",NOT RUN,ranked (perturbed start confirmed -489.59)
+B,B-2cmt-oral-comb,-511.63,10,yes,yes,280,none,none (max 28.7% V),"CWRES-vs-TIME funnel (SD 1.54 at 0-0.5 h to 0.58 at 7-9 h); IPRED under-predicts peaks >0.8; 0.0% >4",NOT RUN,ranked; perturbed start reached degenerate flip-flop optimum -547.40 (no SEs)
+C,C-1cmt-oral-tlag-comb,-515.76,9,yes,no,NA,no SEs,none,not rendered,NOT RUN,EXCLUDED - plausibility gate (no standard errors; omega2(Ka) 2.10)
+D,D-1cmt-transit3-comb,-554.35,8,yes,yes,238,none,none (max 24.7% MDT),"DV>IPRED above 0.8; CWRES-vs-PRED +0.7 to -0.4 at PRED 0.7-0.8; +0.5 at 7.5-9 h; 0.2% >4",NOT RUN,ranked (perturbed start -554.13)
+E,E-1cmt-oral-comb-noetaKa,-451.73,7,yes,yes,260,"Ka 101/h (bolus limit, RSE artefact)",none,"CWRES mean -0.70/-0.90 before 0.75 h (T3); 0.0% >4",NOT RUN,ranked but degenerate (Ka runaway; perturbed start 368/h with no SEs)
+F,F-2cmt-transit3-comb,-588.27,10,yes,no,NA,no SEs,none,not rendered,NOT RUN,EXCLUDED - plausibility gate (no standard errors)
+G,G-1cmt-transit5-comb,-568.38,8,yes,yes,236,none,none (max 25.2%),"0.2% >4; max loess 0.43 TIME / 1.09 PRED",NOT RUN,ranked (single start)
+H,H-1cmt-transit1-comb,-522.50,8,yes,yes,200,none,none (max 24.8%),"0.0% >4; max loess 0.48 TIME / 1.04 PRED",NOT RUN,ranked (single start)
+I,I-1cmt-transit3-comb-blockClV,-591.51,9,yes,yes,214,none,none (max 23.4%),"0.2% >4; max loess 0.53 TIME / 1.34 PRED",NOT RUN,ranked (single start)
+J,J-1cmt-transit5-comb-blockClV,-606.53,9,yes,yes,254,none,none (max 24.0% MDT),"CWRES-vs-PRED +0.75 near 0 to -0.4 at 0.8; +0.36 at 6-9 h; ID 46 CWRES 4.95; 0.2% >4",NOT RUN,ranked (perturbed start -606.53 better than -605.03)
+K,K-1cmt-transit7-comb-blockClV,-578.80,9,yes,no,NA,no SEs,MDT 31.8%,not rendered,NOT RUN,EXCLUDED - plausibility gate (no standard errors)
+M,M-1cmt-transit9-comb-blockClV,-561.11,9,yes,yes,250,none,MDT 32.9% (>30%),"0.2% >4; max loess 0.41 TIME / 1.07 PRED",NOT RUN,ranked (single start)
+L,L-2cmt-transit5-comb-blockClV-pert,-635.73,11,yes,yes,334,none,none (max 14.1% MDT),"population peak mildly over-predicted (PRED 0.6-0.85, 1-2 h); CWRES-vs-TIME flat; 0.2% >4 (ID 46)","0.181 (pen_interval), cov_p50 1.00",SELECTED (original start -632.75)
+N,N-2cmt-transit5-comb-blockClV-etaV2,-632.12,12,yes,no,NA,no SEs,V2 85.8%,not rendered,NOT RUN,EXCLUDED - plausibility gate (no standard errors)
+O,O-2cmt-transit3-comb-blockClV,-617.40,11,yes,yes,322,none,none (max 16.1%),"0.2% >4; max loess 0.15 TIME / 0.61 PRED",NOT RUN,ranked (single start) - runner-up
+P,P-2cmt-transit7-comb-blockClV,-637.27,11,yes,no,NA,no SEs,none,not rendered,NOT RUN,EXCLUDED - plausibility gate (no standard errors)
+Q,Q-3cmt-transit5-comb-blockClV,-632.53,13,yes,no,NA,no SEs,none,not rendered,NOT RUN,EXCLUDED - plausibility gate (no standard errors)
+R,R-1cmt-transit5-linmm-comb-blockClV,-605.03,11,yes,no,NA,no SEs,none,not rendered,NOT RUN,EXCLUDED - plausibility gate (Vmax at bound 1.7e-07)
+S,S-2cmt-transit5-linmm-comb-blockClV,-629.52,13,yes,yes,506,none,none (max 19.5%),"0.2% >4; max loess 0.17 TIME / 0.53 PRED; r(Km,V2) 0.948",NOT RUN,"ranked; nests L yet 6.2 worse (local optimum), no MM gain"

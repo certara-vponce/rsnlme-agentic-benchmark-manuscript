@@ -1,0 +1,32 @@
+tag: D2-1cmt-transit3-comb-pert
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.03
+  prop_cv: 0.1
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.35, 0.3, 0.15]
+initial_estimates:
+  tvMeanDelayTime: 1.0
+  tvV: 200
+  tvCl: 14
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

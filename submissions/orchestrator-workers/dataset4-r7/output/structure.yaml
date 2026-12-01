@@ -1,0 +1,60 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: first_order
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, KA, ALAG1]
+    structure: mixed
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: low
+  basis: >
+    n_cmt: the 2nd compartment cleared chi-square in every absorption pairing (E vs B 68.6/2 df;
+    H vs K 59.9/2 df; C vs A 22/2 df). V2/Q are well determined in H (RSE 12.6%/19.8%), the terminal
+    t1/2 is 3.16 h (NCA 2.9-3.4 h), and it removes the 4-9 h CWRES drift every 1-cmt fit shows.
+    Capped at medium for three reasons: the alpha phase (t1/2 0.60 h) overlaps absorption (V2-Q
+    corr 0.80); the flexible-absorption 1-cmt challengers L (transit6) and M (sequential) were
+    unusable (no SEs); and the shrinkage limb of the wrong-axis check was not cleanly evaluable
+    (G was a local optimum, J unusable).
+    absorption: first-order + lag beat Savic transit (D, F) and the 1-cmt sequential/transit6 fits
+    by >=100 -2LL, but the lag-vs-transit pairings were not IIV-matched and two challengers were
+    degenerate.
+    elimination/tmdd: single dose level, so this axis is untestable. The pure-MM fit (I) ran to the
+    linear limit (Km 527 ng/mL, about 250x Cmax), so linear elimination is an assumption.
+    residual: combined error was used on every candidate and never varied. Proportional-only is not
+    fittable without dropping the IPRED=0 records (ID 33 t=0, pre-lag samples).
+    multi_analyte/cellular_kinetics: single small-molecule analyte by design.
+notes: >
+  Winner H-2cmt-oral-lag-comb-blkClV (RsNLME FOCE-ELS, -2LL -712.15, 13 params). It is 2-cmt with
+  first-order absorption and a lag, linear elimination, and combined error. IIV is a Cl-V block
+  (corr 0.71) plus diagonal Ka and Tlag; there is no IIV on V2/Q.
+  Runner-up: E-2cmt-oral-lag-comb (same structure with diagonal IIV), -2LL -680.86; H beats it by
+  31.3 for 1 df. Best 1-cmt: K-1cmt-oral-lag-comb-blkClV, -2LL -652.29.
+  EXCLUDED (unusable, plausibility gate, no SEs): J (H + IIV V2, -450.07), L (1-cmt transit6 block,
+  -612.48), M (1-cmt sequential block, -599.41).
+  The lag-model likelihood is multimodal. H's -2LL is the best of four starts (others -698.70,
+  -465.04), so it is not certified global.
+  Unresolved diagnostics on H: the VPC 0-1 h observed median is above its simulated band and the
+  2-4 h observed p95 is above its band; CWRES flips sign over 0-1 h (+0.46 / -0.58); the top PRED
+  quartile has CWRES -0.57 (population peak over-predicted). QPC 0.293 (pen_interval), cov_p50 0.833.
+  All parameters are apparent (/F). The structure proposer's combined-error spec asked for a FIXED
+  additive SD; the RsNLME spec cannot fix it, so it was estimated on every candidate.

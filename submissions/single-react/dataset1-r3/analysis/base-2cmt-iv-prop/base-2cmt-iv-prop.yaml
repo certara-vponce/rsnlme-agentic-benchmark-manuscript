@@ -1,0 +1,32 @@
+tag: base-2cmt-iv-prop
+data: ../dataset1.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: proportional
+  sd: 0.15
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.4, 0.1]
+initial_estimates:
+  tvCl: 2.5
+  tvV: 20
+  tvV2: 10
+  tvCl2: 2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

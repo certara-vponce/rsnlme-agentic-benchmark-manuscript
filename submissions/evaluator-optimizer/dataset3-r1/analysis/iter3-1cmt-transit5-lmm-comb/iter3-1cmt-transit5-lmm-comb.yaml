@@ -1,0 +1,35 @@
+tag: iter3-1cmt-transit5-lmm-comb
+data: ../dataset3_fit.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 5
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.002
+  prop_cv: 0.5
+iiv:
+  params: [Cl, Vmax, MeanDelayTime]
+  block: false
+  values: [0.115, 0.106, 0.151]
+initial_estimates:
+  tvCl: 11.4
+  tvVmax: 15.0
+  tvKm: 1.14
+  tvV: 71.0
+  tvMeanDelayTime: 1.09
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

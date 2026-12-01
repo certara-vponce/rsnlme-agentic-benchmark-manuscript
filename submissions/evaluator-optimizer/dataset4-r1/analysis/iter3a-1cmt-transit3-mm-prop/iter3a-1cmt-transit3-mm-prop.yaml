@@ -1,0 +1,33 @@
+# Evaluator-optimizer iteration 3 (Generator proposal analysis/eo/iter3/proposal.md)
+tag: iter3a-1cmt-transit3-mm-prop
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: michaelis-menten
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.211
+iiv:
+  params: [Vmax, V, MeanDelayTime]
+  block: false
+  values: [0.09, 0.074, 0.65]
+initial_estimates:
+  tvVmax: 52
+  tvKm: 2.0
+  tvV: 107
+  tvMeanDelayTime: 0.47
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

@@ -1,0 +1,2 @@
+Scenario,RetCode,LogLik,-2LL,AIC,BIC,nParm,nObs,nSub,EpsShrinkage,Condition
+WorkFlow,1,305.678950,-611.357900,-591.357900,-549.703721,10,476,74,0.217060,487.613880

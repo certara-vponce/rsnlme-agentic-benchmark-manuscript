@@ -1,0 +1,33 @@
+# §5a perturbed-start confirmation of D-1cmt-iv-linmm-prop (original ended RetCode 3, NEEDS
+# CONFIRMATION): same structure, OMEGA x4, THETA ~2-fold, Km/Vmax approached from below.
+tag: D-1cmt-iv-linmm-prop-pert
+data: ../dataset2.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.4
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [1.2, 0.8]
+initial_estimates:
+  tvCl: 0.3
+  tvV: 6.0
+  tvVmax: 0.1
+  tvKm: 0.05
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

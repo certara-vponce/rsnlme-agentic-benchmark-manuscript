@@ -1,0 +1,61 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 9
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: medium
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: low
+  n_cmt: medium
+  absorption: medium
+  residual: low
+  basis: >
+    n_cmt: 1-cmt (transit n=9) fitted and rejected on the Evaluator's pre-committed rule
+    (best-vs-best d-2LL -27.0, 2 df; late 6-9 h CWRES drift +0.26..+0.43 removed by the
+    peripheral compartment), but the engine's optimizer spread (tens of -2LL points across
+    starts) is of the same order and 3-cmt was not tested -> medium. Absorption: transit
+    beat first-order+tlag, but the tlag fit was degenerate (no SEs), the n_transit profile
+    (n=2..20) is noisy with its best near n=6-9, and zero-order/sequential were not fitted
+    -> medium. Elimination: Michaelis-Menten fitted (3 starts) and rejected, but every MM fit
+    was degenerate (Km ran away to 14.5-83,036 ng/mL, no SEs), and a single dose level
+    cannot test linearity -> medium, not high. Residual: combined was the only class ever
+    fitted -> low. TMDD and cellular kinetics: never fitted -> low. Multi-analyte: the
+    dataset carries a single analyte (one DVID) -> high.
+notes: >
+  Evaluator-optimizer loop: selected at iteration 3 of 3 on an Evaluator ACCEPT (not a budget
+  exit). Iteration 1 (1-cmt, first-order + tlag, combined) converged at -2LL -515.79 but was
+  unusable (no SEs; tlag 0.21 h at the first sample; omega2 Ka 2.16) -> Evaluator demanded a
+  Savic transit chain plus a 2-cmt companion. Iteration 2 profiled transit n = 2..20 (best
+  1-cmt n = 9, -2LL -594.16 = runner-up) and fitted the 2-cmt companion (-2LL -621.15), which
+  removed the terminal CWRES drift and was adopted; ACCEPT blocked by the hard precondition
+  (no nonlinear-elimination candidate fitted, no IIV on the added compartment). Iteration 3
+  fitted Michaelis-Menten (3 starts, all degenerate/unusable, Km runaway -> collapses to
+  linear; rejected), re-fitted the 2-cmt model from extra starts (best usable remains -621.15)
+  and tested IIV on V2 (shrinkage ~100%, unusable; rejected) -> ACCEPT. Final model: 2-cmt,
+  Savic transit absorption (n = 9 transit compartments, Ktr = (n+1)/MTT, no Ka; MTT is a mean
+  transit time in hours), linear elimination, combined error, diagonal IIV on CL, V, MTT;
+  Q and V2 without IIV. Disclosed caveats from the accepting critique: (1) VPC observed 95th
+  percentile above the simulated 95% CI in the 2-4.2 h bin (cov_p95 0.833; largest QPC penalty
+  pen_interval 0.837; qpc_score 0.202, cov_p50 1.00); (2) RsNLME FOCE-ELS optimizer does not
+  reproduce its optima - -621.15 is the best usable optimum found, a same-structure start
+  reached -634.82 without SEs; tvMTT (0.50-0.58 h) and the proportional/additive split vary
+  across starts, disposition parameters (CL 25.2-25.5, V 93-99, Q 10.5-15.6, V2 20.6-23.0) do
+  not; (3) no IIV on the peripheral compartment (tested: unidentifiable).

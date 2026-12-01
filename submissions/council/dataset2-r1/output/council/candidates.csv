@@ -1,0 +1,4 @@
+letter,persona,structure_summary,rationale_excerpt
+A,mechanistic-advocate (+naive-fitter),"2-cmt IV; linear CL + MM (Vmax,Km); tmdd mm; IIV CL,V1,Vmax diag; proportional/log","Dose-ordered nonlinearity -> linear+MM as identifiable MM limit of TMDD; 2 cmt as mAb default since data are silent on distribution"
+B,promoted from risk sections (minimalist; pragmatist; mechanistic-advocate),"2-cmt IV; full TMDD (kon,koff,kdeg,R0,kint); IIV CL,V1,R0; proportional/log","MM accurate only when drug >> target; low-dose late steepening could reflect target-turnover-limited decline"
+C,diagnostics-skeptic (+minimalist; pragmatist),"1-cmt IV; linear CL + MM (Vmax,Km); tmdd not declared; IIV CL,V,Vmax diag; proportional/log","Late decline steeper than mid in 33/40 = saturable not distributional; no resolvable early phase; Vc ~ plasma volume"

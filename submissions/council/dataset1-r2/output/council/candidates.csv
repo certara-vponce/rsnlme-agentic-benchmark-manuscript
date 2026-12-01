@@ -1,0 +1,4 @@
+letter,persona,structure_summary,rationale_excerpt
+A,Naive Fitter (naive-fitter),"2-cmt IV linear; IIV CL,V1,V2 diag; combined (natural)",Default IV-bolus small-molecule structure; early day-1 samples could show a distribution phase; nested 1-cmt is a cheap reduction
+B,"promoted (risk sections of minimalist, mechanistic-advocate, diagnostics-skeptic, pragmatist)","1-cmt IV linear; IIV CL,V diag; combined (natural)","Additive floor so low troughs (~0.03 mg/L, 2.8-order span) are not over-weighted; one-axis variant of C"
+C,"minimalist (+ mechanistic-advocate, diagnostics-skeptic, pragmatist)","1-cmt IV linear; IIV CL,V diag; proportional (natural)","0/40 convex profiles, early vs terminal t1/2 5.7 vs 7.8 h, V0 31 L ~ Vss 28 L, accumulation = superposition"

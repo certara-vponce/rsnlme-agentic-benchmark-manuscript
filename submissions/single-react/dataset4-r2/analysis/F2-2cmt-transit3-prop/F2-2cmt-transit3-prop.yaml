@@ -1,0 +1,34 @@
+tag: F2-2cmt-transit3-prop
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.192
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.098, 0.112, 0.62]
+initial_estimates:
+  tvCl: 25.4
+  tvV: 88.4
+  tvV2: 23.6
+  tvCl2: 14.3
+  tvMeanDelayTime: 0.50
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

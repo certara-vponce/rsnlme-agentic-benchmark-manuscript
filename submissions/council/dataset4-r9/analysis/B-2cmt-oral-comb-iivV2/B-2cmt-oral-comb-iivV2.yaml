@@ -1,0 +1,41 @@
+tag: B-2cmt-oral-comb-iivV2
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: no
+  closed_form: yes
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.2
+iiv:
+  params:
+  - Cl
+  - V
+  - Ka
+  - V2
+  block: no
+  values:
+  - 0.09
+  - 0.09
+  - 0.5
+  - 0.09
+initial_estimates:
+  tvCl: 30
+  tvV: 70
+  tvCl2: 10
+  tvV2: 50
+  tvKa: 2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

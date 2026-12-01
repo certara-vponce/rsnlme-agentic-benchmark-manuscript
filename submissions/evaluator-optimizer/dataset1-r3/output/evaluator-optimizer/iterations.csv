@@ -1,0 +1,6 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt IV pure Michaelis-Menten, IIV Vmax+V, prop (proposal)",iter1-1cmt-iv-mm-prop,1228.011,yes,44.4,"Km 46.8% / Vmax 41.8% with corr 0.995; Km above data range",none,REVISE
+1,"1-cmt IV linear, IIV CL+V, prop (comparator requested by proposal)",iter1-1cmt-iv-lin-prop,1232.365,yes,13.1,none,none,REVISE (iteration verdict); later ACCEPTED at iter 2
+2,"1-cmt IV parallel linear+MM, IIV CL+V, prop (proposal; 5 starts)",iter2-1cmt-iv-linmm-prop,1225.913,yes,18.1,"Km 278.7% / Vmax 162.9%; corr 0.983; perturbed start not reproduced",none,ACCEPT (of iter1-1cmt-iv-lin-prop; lin+MM not adopted)
+2,"1-cmt IV linear perturbed re-fit",iter2-1cmt-iv-lin-prop-pert,1232.365,yes,13.1,none,none,confirmation
+2,"2-cmt IV linear bracket (autonomy §2.4 declined-probe rule)",iter2-2cmt-iv-lin-prop,1232.363,yes,1150.9,"Q 114.8%; V2 collapsed 0.039 L",n/a,not adopted (T2)

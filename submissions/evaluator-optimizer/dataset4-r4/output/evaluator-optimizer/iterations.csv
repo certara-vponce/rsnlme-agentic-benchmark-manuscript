@@ -1,0 +1,4 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt first-order + Tlag, linear, combined, IIV CL/V/Ka",iter1-1cmt-oral-tlag-comb,-516.02,yes (RetCode 2; usable: no),NA,no SEs (non-PD Hessian),none (max 26.7% nKa),REVISE
+2,"1-cmt Savic transit (n scanned 1-20; n=10 best usable), linear, combined, IIV CL/V/MTT; no-lag comparator -489.59",iter2-1cmt-transit10-comb-pert,-600.29,yes (RetCode 2; usable),305,none (max 15.7%),none (max 21.4% nMTT),REVISE
+3,"2-cmt Savic transit n=5, linear, combined, IIV CL/V/MTT (Hessian SE re-estimate); MM probe degenerate",iter3-2cmt-transit5-comb-hessA,-599.48,yes (RetCode 1; usable),828,none (Q 33.9%; add-SD var 48%),none (max 19.4% nMTT),REVISE (final ruling: ADOPT Fit A by ranking)

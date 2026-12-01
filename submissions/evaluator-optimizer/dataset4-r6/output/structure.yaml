@@ -1,0 +1,59 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 3
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: medium
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: high
+  absorption: medium
+  residual: low
+  basis: >
+    n_cmt high: the 1-cmt alternative was fitted as a matched control under identical absorption (C, usable)
+    and rejected on Δ-2LL -33.6 (2 df) for the usable B′, with the same direction under first-order+Tlag
+    (A vs iter1, -20.7); only the 2-cmt removed the late-phase CWRES trend, and a perturbed restart
+    reproduced B′. Absorption medium: transit beat first-order+Tlag by 40-54 AIC units under both
+    dispositions with the Tlag fits usable (A, A′), but n_transit was fixed at 3 and never varied and plain
+    first-order without lag was never fitted. Elimination medium, not high: Michaelis-Menten was fitted
+    (iter3 D, two starts) and lost no -2LL-adjusted ground, but both MM fits were degenerate (Km ran to
+    17,512 and 22.6 ng/mL against a max DV of 2.1, no SEs) and the design has a single dose level.
+    TMDD low: never fitted. Residual low: combined error was used in every fit (required by a TIME=0
+    record); no single-component alternative was fitted. multi_analyte / cellular_kinetics high: one
+    measured analyte (one DVID) and a small-molecule oral drug.
+notes: >
+  Evaluator-optimizer loop: ACCEPT at iteration 3 of 3 (persistent Evaluator via SendMessage). Iteration 1
+  (1-cmt first-order + Tlag) converged reproducibly from two starts but was unusable (indefinite numerical
+  Hessian, attributed to Tlag at 0.21 h beside 0.25 h samples); the Evaluator read a late-phase positive
+  CWRES trend and peak under-prediction as a missing slower disposition phase and demanded a matched 2-cmt
+  test. Iteration 2 fitted 1-cmt transit (C, usable, -2LL -554.35), 2-cmt transit (B, -588.55, unusable:
+  peripheral IIV collapsed, no SEs) and 2-cmt FO+Tlag (A, usable, -536.72; peripheral IIV collapsed on V2
+  and again on Q). The collapse tripped the nonlinear-elimination precondition; iteration 3 fitted 1-cmt
+  transit Michaelis-Menten (rejected: Km ran away, unusable), B′ = B without peripheral IIV (accepted) and
+  A′ (fallback). Selected B′ (iter3Bp-2cmt-transit3-comb-noetaP): -2LL -587.99, AIC -567.99, cond 352,
+  Q RSE 24%, V2 RSE 15%. Runner-up by the Evaluator's ranking: A′ (2-cmt FO+Tlag, -2LL -536.72, AIC
+  -514.72); best 1-cmt: C (-2LL -554.35). The peripheral compartment carries no IIV (not identifiable
+  from 3-8 samples over 0-9 h). Transit absorption uses the Savic convention: n = 3 transit compartments
+  plus an absorption compartment, Ktr = (n+1)/MTT, so MTT (0.574 h) is a mean transit time. All CL/V/Q
+  are apparent (/F). Disclosed caveats accepted by the Evaluator: VPC cov_p95 0.83 (QPC largest penalty
+  pen_interval 0.830; observed 95th percentile above the simulated CI in the 2-4.2 h bin), CWRES dip to
+  about -0.5 at the highest PRED bin with DV-vs-IPRED bending upward above ~0.8 ng/mL (peaks
+  under-predicted), and a -0.25 early CWRES bias below 1.5 h. Fit budget 11 of 30.

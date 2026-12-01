@@ -1,0 +1,35 @@
+tag: C-1cmt-oral-linmm-comb
+data: dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.15, 0.15, 0.3]
+initial_estimates:
+  tvCl: 20
+  tvVmax: 2.7
+  tvKm: 0.45
+  tvV: 110
+  tvKa: 2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich
+  ode: DVERK

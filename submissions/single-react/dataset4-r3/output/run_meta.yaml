@@ -1,0 +1,45 @@
+schema_version: 1
+run_id: dataset4
+architecture: single-react
+model: claude-opus-5-5
+rsnlme_version: RsNLME 3.2.0
+methodology_version: v7
+git_commit: "2ab6d70"
+engine: rsnlme
+replicate: 3
+wall_clock_sec: 1720
+n_rsnlme_runs: 30
+tokens_total: 42071398
+tokens_scope: complete
+converged: yes
+minimization_problems: no
+covariance_step: successful
+condition_number: 86.30914
+vpc_performed: yes
+n_vpc_candidates: 1
+final_ofv: -622.10004
+final_ofv_definition: neg2ll_rsnlme
+engine_return_code: 3
+fit_tag: base-2cmt-transit3-prop-blkclv-excl
+quality_flags: []
+eta_shrinkage_pct:
+  nCl: 4.73
+  nV: 12.57
+  nMeanDelayTime: 16.15
+eta_shrinkage_definition: sd_scale_1_minus_sd_eta_over_omega_sd
+dv_ipred_corr: 0.9643
+n_observations: 475
+n_subjects: 74
+vpc_replicates: 1000
+vpc_seed: 1234
+vpc_pred_correction: none
+vpc_band_estimator: tidyvpc
+data_exclusion:
+  rule: "EVID == 0 & TIME <= subject's first dose time"
+  reason: "observation at the dose instant of a single first-ever oral dose carries non-zero concentration; inconsistent with its own dose record (the run rules)"
+  records_excluded: 1
+  excluded: "ID 33, TIME 0, DV 0.0322"
+  n_observations_fitted: 475
+  n_observations_full: 476
+  sensitivity_fit: "base-2cmt-transit3-prop-blkclv (full data, -2LL -623.49); all parameters within 1.2%"
+  script: "control/make_excl_data.R"

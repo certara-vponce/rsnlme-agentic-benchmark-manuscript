@@ -1,0 +1,65 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: mixed
+  tmdd:
+    present: true
+    approximation: mm
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: high
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    Elimination: the linear alternative was fitted on both record sets and rejected by
+    delta -2LL 107.8 (actual TIME, log domain) and 158.5 (nominal time), 2 df; the
+    saturable pair is determined (Vmax RSE 21%, Km RSE 26%) and Km returns to 0.11 mg/L
+    from a 100-fold higher start; pure MM was not fitted because linear CL is large and
+    precise (0.22 L/d, RSE 4.7%). TMDD medium: the MM term is a reduced TMDD description
+    of a mAb's low-concentration saturable path, but a residual dose-nonproportionality
+    remains (VPC 100 mg median above simulation in all 13 bins, EBE-CL/V trend with
+    dose) that no engine-available form could test (no QSS/full TMDD). n_cmt medium:
+    2-cmt was fitted five times (linear and +MM, three starts) and never gained more
+    than 4.97 for 2 df, but every 2-cmt fit was degenerate (V2 collapsing toward 0, no
+    SEs or condition number up to 2e5), so its rejection is not a fair test of the
+    hypothesis. Absorption: IV bolus by design; the first sample at ~1 h carries ~93% of
+    Cmax. Residual medium: natural proportional beat log-additive by 12.2 and 21.6
+    Jacobian-corrected -2LL at equal parameters; a combined (additive+proportional)
+    alternative could not be fairly fitted (engine floors the additive SD at 1e-3 mg/L,
+    ~100x the smallest DV), though low-concentration CWRES are unbiased (T8 not fired).
+notes: >
+  Final model D-1cmt-iv-linmm-prop-ntime: 1-cmt IV, parallel linear + Michaelis-Menten
+  elimination, natural-scale proportional error, diagonal IIV on CL and V, fitted on the
+  nominal-time record set (data-integrity policy, autonomy contract §2.6, pre-registered in
+  analysis/data_policy_decision.md: each observation re-timed to its scheduled nominal
+  time; 520/520 observations kept). -2LL -166.362 (RsNLME, FOCE-ELS). Sensitivity (same
+  structure on recorded actual TIME, D-1cmt-iv-linmm-prop): -2LL -15.289; CL 0.211 vs
+  0.221, V 2.95 vs 2.89, VMAX 0.036 vs 0.020, KM 0.21 vs 0.11, proportional SD 0.251 vs
+  0.213 - KM and VMAX are the parameters the time-axis choice moves (~2-fold), CL and V
+  move <5%. Runner-up on the nominal set: G' (+ IIV on KM), -2LL -169.135 confirmed from a
+  perturbed start, delta 2.77 for 1 df with 58% shrinkage on the added eta - not adopted
+  (added term not identifiable). Other alternatives: C' log-additive twin -144.80
+  (Jacobian-corrected); 2-cmt+MM best -170.55 / -166.49 but degenerate (no SEs / cond
+  2e5, V2 -> 0); 1-cmt linear -7.87. Unresolved signature on the winner: 100 mg cohort
+  under-predicted at the population level (VPC median ratio 1.12-1.62 in all bins; DV vs
+  PRED bow above ~25 mg/L) and EBE CL/V trend with dose (p 0.02-0.05) - residual
+  dose-nonproportionality the parallel MM form does not absorb; the alternatives did not
+  have a lower version of it that was usable. No candidate was EXCLUDED by the
+  convergence gate other than as listed unusable (B, E, E', E'-pert, H, J degenerate).

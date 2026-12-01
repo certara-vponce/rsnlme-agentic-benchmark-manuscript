@@ -1,0 +1,5 @@
+finalist_letter,variant,ofv,converged,condition_number,rse_flags,shrinkage_flags
+B,2-cmt transit n=10 CL-V block combined (representative),-645.41,yes (RetCode 3; usable),437,Q 31.5%,none (max 21.7% MTT)
+B,1-cmt transit n=3 diagonal (as proposed),-554.35,yes,239,none,none
+C,2-cmt first-order + lag (IIV lag & KA) CL-V block combined (representative),-712.15,yes (RetCode 3; usable; optimum not reproduced),877,none (max 27.0% Q),none (max 24.5% lag)
+C,1-cmt first-order diagonal (as proposed),-489.59,yes,204,none,none (max 28.6% KA)

@@ -1,0 +1,21 @@
+test(){
+  deriv(Aa = -Ka * Aa)
+  dosepoint(Aa)
+  deriv(A1 = Ka * Aa - Cl * C - Vmax * C / (Km + C))
+  C = A1 / V
+  error(CEps = 0.013)
+  observe(CObs = C + CEps * sqrt(1 + C^2 * (CMultStdev / sigma())^2))
+  stparm(Cl = tvCl * exp(nCl))
+  stparm(Vmax = tvVmax)
+  stparm(Km = tvKm)
+  stparm(V = tvV * exp(nV))
+  stparm(Ka = tvKa * exp(nKa))
+  stparm(CMultStdev = tvCMultStdev)
+  fixef(tvCl = c(, 15, ))
+  fixef(tvVmax = c(0, 5, ))
+  fixef(tvKm = c(0, 0.45, ))
+  fixef(tvV = c(, 100, ))
+  fixef(tvKa = c(, 2.5, ))
+  fixef(tvCMultStdev = c(, 0.24, ))
+  ranef(diag(nCl, nV, nKa) = c(0.1, 0.1, 0.6))
+}

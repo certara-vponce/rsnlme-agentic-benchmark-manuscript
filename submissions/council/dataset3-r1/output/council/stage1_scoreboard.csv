@@ -1,0 +1,4 @@
+letter,borda_sum,borda_mean,n_reviewers,mechanism_class,firsts,lasts,advanced,advanced_reason
+A,6,2.00,3,saturable (michaelis_menten),3,0,true,top_score
+B,5,1.00,5,linear,0,5,true,mechanism_reservation
+C,4,2.00,2,saturable (michaelis_menten),2,0,false,

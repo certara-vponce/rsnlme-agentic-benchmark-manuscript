@@ -1,0 +1,33 @@
+tag: G-1cmt-oral-comb-tlag-noetaka
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.20
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.10, 0.07]
+initial_estimates:
+  tvKa: 3.0
+  tvV: 105
+  tvCl: 26
+  tvTlag: 0.2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

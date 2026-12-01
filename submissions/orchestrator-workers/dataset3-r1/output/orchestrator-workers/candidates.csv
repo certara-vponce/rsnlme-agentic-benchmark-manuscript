@@ -1,0 +1,13 @@
+letter,tag,structure_summary,origin,rationale_excerpt,falsification_criterion
+A,A-1cmt-lag-lin-ltbs,"1-cmt, first-order + tlag, linear, IIV Cl/V/Ka, LTBS",proposer,"EDA-indicated base; closed-form reference for the saturable and compartment contrasts","B or D beating it decisively with persisting dose-normalised CWRES trends"
+B,B-1cmt-lag-mm-ltbs,"1-cmt, first-order + tlag, pure MM, IIV Vmax/V/Ka, LTBS",proposer,"AUC/dose rises 1.66-fold 600->2800 mg (slope 1.32), CL/F falls 13.1->7.3 L/h","Km degenerate (>150 or <0.1 mg/L), Km RSE >50%, AIC no better than A"
+C,C-1cmt-transit-lin-ltbs,"1-cmt, transit n=3, linear, IIV Cl/V/MDT, LTBS",proposer,"Gradual variable onset, Tmax ~2 h; transit nests linear inside linear+MM","A beating it by dAIC >10 with better early CWRES, or MDT unidentifiable"
+D,D-1cmt-transit-linmm-ltbs,"1-cmt, transit n=3, linear+MM, IIV Cl/V/MDT, LTBS",proposer,"Preferred saturable form, nests C at Vmax=0","dOFV vs C <5.99, Km degenerate, Vmax ~0"
+E,E-2cmt-lag-lin-ltbs,"2-cmt, first-order + tlag, linear, IIV Cl/V/Ka, LTBS",proposer,"+1 compartment contrast to A; low prior","Cl2 or V2 RSE >50%, V2 <5% of V, dOFV vs A <10"
+H,H-1cmt-transit-lin-ltbs-noetaV,"C without IIV on V",coordinator (omega-V collapse),"IIV on V -> 0 in every first-panel fit","—"
+F,F-1cmt-transit-mm-ltbs-noetaV,"1-cmt, transit, pure MM, IIV Vmax/MDT",coordinator (B unusable; saturable axis under transit),"Pure-MM test with the winning absorption","—"
+G,G-1cmt-transit-linmm-ltbs-noetaV,"D without IIV on V",coordinator (omega-V collapse),"Linear+MM with IIV Cl/MDT","—"
+J,J-1cmt-fo-linmm-ltbs-noetaV,"1-cmt, first-order no lag, linear+MM, IIV Cl/Ka",step-4a review (absorption assumption),"Tests transit vs first-order within the saturable family","—"
+I,I-1cmt-transit-linmm-ltbs-etaVmax,"G + IIV on Vmax",step-4a review (omega assumption),"Tests whether IIV on the saturable path is supported","—"
+K,K-2cmt-transit-linmm-ltbs-noetaV,"G + peripheral compartment",step-4a review (compartment assumption),"Tests 2-cmt with the winning absorption/elimination","—"
+S,S-1cmt-transit-linmm-ltbs-noetaV-fulldata,"G on full data (sentinels kept)",the run rules,"Mandatory data-exclusion sensitivity","—"

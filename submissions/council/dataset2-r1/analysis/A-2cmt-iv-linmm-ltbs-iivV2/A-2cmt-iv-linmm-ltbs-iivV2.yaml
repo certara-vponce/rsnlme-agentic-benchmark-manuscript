@@ -1,0 +1,8 @@
+tag: A-2cmt-iv-linmm-ltbs-iivV2
+data: ../dataset2.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 2, absorption: intravenous, parameterization: clearance, elimination: linear-plus-mm, tlag: false, closed_form: false}
+residual: {model: log-additive, sd: 0.25}
+iiv: {params: [Cl, V, Vmax, V2], block: false, values: [0.07, 0.09, 0.11, 0.09]}
+initial_estimates: {tvCl: 0.204, tvV: 2.90, tvCl2: 0.035, tvV2: 0.14, tvVmax: 0.039, tvKm: 0.15}
+engine: {method: FOCE-ELS, num_iterations: 1000, fast_optimization: InnerAD, std_err: Sandwich}

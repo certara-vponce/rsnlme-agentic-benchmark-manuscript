@@ -1,0 +1,8 @@
+tag: R2-1cmt-oral-tlagiiv-comb-blockClV-qstart
+data: ../dataset4.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 1, absorption: first-order, parameterization: clearance, elimination: linear, tlag: true, closed_form: true}
+residual: {model: combined, sd: 0.0156, prop_cv: 0.13}
+iiv: {params: [Cl, V, Ka, Tlag], block_params: [Cl, V], values: [0.1, 0.11, 0.98, 0.71]}
+initial_estimates: {tvCl: 26, tvV: 108, tvKa: 2.9, tvTlag: 0.33}
+engine: {method: FOCE-ELS, num_iterations: 1000, ode: MatrixExponent, fast_optimization: InnerAD, std_err: Sandwich}

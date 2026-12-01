@@ -1,0 +1,3 @@
+letter,borda_sum,borda_mean,n_reviewers,mechanism_class,firsts,lasts,advanced,advanced_reason
+A,NA,NA,0,linear,NA,NA,true,collapse_left_2_candidates_no_review
+B,NA,NA,0,linear,NA,NA,true,promoted_from_risk_sections_no_review

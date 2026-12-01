@@ -1,0 +1,61 @@
+tag: A-1cmt-oral-tlag-prop-fisher
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-18T16:48:08+0100
+elapsed_sec: 16.8
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/A-1cmt-oral-tlag-prop-fisher_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.5
+  p50: 1.0
+  p95: 0.667
+observation_var: CObs
+n_subjects: 74
+n_observations: 475
+fit_source: fitmodel_A-1cmt-oral-tlag-prop-fisher_20261118_162140.rds
+applied_fit:
+  fixed_effects:
+    tvKa: 4.8428063
+    tvV: 105.2327608
+    tvCl: 26.4580093
+    tvTlag: 0.2140561
+  residual_sd: 0.231641
+  omega_diag:
+    nCl: 0.0926417
+    nV: 0.0636029
+    nKa: 2.2121788
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_A-1cmt-oral-tlag-prop-fisher_overall_npc.csv
+  plot: vpc_A-1cmt-oral-tlag-prop-fisher_overall_npc.png

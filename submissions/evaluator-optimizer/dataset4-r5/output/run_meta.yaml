@@ -1,0 +1,37 @@
+schema_version: 1
+run_id: dataset4
+architecture: evaluator-optimizer
+model: claude-opus-5-5
+rsnlme_version: RsNLME 3.2.0
+methodology_version: v7
+git_commit: "64468f99"
+engine: rsnlme
+replicate: 5
+wall_clock_sec: 2488
+n_rsnlme_runs: 22
+tokens_total: 90321191
+tokens_scope: complete
+converged: yes
+minimization_problems: no
+covariance_step: successful
+condition_number: 389.00194
+vpc_performed: yes
+n_vpc_candidates: 3
+final_ofv: -615.39574
+final_ofv_definition: neg2ll_rsnlme
+engine_return_code: 2
+fit_tag: iter3-2cmt-transit8-iivq-comb
+quality_flags: []
+eta_shrinkage_pct:
+  nCl: 6.88
+  nV: 11.24
+  nCl2: 99.79
+  nMeanDelayTime: 17.74
+eta_shrinkage_definition: sd_scale_1_minus_sd_eta_over_omega_sd
+dv_ipred_corr: 0.9688
+n_observations: 476
+n_subjects: 74
+vpc_replicates: 1000
+vpc_seed: 1234
+vpc_pred_correction: none
+vpc_band_estimator: tidyvpc

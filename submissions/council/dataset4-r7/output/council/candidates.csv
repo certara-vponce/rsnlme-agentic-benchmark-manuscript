@@ -1,0 +1,7 @@
+letter,persona,structure_summary,rationale_excerpt
+A,Minimalist,"1-cmt, first-order abs, linear, IIV CL/V/Ka diag, combined","mild curvature is what sampling noise plus absorption tailing would produce; 2-cmt must earn its place (T1); lag as cheap add-on"
+A,Mechanistic Advocate,"1-cmt, first-order abs + ALAG1, linear, IIV CL-V block + Ka, combined","hydrophilic renally cleared small molecule; no TMDD/saturation at 100 ug; CHF delays absorption onset -> lag"
+A,Diagnostics Skeptic,"1-cmt, first-order abs, linear, IIV CL/V/Ka diag, combined","Q and V2 would compete with KA for the same few post-Tmax samples; lag is the obvious closed-form challenger"
+A,Naive Fitter (EDA-blind),"1-cmt, first-order abs, linear, IIV CL/V/Ka diag, combined","default for oral small molecule single dose; 9 h window too short for a separate distribution phase; ALAG1 as refinement"
+A,Pragmatist,"1-cmt, first-order abs + ALAG1, linear, IIV CL/V/Ka diag, combined","closed-form, reproduces NCA; 2-cmt as challenger under T1"
+B,Promoted (risk sections 5/5),"2-cmt, first-order abs, linear, IIV CL/V/Ka diag, combined","every advisor named a real distribution phase in the mild early curvature as its main risk"

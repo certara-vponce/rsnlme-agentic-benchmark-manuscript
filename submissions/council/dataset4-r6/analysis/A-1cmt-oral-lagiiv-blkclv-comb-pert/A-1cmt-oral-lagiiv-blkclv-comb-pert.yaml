@@ -1,0 +1,32 @@
+tag: A-1cmt-oral-lagiiv-blkclv-comb-pert
+data: dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+residual:
+  model: combined
+  sd: 0.03
+  prop_cv: 0.2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich
+structure:
+  n_cmt: 1
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+iiv:
+  params: [Cl, V, Ka, Tlag]
+  block_params: [Cl, V]
+  values: [0.3, 0.3, 2.5, 2.0]
+initial_estimates:
+  tvCl: 13
+  tvV: 200
+  tvKa: 1.2
+  tvTlag: 0.15

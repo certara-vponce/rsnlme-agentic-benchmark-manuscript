@@ -1,0 +1,62 @@
+tag: iter3d-2cmt-transit6-noetaV2-prop
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-08T14:43:11-0800
+elapsed_sec: 42.1
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/iter3d-2cmt-transit6-noetaV2-prop_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 475
+fit_source: fitmodel_iter3d-2cmt-transit6-noetaV2-prop_20261108_143742.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 25.5840185
+    tvV: 91.5946332
+    tvCl2: 15.4523329
+    tvV2: 23.4181784
+    tvMeanDelayTime: 0.5518564
+  residual_sd: 0.1831772
+  omega_diag:
+    nCl: 0.1003224
+    nV: 0.1200189
+    nMeanDelayTime: 0.4598285
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_iter3d-2cmt-transit6-noetaV2-prop_overall_npc.csv
+  plot: vpc_iter3d-2cmt-transit6-noetaV2-prop_overall_npc.png

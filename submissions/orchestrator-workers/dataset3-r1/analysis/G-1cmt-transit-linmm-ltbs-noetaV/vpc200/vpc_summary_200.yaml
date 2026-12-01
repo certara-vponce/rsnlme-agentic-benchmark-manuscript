@@ -1,0 +1,61 @@
+tag: G-1cmt-transit-linmm-ltbs-noetaV
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-07T23:30:25-0800
+elapsed_sec: 220.3
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 5
+xvar: TAD
+prepared_data: vpc/G-1cmt-transit-linmm-ltbs-noetaV_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.2
+  p50: 0.8
+  p95: 0.4
+observation_var: CObs
+n_subjects: 408
+n_observations: 2194
+fit_source: fitmodel_G-1cmt-transit-linmm-ltbs-noetaV_20261107_224524.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 13.5003475
+    tvVmax: 4.0393963
+    tvKm: 0.3864362
+    tvV: 67.4811286
+    tvMeanDelayTime: 0.9771792
+  residual_sd: 0.5736196
+  omega_diag:
+    nCl: 0.091302
+    nMeanDelayTime: 0.2680223
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_G-1cmt-transit-linmm-ltbs-noetaV_overall_npc_tad.csv
+  plot: vpc_G-1cmt-transit-linmm-ltbs-noetaV_overall_npc_tad.png

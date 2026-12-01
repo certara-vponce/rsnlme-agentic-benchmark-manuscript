@@ -1,0 +1,4 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt first-order abs, linear elim, IIV CL/V/Ka, combined error",iter1-1cmt-oral-comb,-489.586,yes,202.6,none,"none (Ka 28.6%, V 26.3%); omega Ka 1.04 = 135% CV",REVISE
+2,"1-cmt Savic transit (n=8 of profile 1-20), linear elim, IIV CL/V/MTT, combined error",iter2-1cmt-transit8-comb,-591.208,yes,289.3,none,none (max 21.8% MTT),REVISE
+3,"2-cmt Savic transit (n=8), linear elim, IIV CL/V/Q/MTT, combined error",iter3-2cmt-transit8-iivq-comb,-615.396,yes,389.0,"omega Q RSE 419% (boundary)","omega Q shrinkage 99.8% (boundary)",REVISE (loop exited on budget; ranked 1st for submission)

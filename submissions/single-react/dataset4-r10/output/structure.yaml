@@ -1,0 +1,50 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 15
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, VC, MTT]
+    structure: mixed
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: medium
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    Absorption: transit beat first-order (-2LL -516.7) and lag + first-order (-542.0, 2-cmt, usable) by more
+    than 75 points at equal or fewer parameters, so it is rated high. The stage count is not located: OFV still
+    improved from n=12 to n=15, and n>15 was untested. n_cmt: 2-cmt beat 1-cmt by 35 points (2 df) at n=2 and n=5.
+    At n=15 it beat the compartment-dropped bound (the nested linear+MM fit) by at least 19. Peripheral IIV
+    collapsed to 0 (shrinkage 99.7%), and V2/Cl2 drift as n rises, so the rating is medium. Elimination: one dose
+    level, so linearity is untestable by design. The section 6.2b linear+MM fit was degenerate (cond 8433, MM path
+    negligible), so elimination and tmdd are low. Residual: combined error gained 0.5 points, with its additive SD
+    near the boundary (degenerate alternative), so medium. multi_analyte: a single analyte by design. cellular_kinetics:
+    an oral small molecule, never fitted, so medium.
+notes: >
+  Final model 2cmt-transit15-prop-blockClV (RsNLME 3.2, FOCE-ELS, -2LL -658.30, 10 parameters).
+  Savic transit chain: n_transit = 15 transit compartments plus the absorption compartment, Ktr = (n+1)/MTT,
+  MTT = 0.549 h, no Ka. Parameters are apparent (CL/F, V/F, Q/F, VP/F); bioavailability is not identifiable.
+  IIV: block on CL-V (r = 0.58) plus diagonal MTT. IIV on V2 was tried and collapsed to 0.
+  Runner-up: 2cmt-transit15-prop-blockClV-p2 (same model from a perturbed start, -2LL -649.66, estimates within 4%).
+  The best distinct structure was 1cmt-transit15 linear+MM (-2LL -639.26, MM path negligible). Then came
+  2cmt-transit15 diagonal (-637.59) and 2cmt-transit12 (-635.06).
+  Record set: one EVID=0 record at the dose time (ID 33, TIME 0, DV 0.0322) was excluded under the defect's
+  definition, giving 475 of 476 observations. A full-data sensitivity fit was not run (fit budget 30/30 exhausted).
+  The linear elimination declaration is an assumption (single dose level).

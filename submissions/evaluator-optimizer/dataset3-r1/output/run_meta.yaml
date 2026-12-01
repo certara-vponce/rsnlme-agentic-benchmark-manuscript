@@ -1,0 +1,38 @@
+schema_version: 1
+run_id: dataset3
+architecture: evaluator-optimizer
+model: claude-opus-5-5
+rsnlme_version: RsNLME 3.2.0
+methodology_version: v7
+git_commit: "db4d130"
+engine: rsnlme
+replicate: 1
+wall_clock_sec: 14688
+n_rsnlme_runs: 6
+tokens_total: 88986803
+tokens_scope: complete
+converged: yes
+minimization_problems: no
+covariance_step: successful
+condition_number: 63.04427
+vpc_performed: yes
+n_vpc_candidates: 3
+final_ofv: 5309.16628
+final_ofv_definition: neg2ll_rsnlme
+engine_return_code: 2
+fit_tag: iter2q-1cmt-transit5-lmm-ltbs-perturbed2
+quality_flags: []
+eta_shrinkage_pct:
+  nCl: 10.27
+  nVmax: 60.11
+  nMeanDelayTime: 50.98
+eta_shrinkage_definition: sd_scale_1_minus_sd_eta_over_omega_sd
+dv_ipred_corr: 0.9904
+n_observations: 2274
+n_subjects: 408
+vpc_replicates: 1000
+vpc_seed: 1234
+vpc_pred_correction: none
+vpc_band_estimator: tidyvpc
+data_exclusion: "observation records (EVID = 0) with TIME < 0.05 h excluded (pre-first-dose samples, all DV = 1e-4); 80 obs removed, 2274 fitted (analysis/data_exclusion.md)"
+loop_outcome: "budget exit after 3 iterations, no Evaluator ACCEPT; selected Evaluator top-ranked structure (iteration 2), lowest-OFV same-spec refit iter2q"

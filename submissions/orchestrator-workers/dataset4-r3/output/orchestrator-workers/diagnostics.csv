@@ -1,0 +1,18 @@
+letter,tag,ofv,converged,usable,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,A-1cmt-fo-prop,-493.26,yes,yes,8.0,none,none,"CWRES 0% >|4|; loess 0.43 TIME / 0.40 PRED",NOT RUN,ranked
+B,B-1cmt-fo-tlag-prop,-627.11,yes,no,NA,no SEs,nKa 40.6%,not rendered,NOT RUN,EXCLUDED — unusable (no SEs); p1 -602.46 also no SEs
+B-r,B-1cmt-fo-tlag-prop-r,-633.64,yes,yes,314148,"sandwich RSE Ka 1195%, V 85%, Cl 58% (Hessian RSE ok)",nKa 39.2%,"6 IPRED=0; loess 1.01 vs PRED",NOT RUN,ranked (near-degenerate)
+C,C-2cmt-fo-prop,-516.66,yes,yes,25.2,none,none,"CWRES 0% >|4|; loess 0.22/0.08",NOT RUN,ranked
+D,D-1cmt-fo-comb,-493.24,yes,no,NA,no SEs,none,not rendered,NOT RUN,EXCLUDED — additive SD at boundary
+E,E-1cmt-transit3-prop,-558.29,yes,no,NA,no SEs,none,not rendered,NOT RUN,EXCLUDED — Hessian not PD (reproduced)
+F,F-1cmt-fo-tlag-prop-noetatlag,-467.55,yes,yes,113.0,none (Ka 36%),nKa 30.4%,"loess 1.77 vs PRED",NOT RUN,ranked (local min; p1 -520.63 unusable)
+G,G-2cmt-fo-tlag-prop,-542.02,yes,yes,375.3,none,none,"CWRES 0.2% >|4|; loess 0.09/0.11",NOT RUN,ranked
+H,H-1cmt-fo-tlag-prop-noetaka-p1,-551.58,yes,yes,70175,Tlag RSE 0.07% (kink),none,"7 IPRED=0; loess 0.97 vs PRED",NOT RUN,ranked (cond > 1000)
+I,I-2cmt-fo-tlag-prop-fulliiv,-572.19,yes,yes,42949,Tlag RSE 0.075% (kink),nKa 32.4%,"9 IPRED=0; loess 1.41 vs PRED",NOT RUN,local optimum (p1 -709.97 unusable/non-reproducible)
+I-r,I-2cmt-fo-tlag-prop-fulliiv-r,-665.33,yes,yes,211.1,none,none,"6 IPRED=0 (ID 7 CWRES +5.6); CWRES-vs-PRED negative 0.6-0.85 ng/mL; loess 0.71 vs PRED","0.366 (pen_interval), cov_p50 0.83",SELECTED
+J,J-3cmt-fo-tlag-prop-fulliiv-p1,-712.47,yes,yes,73159,Tlag RSE 0.18% (kink),none,"loess 0.57 vs PRED",NOT RUN,ranked — rejected (not identifiable: V3/Cl3 2x between starts)
+K,K-3cmt-fo-prop,-516.15,yes,yes,87.6,none,nV 28.4%,"CWRES 0%; loess 0.22/0.08",NOT RUN,ranked (no gain over C; p1 degenerate Q2<0)
+L,L-2cmt-fo-prop-etav2,-516.66,yes,yes,23.3,nV2 RSE 220%,nV2 99.3%,"CWRES 0%",NOT RUN,ranked — §6.2b limb fired
+M,M-1cmt-fo-linmm-prop,-493.26,yes,no,NA,no SEs,none,not rendered,NOT RUN,EXCLUDED — Vmax at 0 bound
+N,N-2cmt-fo-tlag-comb-fulliiv,-431.39,yes,yes,412.5,prop SD RSE 48%,none,"ID 7 CWRES 10.5; loess 1.11 vs PRED",NOT RUN,local optimum (worse than nested I-r)
+N-full,N-2cmt-fo-tlag-comb-fulliiv-fulldata,-668.09 (476 obs),yes,yes,922.9,none,none,"6 IPRED=0; loess 0.75 vs PRED",NOT RUN,§2.6 sensitivity only

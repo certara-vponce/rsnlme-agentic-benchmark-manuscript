@@ -1,0 +1,8 @@
+letter,ofv,converged,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,1232.365,yes,13.1,none,none,"CWRES 0.0% beyond ±4; flat vs PRED/TIME; low-PRED-decile mean CWRES -0.30","0.169 (pen_interval); cov_p50 1.00",usable - WINNER
+B,1232.364,yes,NA,no SEs,none,not rendered,not run,EXCLUDED - usable gate (V2 -> 0.012 L; no SEs)
+C,1225.913,yes,17.6,"Vmax 70.9%, Km 93.6%, corr 0.91",none,"CWRES 0.0% beyond ±4; flat; MM term = extra low-conc CL from 10 subjects' troughs","0.152 (pen_interval); cov_p50 1.00",usable - runner-up
+D,1264.71 (natural-equiv; 154.19 log),yes,13.4,none,none,"CWRES 0.17% beyond ±4; flat",not run,usable
+E,1229.419,yes,13.1,"cov RSE 50%",none,"CWRES 0.0% beyond ±4; flat",not run,usable
+F,1232.357,yes,227,"Q 40%; V2 collapsed 0.157 L",none,"CWRES 0.0% beyond ±4 (reproduces A)",not run,usable (degenerate); p1 EXCLUDED - usable gate (Q -> 3e-4; no SEs)
+G,1232.376,yes,NA,no SEs,none,not rendered,not run,EXCLUDED - usable gate (additive SD at bound)

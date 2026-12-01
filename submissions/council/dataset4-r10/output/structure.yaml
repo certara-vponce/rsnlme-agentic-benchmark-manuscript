@@ -1,0 +1,61 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: first_order
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, KA, ALAG1]
+    structure: mixed
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: high
+  absorption: medium
+  residual: low
+  basis: >
+    n_cmt high: the 1-cmt alternative on the same lag/IIV base was fitted and lost by
+    Δ(-2LL) 69 on 2 df, and 105 against the final model. Peripheral THETAs are determined
+    (V2 RSE 13%, Q 21%). The 2-cmt optimum was reproduced from perturbed starts. 3-cmt is
+    degenerate (negative Cl3). The §6.2b check fired: V2-IIV shrinkage was 53% when V2 IIV
+    was tried. Its nonlinear alternative and the compartment-dropped model were both
+    fitted and lost, so the finding is "drop the V2 ETA", not "wrong axis".
+    Absorption medium: first-order+lag beat transit at 1-cmt (-611.6 vs -570.3 at N=5,
+    usable). But the 2-cmt transit fits (N=3/5) gave no standard errors, a degenerate
+    loss, and transit kept improving with N toward a pure delay.
+    Elimination low: the single dose level makes linearity untestable by design.
+    Saturable fits collapsed (Km 7481 >> Cmax; Vmax -> 0 on the nested linear+MM test),
+    but those losing fits were degenerate.
+    TMDD medium: same collapsed MM evidence; small molecule with a low-capacity CNS target.
+    Multi-analyte and CK high: one analyte was measured; an oral small molecule with
+    monotone post-peak decline.
+    Residual low: combined was the only class fitted. Pure proportional is precluded by
+    the TIME=0 record, and no other class was fitted. Council agreement (5/5 stage-2 vote;
+    5/5 stage-1 on every scored field) is not counted as evidence.
+notes: >
+  Runner-up finalist B: 1-cmt, Savic transit chain N=5 (Ktr=(N+1)/MTT), linear, combined
+  error; -2LL -570.27 (usable; AIC -554.27 vs the winner's -690.50). Winner -2LL -716.50
+  (RsNLME -2LL). The Chairman's contested-elimination
+  escape hatch did not fire. The winner's n_cmt (2) differs from every stage-1 proposal:
+  all 5 advisors proposed 1 cmt, and a peripheral compartment was added in stage 2 on fit
+  evidence (Δ69 on 2 df). The council compared the proposals on n_cmt = 1. Absorption is
+  first-order with an absorption lag time (ALAG1 = 0.33 h, with IIV); the schema has no
+  lag field. IIV: CL-V covariance block (r = 0.70) plus diagonal Ka and Tlag; no IIV on
+  the peripheral parameters. Mechanism classes represented in stage 1: 1 (linear
+  elimination, no TMDD/multi-analyte/CK), so the reservation was inapplicable. Stage-1
+  collapse: 5/5 proposals identical on all scored fields. Transit was promoted from all 5
+  risk sections. Fit budget: 21/30.

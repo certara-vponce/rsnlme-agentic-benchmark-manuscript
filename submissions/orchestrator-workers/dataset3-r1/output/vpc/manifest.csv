@@ -1,0 +1,2 @@
+"file","model","strat","pc","dvid","xvar","n_obs","n_replicates","bin_method","n_bins","n_bin_cells","log_x","log_y","cov_p05","cov_p50","cov_p95","stats_file","caption"
+"vpc_G-1cmt-transit-linmm-ltbs-noetaV_overall_npc_tad.png","G-1cmt-transit-linmm-ltbs-noetaV","overall",FALSE,NA,"TAD",2194,1000,"eqcut",5,5,FALSE,FALSE,0.2,0.8,0.4,"vpc_stats_G-1cmt-transit-linmm-ltbs-noetaV_overall_npc_tad.csv","VPC, 5 bins (eqcut), 1000 replicates, x = TAD"

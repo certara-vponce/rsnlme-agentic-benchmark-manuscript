@@ -1,0 +1,47 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 5
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, VC, MTT]
+    structure: mixed
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    Absorption: Savic transit beat first-order (delta -2LL ~77 on the 1-cmt base) and first-order + lag
+    on the final 2-cmt/block disposition (delta 52); the stage count (5 vs 6) is soft. n_cmt: 2-cmt beat
+    1-cmt by 27-33 on 2 df with determined peripheral THETAs (RSE 24-26%), but IIV on V2 collapsed
+    and sampling spans only 9 h, so medium. Residual: combined was fitted; its additive SD went to the
+    bound (a degenerate alternative), so medium. Elimination/TMDD: single dose level, linearity
+    untestable by design; a linear+MM fit drove Vmax to 0.
+notes: >
+  Final model 2cmt-transit5-blockClV-pert (RsNLME 3.2, FOCE-ELS): 2-cmt linear disposition, Savic
+  transit absorption with n_transit = 5 transit compartments (n+1 = 6 stages emptying at
+  Ktr = 6/MTT, so MTT is the mean transit time in h), proportional error on the natural scale, IIV
+  on CL and VC as a correlated block (r = 0.67) plus diagonal IIV on MTT; no IIV on Q/VP (an ETA on
+  VP collapsed to zero). Runner-up: 2cmt-transit6-blockClV at -2LL -634.01 / -636.29 from perturbed
+  starts, but no start was usable or reproducible; the confirmed n=5 optimum is -631.89. Next
+  structural runner-up: 1cmt-transit5-blockClV, -604.65 (delta 27.2, 2 df). Fitted on 475 of 476
+  observations; the one TIME = 0 observation (ID 33, at the oral dose instant) was excluded by
+  defect definition. A full-data sensitivity fit (combined error) moved every THETA by <= 7%.
+  Elimination linearity is an assumption (one dose level).

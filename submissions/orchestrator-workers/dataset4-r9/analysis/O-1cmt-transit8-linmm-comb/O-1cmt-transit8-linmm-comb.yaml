@@ -1,0 +1,35 @@
+tag: O-1cmt-transit8-linmm-comb
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 8
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.20
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.10, 0.10, 0.30]
+initial_estimates:
+  tvCl: 13
+  tvV: 110
+  tvVmax: 6
+  tvKm: 0.5
+  tvMeanDelayTime: 0.5
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

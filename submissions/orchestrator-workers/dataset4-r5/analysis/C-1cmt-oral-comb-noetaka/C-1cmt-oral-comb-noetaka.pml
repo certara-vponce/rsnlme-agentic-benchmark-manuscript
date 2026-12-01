@@ -1,0 +1,16 @@
+test(){
+    cfMicro(A1,Cl/V, first = (Aa = Ka))
+    dosepoint(Aa)
+    C = A1 / V
+    error(CEps=0.02)
+    observe(CObs=C + CEps * sqrt(1 + C^2 * (CMultStdev/sigma())^2))
+    stparm(Ka = tvKa)
+    stparm(V = tvV * exp(nV))
+    stparm(Cl = tvCl * exp(nCl))
+    stparm(CMultStdev = tvCMultStdev)
+    fixef(tvKa = c(,2,))
+    fixef(tvV = c(,140,))
+    fixef(tvCl = c(,33,))
+    fixef(tvCMultStdev = c(,0.2,))
+    ranef(diag(nCl,nV) = c(0.12,0.1))
+}

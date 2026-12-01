@@ -1,0 +1,8 @@
+tag: D-1cmt-transit3-comb-pert
+data: ../dataset4.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 1, absorption: transit, n_transit: 3, parameterization: clearance, elimination: linear, tlag: false, closed_form: false}
+residual: {model: combined, sd: 0.04, prop_cv: 0.35}
+iiv: {params: [Cl, V, MeanDelayTime], block: false, values: [0.4, 0.4, 1.5]}
+initial_estimates: {tvCl: 50, tvV: 60, tvMeanDelayTime: 1.5}
+engine: {method: FOCE-ELS, num_iterations: 1000, fast_optimization: InnerAD, std_err: Sandwich}

@@ -1,0 +1,63 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 4
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: mixed
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: high
+  absorption: medium
+  residual: low
+  basis: >
+    n_cmt: 2-cmt beat its compartment-dropped counterpart at every matched absorption/IIV
+    structure (B vs A +22.0/2 df; I vs J(pert) +25.9/2 df; M vs O +24.0/2 df, ~12 per added
+    parameter), O and A are non-degenerate, V2/Q RSE 14/23% with covariance completed; the
+    6.2b signature fired on F (etaV2 collapsed) and both required follow-ups (nonlinear K,
+    dropped-compartment J/O) were fitted and lost. Absorption: transit beat first-order
+    (H vs B +76) and lag time (H vs E +51, one fewer parameter), but transit-vs-Tlag was only
+    compared without the Cl-V block, and the stage count is not bracketed (-2LL keeps falling to
+    n=5, whose fits were all unusable), so medium. Elimination/TMDD: single dose level, linear is
+    an assumption; K's MM term collapsed (Km >= Cmax), which is coverage, not a powered test.
+    Residual: combined error was used on every candidate (required by ID 33's DV>0 at TIME=0) and
+    never contrasted with proportional-only. Multi-analyte/cellular kinetics: single analyte and
+    a small-molecule oral design by construction.
+notes: >
+  Orchestrator-workers, RsNLME 3.2 FOCE-ELS, replicate 3. Selected M-2cmt-transit4-comb-blockClV:
+  2-cmt linear disposition, Savic transit absorption with 4 transit compartments
+  (Ktr = (n+1)/MTT = 5/MTT; MTT = mean transit time 0.573 h; no Ka; the chain is the dose
+  compartment + 3 intermediates + absorption compartment, all at Ktr), combined additive+proportional
+  error on the natural scale, IIV on CL and V as a correlated block (r = 0.69) plus IIV on MTT.
+  -2LL -623.13 (perturbed start -623.13), AIC -601.13, BIC -555.31, cond 315.
+  Runner-up: I-2cmt-transit3-comb-blockClV (n_transit 3), -2LL -617.40, equal parameter count;
+  QPC 0.185 vs M 0.177 (indistinguishable, gap <= 0.02) so BIC decided.
+  Other usable candidates, -2LL: O 1-cmt transit4+block -599.13; J 1-cmt transit3+block -591.51;
+  K 1-cmt transit3+block+linear-MM -591.48 (MM collapsed); H 2-cmt transit3 diag -587.99;
+  G 2-cmt first-order+block -546.32; E 2-cmt+Tlag -536.72; B -511.63; F -511.63; A -489.59; D -451.73.
+  EXCLUDED - usable gate (no standard errors, non-PD Hessian): L 2-cmt transit5+block -632.32
+  (lowest -2LL in the panel, both starts unusable), N 2-cmt transit5 diag -605.40, C 1-cmt+Tlag -516.02.
+  The stage count is therefore numerically, not statistically, bounded at 4.
+  Unresolved flags on the winner: VPC 95th-percentile miss at 2.1-4.3 h (upper tail under-dispersed;
+  1000-rep QPC 0.175, cov_p50 1.00, cov_p95 0.83); top-PRED-quintile CWRES -0.35 (population peak
+  under-predicted); one |CWRES| > 4 (ID 46 at 1.5 h). The runner-up I carries the same two flags.
+  Elimination declared linear by assumption (one dose level). Proposal vs fitted model: the
+  structure-proposer's base was 1-cmt first-order with diagonal IIV; the fitted winner differs on
+  n_cmt, absorption and IIV structure through coordinator extensions, not through the proposal.

@@ -1,0 +1,48 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 8
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: mixed
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: low
+  basis: >
+    Absorption: Savic transit beat first-order by ~65 -2LL at equal parameter count (E vs A), but the
+    lag-time alternative (C) was degenerate (no SEs, omega(Ka) 2.16), so not high; the transit count
+    (n=8) is weakly determined (n=12 inconclusive). n_cmt: 2-cmt better in every matched pair (A/B 22,
+    J/K 21, N/M 26; E/F, G/I 36 vs unusable fits) and removes the late (5-9 h) positive CWRES drift
+    every 1-cmt fit shows; capped at medium because the peripheral-IIV shrinkage limb of the
+    wrong-axis check was never evaluable (no IIV on V2/Q), Q is imprecise (RSE 65.5%, CI includes 0),
+    and single ODE-model dOFV are start-noisy (15-40). Elimination/tmdd: single dose level, and the
+    only saturable fit (H) collapsed to Vmax=0 with no SEs, so linearity is an assumption. Residual:
+    combined error was imposed panel-wide by one zero-prediction record; no alternative error model
+    was fitted. multi_analyte / cellular_kinetics: design facts (one analyte, oral small molecule).
+notes:
+  - "Selected M-2cmt-transit8-blockclv (-2LL -640.80, RsNLME FOCE-ELS, RetCode 1, usable). Runner-up: K-2cmt-transit8-comb-v3 (same structure, diagonal IIV; -2LL -615.40, condition 524, Q RSE 33%). Best 1-cmt: J-1cmt-transit8-comb-pert (-2LL -594.30); N-1cmt-transit8-blockclv -615.22 (RetCode 3, unconfirmed)."
+  - "Winner carries flags its runner-up does not: condition number 4887 (>1000), Q (Cl2) RSE 65.5% with 95% CI including 0, MeanDelayTime RSE 1.0% (not credible); the Hessian was non-positive-definite at the same optimum under the DVERK solver (-640.79, no SEs) and at a perturbed start (-655.76, no SEs, same estimates). Selected over K because the Cl-V block gain (-25.4 on 1 df) recurs in the 1-cmt family (J->N -20.9), the block covariance is well determined (RSE 23%, r=0.62), and QPC is clearly better (0.160 vs 0.298)."
+  - "Visual flags on the winner: CWRES vs PRED reaches about -0.5 at the highest population predictions (PRED ~0.87 ng/mL, the 1-2 h peak) - typical-subject peak over-predicted; VPC 1000-rep coverage p05 0.83 / p50 1.0 / p95 0.83 with the misses at 0-1 h p05 and 2-4 h p95."
+  - "Transit chain uses the Savic convention: n_transit = 8 transit compartments plus the absorption depot (9 stages), each at Ktr = (n+1)/MTT = 9/MTT; MTT (label MTT, engine MeanDelayTime) is the mean transit time in hours. No Ka in this model."
+  - "Peripheral parameters labelled by role by the output adapter: Q = inter-compartmental clearance (engine Cl2), VP = peripheral volume (engine V2). All THETAs are on the natural scale (stparm tv*exp(eta))."
+  - "Candidates whose fits never produced a usable optimum (excluded from ranking at step 6.1): EXCLUDED - C-1cmt-oral-tlag-comb (no SEs, non-PD Hessian); EXCLUDED - F-2cmt-transit3-comb (RC3 unconfirmed / no SEs); EXCLUDED - H-1cmt-transit5-linmm-comb (Vmax at 0 bound, no SEs); EXCLUDED - I-2cmt-transit5-comb (no SEs on both starts)."
+  - "Structure-proposer's batch (A-E) did not include transit counts above 3, 2-cmt with transit, a saturable-elimination candidate or an OMEGA block; all of these were added by the coordinator as extensions (F-N). The proposal's n_cmt counts (1 or 2) match the fitted .pml files."

@@ -1,0 +1,30 @@
+tag: iter1ref-1cmt-iv-lin-logadd
+data: ../dataset2.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: log-additive
+  sd: 0.17
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.15, 0.08]
+initial_estimates:
+  tvCl: 0.25
+  tvV: 3.0
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

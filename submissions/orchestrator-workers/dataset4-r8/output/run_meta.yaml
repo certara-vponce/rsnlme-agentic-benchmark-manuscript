@@ -1,0 +1,55 @@
+schema_version: 1
+run_id: dataset4
+architecture: orchestrator-workers
+model: claude-opus-5-5
+rsnlme_version: RsNLME 3.2.0
+methodology_version: v7
+git_commit: "d6dd29d9"
+engine: rsnlme
+replicate: 8
+wall_clock_sec: 2382
+n_rsnlme_runs: 24
+n_fit_attempts: 24
+tokens_total: 56061215
+tokens_scope: complete
+converged: yes
+minimization_problems: no
+covariance_step: successful
+condition_number: 674.95938
+vpc_performed: yes
+n_vpc_candidates: 1
+final_ofv: -679.61898
+final_ofv_definition: neg2ll_rsnlme
+engine_return_code: 3
+fit_tag: K2-2cmt-oral-tlag-comb-etatlag-obsexcl-pert
+quality_flags: []
+eta_shrinkage_pct:
+  nCl: 4.56
+  nV: 20.63
+  nKa: 21.92
+  nTlag: 22.46
+eta_shrinkage_definition: sd_scale_1_minus_sd_eta_over_omega_sd
+dv_ipred_corr: 0.9852
+n_observations: 475
+n_subjects: 74
+vpc_replicates: 1000
+vpc_seed: 1234
+vpc_pred_correction: none
+vpc_band_estimator: tidyvpc
+record_set:
+  exclusion_rule: "drop observation records (EVID=0) with TIME <= 0, i.e. timestamped at or before the oral dose that produced them (the run rules)"
+  excluded_records: "ID 33, TIME 0, DV 0.0322 (1 record)"
+  dataset_file: "analysis/dataset4_obsexcl.csv (RsNLME-translated copy of datasets/dataset4/input/dataset4.csv minus the excluded record)"
+  n_observations_fitted: 475
+  sensitivity_fit: "F2-2cmt-oral-tlag-comb-etatlag-pert on all 476 observations, -2LL -680.44; structural estimates within 1%"
+notes: >
+  RsNLME (FOCE-ELS, sandwich SEs); final_ofv is RsNLME -2LL (neg2ll). n_rsnlme_runs counts RsNLME fitmodel() estimations (24 of the 30 budget, including
+  11 perturbed-start confirmation re-fits and one KM-reinitialised retry of the MM candidate J);
+  n_fit_attempts equals it (no technical retries). VPC: one 1000-replicate VPC on the final model
+  only (the run rules; no 200-replicate finalist screen because the runner-up
+  was 69 -2LL points behind), so n_vpc_candidates 1. tokens_trail.csv cumulative =
+  main-thread transcript total + harness-measured subagent_tokens (methodology 2026-09-16);
+  per-dispatch ledger in tokens_trail_note.md. Deviations: the confirmation re-fits B2, C2, D2,
+  E2, F3, H2, I2 and the extension fits I3/J/K and K2/K3 were batched into three multi-run fitter
+  dispatches instead of one dispatch per candidate. git_commit captured at directory creation:
+  d6dd29d9 (matches).

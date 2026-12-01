@@ -1,0 +1,21 @@
+letter,ofv,converged,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,-489.586,yes,203.8,none,none,"0% CWRES>4; CWRES SD 1.4 at 0-1.25 h vs 0.6 late; omega2 Ka 1.04 (T2)",NOT YET RUN,usable
+B,-511.630,yes,318.4,none,none,"0% >4; CWRES +0.69 at PRED 0.73-0.76; peripheral phase overlaps absorption",NOT YET RUN,usable
+C,-451.731,yes,260.5,Ka degenerate (103/h),none,"CWRES -0.8 at 0.25-0.75 h, +0.37 at 1.25-1.75 h",NOT YET RUN,usable (degenerate Ka)
+D,-515.779,yes,NA,no SEs,none,"CWRES SD 1.1 early vs 0.64 late",NOT YET RUN,EXCLUDED - usable:no (Hessian kink in Tlag)
+E,-554.343,yes,245.9,none,none,"0.2% >4; terminal +CWRES +0.40 at 7-9 h; IPRED slope steeper than observed",NOT YET RUN,usable
+F,-587.989,yes,385.9,none,none,"0.2% >4; CWRES -0.38 at 0.75-1.25 h",NOT YET RUN,usable
+G,-587.989,yes,641.6,Q 51.5%,V2 99.6%,"omega2 V2 at boundary (2e-5)",NOT YET RUN,usable (6.2b limb c fired)
+H,-617.402,yes,237.5,none,none,"CWRES -0.48 at 0.75-1.25 h; terminal clean",NOT YET RUN,usable
+I,-576.299,yes,259.1,none,none,"0.2% >4",NOT YET RUN,usable
+J,-607.210,yes,NA,no SEs,none,not rendered,NOT YET RUN,EXCLUDED - usable:no (Hessian)
+K,-554.348,yes,NA,no SEs,none,"Vmax at 0 bound",NOT YET RUN,EXCLUDED - usable:no (degenerate MM)
+L,-632.697,yes,NA,no SEs,none,not rendered,NOT YET RUN,EXCLUDED - usable:no (Hessian not PD)
+M,-644.790,yes,NA,no SEs (score Q 52%),none,not rendered,NOT YET RUN,EXCLUDED - usable:no (Hessian at V2; both starts)
+N,-605.029,yes,237.4,none,none,"0.2% >4",NOT YET RUN,usable
+O,-616.517,yes,269.6,none,none,"terminal +CWRES +0.42 at 7-9.5 h (p=1.4e-6 slope); CWRES -0.46 at 0.75-1.25 h","0.198 (pen_interval), cov_p50 1.00",usable - finalist
+P,-587.286,yes,251.8,none,MTT 31.6%,"0.0% >4",NOT YET RUN,usable
+Q,-624.645,yes,244.7,none,none,"CWRES -0.41 at 0.75-1.25 h; terminal slope reproduced; one p95 VPC miss 2.1-4.3 h","0.177 (200 rep, ref start); 0.158 (1000 rep, p1) (pen_interval), cov_p50 1.00",usable - SELECTED
+R,-640.927,yes,NA,no SEs (score Q 55%),none,not rendered,NOT YET RUN,EXCLUDED - usable:no (Hessian at V2)
+S,-496.431,yes,NA,no SEs (score Q 73%),none,not rendered,n/a,sensitivity only - usable:no
+T,-599.132,yes,224.2,none,none,"0.2% >4; loess 1.32 vs PRED",NOT YET RUN,usable

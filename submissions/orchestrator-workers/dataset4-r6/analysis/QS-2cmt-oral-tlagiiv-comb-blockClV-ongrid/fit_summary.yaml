@@ -1,0 +1,92 @@
+tag: QS-2cmt-oral-tlagiiv-comb-blockClV-ongrid
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+r_version: 4.5.1
+fitted_at: 2026-11-19T13:28:22+0100
+elapsed_sec: 39.1
+parallel_method: LOCAL_MPI
+num_cores: 2
+method: FOCE-ELS
+method_requested: FOCE-ELS
+method_override: ~
+std_err: Sandwich
+infusion: no
+infusion_kind: ~
+infusion_rate_col: ~
+blq: no
+blq_col: ~
+aql: no
+aql_limit: ~
+return_code: 2
+converged: yes
+usable: no
+needs_perturbed_confirmation: no
+quality_flags:
+- 'non-positive structural estimate(s), physiologically impossible: tvCMultStdev=-0.1137'
+neg2ll: -505.0196
+log_lik: 252.5098
+aic: -479.0196
+bic: -431.044927
+n_parm: 13
+n_obs: 296
+n_sub: 47
+condition_number: 1242.63351
+eps_shrinkage: 0.24058
+structure:
+  n_cmt: 2
+  absorption: first_order
+  absorption_engine: FirstOrder
+  n_transit: ~
+  parameterization: Clearance
+  elimination: linear
+  elimination_engine: linear
+  tlag: yes
+  residual: AdditiveMultiplicative
+  iiv_params:
+  - Cl
+  - V
+  - Ka
+  - Tlag
+  omega_block: no
+  omega_block_params:
+  - Cl
+  - V
+  iiv_structure: mixed
+files:
+- cols1.txt
+- compilelog.txt
+- ConvergenceData.csv
+- Covariance.csv
+- data1.txt
+- dmp.txt
+- doses.csv
+- dryrun.log
+- err1.txt
+- Eta.csv
+- EtaCov.csv
+- EtaCovariate.csv
+- EtaCovariateCat.csv
+- EtaEta.csv
+- EtaStacked.csv
+- fit.log
+- iniest.csv
+- jobArgsCombined.txt
+- jobControlFile.txt
+- log.txt
+- nlme7engine.log
+- omega.csv
+- omega_stderr.csv
+- out.txt
+- Overall.csv
+- posthoc.csv
+- posthocStacked.csv
+- ps1err.txt
+- QS-2cmt-oral-tlagiiv-comb-blockClV-ongrid.pml
+- res.csv
+- residuals.csv
+- StatusWindow.txt
+- test.mdl
+- theta.csv
+- thetaCorrelation.csv
+- thetaCovariance.csv

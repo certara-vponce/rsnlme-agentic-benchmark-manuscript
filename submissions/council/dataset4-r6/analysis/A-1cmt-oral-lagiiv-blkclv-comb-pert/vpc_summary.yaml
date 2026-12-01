@@ -1,0 +1,63 @@
+tag: A-1cmt-oral-lagiiv-blkclv-comb-pert
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-19T16:46:22+0100
+elapsed_sec: 14.0
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/A-1cmt-oral-lagiiv-blkclv-comb-pert_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 0.833
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_A-1cmt-oral-lagiiv-blkclv-comb-pert_20261119_163833.rds
+applied_fit:
+  fixed_effects:
+    tvKa: 4.9250635
+    tvV: 104.3538408
+    tvCl: 26.9228091
+    tvTlag: 0.337366
+    tvCMultStdev: 0.1479619
+  residual_sd: 0.0193106
+  omega_diag:
+    nCl: 0.0985627
+    nV: 0.075238
+    nKa: 1.5367898
+    nTlag: 0.6911771
+  omega_form: block(nCl,nV) + diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_A-1cmt-oral-lagiiv-blkclv-comb-pert_overall_npc.csv
+  plot: vpc_A-1cmt-oral-lagiiv-blkclv-comb-pert_overall_npc.png

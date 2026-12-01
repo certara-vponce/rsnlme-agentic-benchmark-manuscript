@@ -1,0 +1,5 @@
+# Self-assessment: council / dataset1-r1
+
+All scored axes PASS (structural 7/7; parameters 5/5 PASS, worst bias −12.4% on ω²CL) — nothing to classify as a miss.
+
+Calibration note (not a miss): `elimination` and `residual` were declared **low** and were right ("correct but hedged"). Both lows were deliberate under the contract's rules, not under-confidence. Elimination linearity is untestable by dose proportionality on a single dose level, and the MM alternative split AIC/BIC with an unidentified Km. The residual class had no fitted alternative (combined / log-domain never fitted). The council's unanimous 5/5 vote was intentionally not counted as evidence. Stage attribution: the correct structure was proposed by 3/5 advisors in stage 1. It finished second in rationale-only review behind the MM candidate (Borda 1.50 vs 2.00) and was carried to stage 2 by score. The fit-informed vote then reversed the stage-1 ranking unanimously. So the stage-1 narrowing preferred the wrong mechanism, and only the two-finalist design kept the right one in play.

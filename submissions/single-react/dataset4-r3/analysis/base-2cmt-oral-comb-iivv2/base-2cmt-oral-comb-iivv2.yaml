@@ -1,0 +1,33 @@
+tag: base-2cmt-oral-comb-iivv2
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, Ka, V2]
+  block: false
+  values: [0.09, 0.09, 0.25, 0.09]
+initial_estimates:
+  tvCl: 26
+  tvV: 60
+  tvKa: 2
+  tvV2: 60
+  tvCl2: 20
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

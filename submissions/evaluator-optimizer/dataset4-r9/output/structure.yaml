@@ -1,0 +1,58 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 3
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, MTT]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: low
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: low
+  absorption: low
+  residual: medium
+  basis: >
+    Loop exited on budget without an ACCEPT. n_cmt LOW: the nested 2-cmt alternative (iter3) was fitted
+    and improved -2LL by 34.1 (2 df) and removed the late CWRES drift, but failed the pre-committed
+    precision rule (Q RSE 63.6%, add-SD RSE 1644%, condition 5681), so 1-cmt is declared for
+    estimability, not because 2-cmt was rejected on fit. Absorption LOW: a delay is well supported, but
+    the first-order + Tlag (IIV on Ka/Tlag) alternative fitted better than transit by dAIC -42.8; it was
+    rejected on a pre-committed variance criterion (omega2 Ka 1.67, 38% shrinkage), not on fit; n_transit
+    fixed at 3, other N not fitted. Elimination/TMDD LOW: single dose level, never fit-tested
+    (untestable by design). Residual MEDIUM: combined kept by design (TIME=0 record, zero predicted
+    variance under pure proportional); proportional part stable 0.19-0.21 across fits, additive part
+    poorly identified. multi_analyte/cellular_kinetics HIGH: design facts (one measured analyte;
+    small-molecule oral product), not modelling inferences.
+notes: >
+  Evaluator-optimizer loop, RsNLME 3.2 FOCE-ELS. Selected iter2-1cmt-transit3-comb at iteration 2 of 3
+  by the Evaluator's last ranking after the loop EXITED ON BUDGET WITHOUT AN ACCEPT (verdicts: iter1
+  REVISE, iter2 REVISE, iter3 REVISE). Iteration 1 (1-cmt first-order + fixed Tlag) was unusable (no
+  SEs, non-positive-definite Hessian, omega2 Ka 2.16); the Evaluator demanded a transit chain, which
+  iteration 2 fitted (-2LL -554.348, cond 235, optimum confirmed by a perturbed re-fit). The Evaluator
+  then demanded 2-cmt on the late CWRES drift; iteration 3's 2-cmt transit (-2LL -588.426) removed the
+  drift but failed the pre-committed precision criterion, so the pre-committed fallback (iter2) was
+  selected. Runner-up: iter3-2cmt-transit3-comb (-2LL -588.426, Q 14.3 L/h RSE 63.6%, V2 23.7 L).
+  Rejected companion: iter2b-1cmt-oral-tlagiiv-comb (-2LL -601.166, dAIC -42.8 vs selected).
+  DISCLOSED CAVEATS on the selected model: CWRES-vs-TIME loess rises to about +0.5 at 8-9 h and
+  CWRES-vs-PRED loess spans +0.7 to -0.4 (named structural trend; a second disposition phase is
+  suggested but not established); 1000-replicate VPC QPC 0.260 with pen_drift 0.56, cov_p50 1.00,
+  cov_p95 0.67 (observed 95th percentile above the simulated CI at 2-4.5 h). Transit uses Savic's
+  convention: n_transit = 3 transit compartments plus one absorption compartment, all at
+  Ktr = (n+1)/MTT, so MTT (0.470 h) is a mean transit time; the engine model has no separate Ka.
+  Saturable elimination untestable (single 100 ug dose level). All records used (no exclusions).

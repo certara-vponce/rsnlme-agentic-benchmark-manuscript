@@ -1,0 +1,33 @@
+tag: A-1cmt-lag-lin-ltbs
+data: ../dataset3_nofloor.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: log-additive
+  sd: 0.3
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.16, 0.09, 0.5]
+initial_estimates:
+  tvCl: 13
+  tvV: 60
+  tvKa: 1.5
+  tvTlag: 0.5
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich
+  ode: MatrixExponent

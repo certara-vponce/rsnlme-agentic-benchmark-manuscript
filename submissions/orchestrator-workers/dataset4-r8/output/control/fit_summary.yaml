@@ -1,0 +1,90 @@
+tag: K2-2cmt-oral-tlag-comb-etatlag-obsexcl-pert
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+r_version: 4.5.1
+fitted_at: 2026-11-21T23:15:16+0100
+elapsed_sec: 21.8
+parallel_method: LOCAL_MPI
+num_cores: 2
+method: FOCE-ELS
+method_requested: FOCE-ELS
+method_override: ~
+std_err: Sandwich
+infusion: no
+infusion_kind: ~
+infusion_rate_col: ~
+blq: no
+blq_col: ~
+aql: no
+aql_limit: ~
+return_code: 3
+converged: yes
+usable: yes
+quality_flags: []
+fit_notes:
+- converged on return code 3 (last global step found no lower point); a successful
+  convergence
+neg2ll: -679.61898
+log_lik: 339.80949
+aic: -655.61898
+bic: -605.659202
+n_parm: 12
+n_obs: 475
+n_sub: 74
+condition_number: 674.95938
+eps_shrinkage: 0.25017
+structure:
+  n_cmt: 2
+  absorption: first_order
+  absorption_engine: FirstOrder
+  n_transit: ~
+  parameterization: Clearance
+  elimination: linear
+  elimination_engine: linear
+  tlag: yes
+  residual: AdditiveMultiplicative
+  iiv_params:
+  - Cl
+  - V
+  - Ka
+  - Tlag
+  omega_block: no
+  omega_block_params: ~
+  iiv_structure: diagonal
+files:
+- cols1.txt
+- compilelog.txt
+- ConvergenceData.csv
+- Covariance.csv
+- data1.txt
+- dmp.txt
+- doses.csv
+- err1.txt
+- Eta.csv
+- EtaCov.csv
+- EtaCovariate.csv
+- EtaCovariateCat.csv
+- EtaEta.csv
+- EtaStacked.csv
+- iniest.csv
+- jobArgsCombined.txt
+- jobControlFile.txt
+- K2-2cmt-oral-tlag-comb-etatlag-obsexcl-pert.pml
+- launcher.log
+- log.txt
+- nlme7engine.log
+- omega.csv
+- omega_stderr.csv
+- out.txt
+- Overall.csv
+- posthoc.csv
+- posthocStacked.csv
+- ps1err.txt
+- res.csv
+- residuals.csv
+- StatusWindow.txt
+- test.mdl
+- theta.csv
+- thetaCorrelation.csv
+- thetaCovariance.csv

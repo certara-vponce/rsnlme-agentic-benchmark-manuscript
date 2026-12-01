@@ -1,0 +1,62 @@
+tag: iter3-2cmt-transit3-prop-excl
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-09T11:07:29-0800
+elapsed_sec: 19.4
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/iter3-2cmt-transit3-prop-excl_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 1.0
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 475
+fit_source: fitmodel_iter3-2cmt-transit3-prop-excl_20261109_110517.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 25.6798954
+    tvV: 87.7202942
+    tvCl2: 17.3768324
+    tvV2: 25.9380916
+    tvMeanDelayTime: 0.5723334
+  residual_sd: 0.1961091
+  omega_diag:
+    nCl: 0.0983975
+    nV: 0.1242318
+    nMeanDelayTime: 0.4599502
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_iter3-2cmt-transit3-prop-excl_overall_npc.csv
+  plot: vpc_iter3-2cmt-transit3-prop-excl_overall_npc.png

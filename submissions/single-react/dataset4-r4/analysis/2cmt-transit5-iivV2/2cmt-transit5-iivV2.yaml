@@ -1,0 +1,33 @@
+tag: 2cmt-transit5-iivV2
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 5
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.2
+iiv:
+  params: [Cl, V, MeanDelayTime, V2]
+  block: false
+  values: [0.1, 0.12, 0.47, 0.1]
+initial_estimates:
+  tvCl: 25
+  tvV: 92
+  tvV2: 23
+  tvCl2: 15
+  tvMeanDelayTime: 0.5
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

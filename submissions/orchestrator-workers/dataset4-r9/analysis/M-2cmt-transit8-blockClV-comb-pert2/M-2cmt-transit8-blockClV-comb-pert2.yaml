@@ -1,0 +1,35 @@
+tag: M-2cmt-transit8-blockClV-comb-pert2
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 8
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.0199
+  prop_cv: 0.16
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block_params: [Cl, V]
+  values: [0.10, 0.12, 0.45]
+initial_estimates:
+  tvCl: 25.6
+  tvV: 93.8
+  tvCl2: 12.4
+  tvV2: 20.5
+  tvMeanDelayTime: 0.534
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

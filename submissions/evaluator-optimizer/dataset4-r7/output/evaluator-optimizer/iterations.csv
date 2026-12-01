@@ -1,0 +1,9 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt, first-order + Tlag, linear, combined; IIV CL/V/Ka",iter1-1cmt-oral-tlag-comb,-516.02,"yes (unusable: no SEs)",NA,"no SEs (non-pos-def Hessian); OMEGA(Ka) 2.17",none (max 26.7% Ka),REVISE
+2,"1-cmt, Savic transit n=3, linear, combined; IIV CL/V/MDT",iter2-1cmt-transit3-comb,-554.23,"yes (unusable: no SEs)",NA,no SEs (non-pos-def Hessian),none (max 24.3% MDT),REVISE (same iteration)
+2,"1-cmt, Savic transit n=6, linear, combined; IIV CL/V/MDT",iter2-1cmt-transit6-comb,-578.05,yes (usable),260,none (max 23.7%),none (max 22.5% MDT),REVISE (same iteration)
+2,"2-cmt, Savic transit n=6, linear, combined; IIV CL/V/MDT (sidecar)",iter2-2cmt-transit6-comb,-616.25,"yes (unusable: no SEs)",NA,no SEs (non-pos-def Hessian),none (max 16.5% MDT),REVISE (same iteration)
+3,"2-cmt transit n=6, start a (x0.8)",iter3-2cmt-transit6-comb-a,-616.22,"yes (unusable: no SEs)",NA,no SEs,none,ACCEPT (same iteration)
+3,"2-cmt transit n=6, start b (x1.25) - SELECTED",iter3-2cmt-transit6-comb-b,-611.36,yes (usable),488,none (max Q 20.9%),none (max 14.8% MDT),ACCEPT
+3,"2-cmt transit n=6, start c (Vp>Vc basin)",iter3-2cmt-transit6-comb-c,-616.22,"yes (unusable: no SEs)",NA,no SEs,none,ACCEPT (same iteration)
+3,"2-cmt transit n=9 (from start b)",iter3-2cmt-transit9-comb,-610.30,yes (usable),469,none (max Q 29.3%),none (max 21.1% MDT),ACCEPT (same iteration; n=9 not adopted)

@@ -1,0 +1,13 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt, first-order + lag, IIV CL/V/KA, proportional",iter1-1cmt-oral-tlag-prop,-520.298,yes (usable: no - no SEs),NA,"no SEs (non-pos-def Hessian)",none (max 25.7% KA),REVISE
+2,"1-cmt, Savic transit n=3, IIV CL/V/MTT, combined",iter2-1cmt-transit3-comb,-558.265,yes (usable: no - no SEs),NA,"no SEs; additive SD collapsed to 0.001",none,REVISE (refit per pre-committed rule)
+2,"1-cmt, Savic transit n=3, IIV CL/V/MTT, proportional (refit)",iter2b-1cmt-transit3-prop,-558.531,yes,104.6,none (max THETA 9.3%),none (max 24.5% MTT),REVISE (working reference)
+2,"1-cmt, first-order + lag, IIV CL/V/Tlag, combined (control)",iter2c-1cmt-oral-tlag-comb,-504.350,yes,258.2,none (max THETA 20.3%),none (Tlag 28.1%),retired control
+3,"2-cmt, transit n=3, IIV CL/V/MTT/V2, proportional",iter3-2cmt-transit3-prop,-593.115,yes (usable: no - no SEs),NA,no SEs,V2 95.5%,not adoptable
+3,"2-cmt, transit n=3, IIV CL/V/MTT (V2 IIV dropped)",iter3c-2cmt-transit3-noetaV2-prop,-593.228,yes (usable: no - no SEs),NA,no SEs,none,not adoptable
+3,"1-cmt, transit n=3, pure Michaelis-Menten, IIV Vmax/V/MTT",iter3a-1cmt-transit3-mm-prop,-558.525,yes (gate usable),243115,"Km 7839 ng/mL - collapsed to linear",none,not adoptable
+3,"1-cmt, transit n=6, IIV CL/V/MTT",iter3b-1cmt-transit6-prop,-572.109,yes,61.5,none,none,superseded (local minimum)
+3,"1-cmt, transit n=6, IIV CL/V/MTT (perturbed-start refit)",iter3f-1cmt-transit6-prop-pert,-574.611,yes,72.4,none (max THETA 11.5%),none (max 22.6% MTT),ACCEPT
+3,"2-cmt, transit n=6, IIV CL/V/MTT",iter3d-2cmt-transit6-noetaV2-prop,-610.234,yes (usable: no - no SEs),NA,no SEs,none,not adoptable (runner-up)
+3,"2-cmt, transit n=6 (perturbed restart)",iter3e-2cmt-transit6-noetaV2-prop-pert,-610.234,yes (usable: no - no SEs),NA,no SEs,none,confirms iter3d optimum
+3,"2-cmt, transit n=6, Fisher-Score SEs (SE-method deviation)",iter3g-2cmt-transit6-noetaV2-prop-fisher,-603.264,yes,196.5,Cl2 RSE 57.2%,none,not adoptable

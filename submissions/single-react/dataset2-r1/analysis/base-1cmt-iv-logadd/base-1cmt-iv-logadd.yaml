@@ -1,0 +1,8 @@
+tag: base-1cmt-iv-logadd
+data: ../dataset2.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 1, absorption: intravenous, parameterization: clearance, elimination: linear, tlag: false, closed_form: true}
+residual: {model: log-additive, sd: 0.2}
+iiv: {params: [Cl, V], block: false, values: [0.2, 0.09]}
+initial_estimates: {tvCl: 0.25, tvV: 3}
+engine: {method: FOCE-ELS, num_iterations: 1000, fast_optimization: InnerAD, std_err: Sandwich}

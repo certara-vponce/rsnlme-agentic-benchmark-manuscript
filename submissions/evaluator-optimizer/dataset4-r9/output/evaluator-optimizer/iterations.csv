@@ -1,0 +1,6 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt first-order + fixed Tlag, IIV CL/V/Ka, combined",iter1-1cmt-oral-tlag-comb,-515.785,yes (usable: no),NA,"no SEs (non-PD Hessian)","none (Ka 26.1%)",REVISE
+2,"1-cmt Savic transit n=3, IIV CL/V/MTT, combined",iter2-1cmt-transit3-comb,-554.348,yes,234.6,"none (max 25.4% add SD)","none (MTT 24.7%)",REVISE
+2b,"companion: 1-cmt first-order + Tlag, IIV CL/V/Ka/Tlag, combined",iter2b-1cmt-oral-tlagiiv-comb,-601.166,yes,264.7,"none (max 31.4% omega Ka)","Ka 37.7%",(companion; rejected on Ka-variance criterion)
+3,"2-cmt Savic transit n=3, IIV CL/V1/MTT (no peripheral IIV), combined",iter3-2cmt-transit3-comb,-588.426,yes,5681,"Q 63.6%; add SD 1644%; cond > 1000","none (MTT 17.3%)",REVISE (probe not adoptable; budget exit)
+3b,"companion: 2-cmt first-order + Tlag, IIV CL/V/Ka/Tlag, combined",iter3b-2cmt-oral-tlagiiv-comb,-548.032,yes,477.2,"none (max 30.1%)","none (Ka 26.4%)",(companion; local optimum)

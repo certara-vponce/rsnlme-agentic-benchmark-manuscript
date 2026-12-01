@@ -1,0 +1,30 @@
+tag: A-1cmt-fo-prop-p1
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: proportional
+  sd: 0.3
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  values: [0.36, 0.36, 0.125]
+initial_estimates:
+  tvCl: 15
+  tvV: 220
+  tvKa: 1
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

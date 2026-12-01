@@ -1,0 +1,33 @@
+tag: F2-1cmt-transit-mm-ltbs-noetaV-pert
+data: ../dataset3_nofloor.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: michaelis-menten
+  tlag: false
+  closed_form: false
+residual:
+  model: log-additive
+  sd: 0.3
+iiv:
+  params: [Vmax, MeanDelayTime]
+  block: false
+  values: [0.28, 0.025]
+initial_estimates:
+  tvVmax: 80
+  tvKm: 3
+  tvV: 40
+  tvMeanDelayTime: 2.5
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich
+  ode: DVERK

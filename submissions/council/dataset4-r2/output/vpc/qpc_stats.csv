@@ -1,0 +1,2 @@
+"dvid","xvar","n_bins","n_obs","n_replicates","qpc_score","pen_cov_med","pen_cov_tail","pen_mae","pen_drift","pen_sharp","pen_interval","cov_p05","cov_p50","cov_p95"
+1,"TIME",6,476,1000,0.270595480732836,0,0.25,0.330566470454112,0.523809523809524,0.286322920447938,0.89997265738973,0.666666666666667,1,0.833333333333333

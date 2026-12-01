@@ -1,0 +1,8 @@
+tag: O-1cmt-transit7-comb-blockClV-p1
+data: ../dataset4.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 1, absorption: transit, n_transit: 7, parameterization: clearance, elimination: linear, tlag: false, closed_form: false}
+residual: {model: combined, sd: 0.03, prop_cv: 0.3}
+iiv: {params: [Cl, V, MeanDelayTime], block_params: [Cl, V], values: [0.3, 0.25, 0.2]}
+initial_estimates: {tvCl: 40, tvV: 70, tvMeanDelayTime: 0.9}
+engine: {method: FOCE-ELS, num_iterations: 1000, fast_optimization: InnerAD, std_err: Sandwich}

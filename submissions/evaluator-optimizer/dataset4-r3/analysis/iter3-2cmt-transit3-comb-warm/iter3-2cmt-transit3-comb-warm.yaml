@@ -1,0 +1,34 @@
+tag: iter3-2cmt-transit3-comb-warm
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 3
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.01352
+  prop_cv: 0.1866
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.1033, 0.1297, 0.5239]
+initial_estimates:
+  tvCl: 25.75
+  tvV: 86.78
+  tvCl2: 17.31
+  tvV2: 26.79
+  tvMeanDelayTime: 0.5925
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

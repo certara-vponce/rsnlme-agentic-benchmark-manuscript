@@ -1,0 +1,30 @@
+# Nominal-time record set (primary per analysis/data_policy_decision.md). Linear reference in the natural proportional domain (nested with D-ntime, 2 df).
+tag: A-1cmt-iv-lin-prop-ntime
+data: ../dataset2_ntime.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: proportional
+  sd: 0.25
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.08, 0.08]
+initial_estimates:
+  tvCl: 0.26
+  tvV: 2.8
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

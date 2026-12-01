@@ -1,0 +1,50 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  n_cmt_per_analyte: ~
+  absorption: none
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    n_cmt: the 2-cmt alternative was fitted but collapsed (V2 -> 0.018 L, no SEs, dOFV ~0),
+    a degenerate loser, so medium rather than high; EDA showed mono-exponential decline from
+    5 min. elimination: single dose level; a parallel linear+MM probe gained dOFV 6.45 on 2 df
+    but Vmax/Km were unidentifiable (RSE 1519%/2896%, Km 0.37 vs 20.5 across two starts), so
+    the data cannot separate linear from saturable -> low. tmdd: small molecule, saturable
+    term not established -> medium. residual: combined error collapsed to proportional
+    (additive SD at boundary, degenerate loser); log-additive rejected by 32 Jacobian-
+    corrected OFV points -> medium. absorption/multi_analyte/cellular_kinetics are design
+    facts (IV bolus into CMT 1 per README, single DVID, small molecule).
+notes: >
+  Final model base-1cmt-iv-prop (RsNLME 3.2, FOCE-ELS): one-compartment IV bolus, linear
+  elimination, diagonal IIV on Cl and V, proportional residual error on the natural scale;
+  -2LL 1232.365, confirmed from a perturbed start (1232.365). Runner-up on OFV:
+  1cmt-iv-linmm-prop (parallel linear + Michaelis-Menten), -2LL 1225.913 (dOFV -6.45, 2 df) --
+  rejected on identifiability (Vmax/Km unidentifiable, condition number 167 vs 13; QPC
+  indistinguishable 0.152 vs 0.170 at 200 replicates; BIC favours the linear model 1264.3 vs
+  1270.6). A saturable component is therefore suggested by OFV but not established. Other
+  candidates: 2-cmt (degenerate), combined error (degenerate), Cl-V OMEGA block (dOFV -2.95,
+  not significant), log-additive (Jacobian-corrected -2LL 1264.7). Fit budget 9/30.

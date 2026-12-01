@@ -1,0 +1,34 @@
+tag: A-1cmt-oral-comb-tlag-blkClV
+data: dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, Ka]
+  block: false
+  block_params: [Cl, V]
+  values: [0.15, 0.15, 0.3]
+initial_estimates:
+  tvCl: 26
+  tvV: 110
+  tvKa: 2
+  tvTlag: 0.2
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

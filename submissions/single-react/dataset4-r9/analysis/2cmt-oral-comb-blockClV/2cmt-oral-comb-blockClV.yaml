@@ -1,0 +1,33 @@
+tag: 2cmt-oral-comb-blockClV
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  closed_form: true
+  tlag: false
+residual:
+  model: combined
+  sd: 0.02
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, Ka]
+  block_params: [Cl, V]
+  values: [0.1, 0.1, 0.5]
+initial_estimates:
+  tvCl: 25
+  tvV: 84
+  tvKa: 1.8
+  tvV2: 29
+  tvCl2: 12
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

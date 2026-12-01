@@ -1,0 +1,35 @@
+tag: H-2cmt-oral-lag-comb-blkClV-pert
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.01
+  prop_cv: 0.2
+iiv:
+  params: [Cl, V, Ka, Tlag]
+  block_params: [Cl, V]
+  values: [0.27, 0.27, 1.2, 0.9]
+initial_estimates:
+  tvCl: 40
+  tvV: 60
+  tvV2: 50
+  tvCl2: 20
+  tvKa: 2
+  tvTlag: 0.3
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: MatrixExponent
+  fast_optimization: InnerAD
+  std_err: Sandwich

@@ -1,0 +1,8 @@
+tag: E2-1cmt-transit5-linmm-logadd
+data: ../dataset3_nofloor.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 1, absorption: transit, n_transit: 5, parameterization: clearance, elimination: linear-plus-mm, tlag: false, closed_form: false}
+residual: {model: log-additive, sd: 0.35}
+iiv: {params: [Cl, MeanDelayTime], block: false, values: [0.09, 0.15]}
+initial_estimates: {tvCl: 8, tvV: 58, tvMeanDelayTime: 1.25, tvVmax: 40, tvKm: 5}
+engine: {method: FOCE-ELS, num_iterations: 1000, ode: DVERK, fast_optimization: InnerAD, std_err: Sandwich}

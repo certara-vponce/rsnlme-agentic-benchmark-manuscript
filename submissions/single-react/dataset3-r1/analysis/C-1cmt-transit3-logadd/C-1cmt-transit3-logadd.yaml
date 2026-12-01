@@ -1,0 +1,8 @@
+tag: C-1cmt-transit3-logadd
+data: ../dataset3_nofloor.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 1, absorption: transit, n_transit: 3, parameterization: clearance, elimination: linear, tlag: false, closed_form: false}
+residual: {model: log-additive, sd: 0.35}
+iiv: {params: [Cl, V, MeanDelayTime], block: false, values: [0.09, 0.09, 0.25]}
+initial_estimates: {tvCl: 12, tvV: 60, tvMeanDelayTime: 1.0}
+engine: {method: FOCE-ELS, num_iterations: 1000, ode: DVERK, fast_optimization: InnerAD, std_err: Sandwich}

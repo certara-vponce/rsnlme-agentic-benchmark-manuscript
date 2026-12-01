@@ -1,0 +1,3 @@
+finalist_letter,fit_tag,ofv,n_params,aic,bic,converged,condition_number,rse_flags,shrinkage_flags,qpc_score,cov_p50
+A,A-2cmt-oral-tlag-prop-excl-fs-blkClV,-579.75,11,-557.75,-511.95,yes (RetCode 3),2416,"V2/F 92%; Q/F 62%",none (max 19%),0.203,1.00
+B,C-2cmt-transit8-prop-excl-fs-blkClV,-645.52,10,-625.52,-583.89,yes (RetCode 1),154,"Q/F 55%",none (max 19%),0.180,1.00

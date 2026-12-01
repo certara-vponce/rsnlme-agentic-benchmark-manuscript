@@ -1,0 +1,20 @@
+letter,tag,source,structure_summary,rationale_excerpt,falsification_criterion
+A,A-1cmt-oral-comb,structure-proposer,"1-cmt, first-order absorption, IIV Cl/V/Ka, combined error",EDA base: mono-exponential 2-8 h decline,"omega2(Ka) > 1, ETA(Ka) shrinkage > 40%, or negative CWRES before 1 h (T3)"
+B,B-2cmt-oral-comb,structure-proposer,"2-cmt, first-order absorption",+1 compartment contrast; early post-Cmax steepening in 23/68 subjects,"Q or V2 RSE > 50%, Q/CL < 0.1, or dOFV < 3.84 vs A (T2)"
+C,C-1cmt-oral-tlag-comb,structure-proposer,"1-cmt, first-order + Tlag",10 subjects show delayed onset,"dOFV vs A < 3.84, Tlag ~ 0 or RSE > 50%"
+D,D-1cmt-transit3-comb,structure-proposer,"1-cmt, Savic transit n=3, IIV on MTT",gradual delay alternative to Tlag,"no better than A/C, or omega2(MTT) > 1 / shrinkage > 40%"
+E,E-1cmt-oral-comb-noetaKa,structure-proposer,"A without ETA(Ka)",Ka poorly identifiable (median 1 pre-Cmax sample),"dOFV > 3.84 for one fewer parameter with absorption-phase CWRES (T6)"
+F,F-2cmt-transit3-comb,worker recommendation (B diagnostics),"2-cmt, transit n=3",B diagnostics: test transit chain on 2-cmt,unusable/no gain vs D
+G,G-1cmt-transit5-comb,worker recommendation (D diagnostics; proposer bracket note),"1-cmt, transit n=5",bracket the stage count,-2LL no better than D
+H,H-1cmt-transit1-comb,worker recommendation (D diagnostics; proposer bracket note),"1-cmt, transit n=1",bracket the stage count,-2LL no better than D
+I,I-1cmt-transit3-comb-blockClV,rule (panel 6.2c),"D + Cl-V OMEGA block",correlated IIV on a rich design,dOFV < 3.84 for 1 df
+J,J-1cmt-transit5-comb-blockClV,coordinator (combine winning axes),"1-cmt, transit n=5, Cl-V block",n=5 and block both improved on D,-2LL no better than I/G
+K,K-1cmt-transit7-comb-blockClV,coordinator (stage-count bracket),"1-cmt, transit n=7, Cl-V block",bracket upward,-2LL no better than J
+M,M-1cmt-transit9-comb-blockClV,coordinator (stage-count bracket),"1-cmt, transit n=9, Cl-V block",bracket upward,-2LL no better than J
+L,L-2cmt-transit5-comb-blockClV,coordinator (B/F signal on best absorption + IIV),"2-cmt, transit n=5, Cl-V block",does the 2nd compartment survive once absorption and IIV are right?,"dOFV vs J < 5.99 (2 df), or Q/V2 ill-determined"
+N,N-2cmt-transit5-comb-blockClV-etaV2,rule (panel 6.2b shrinkage limb),"L + IIV on V2",make the added compartment's shrinkage limb evaluable,V2 shrinkage > 50%
+O,O-2cmt-transit3-comb-blockClV,coordinator (stage-count bracket on 2-cmt),"2-cmt, transit n=3, Cl-V block",bracket on the 2-cmt structure,-2LL no better than L
+P,P-2cmt-transit7-comb-blockClV,coordinator (stage-count bracket on 2-cmt),"2-cmt, transit n=7, Cl-V block",bracket on the 2-cmt structure,-2LL no better than L
+Q,Q-3cmt-transit5-comb-blockClV,rule (panel 1: +/-1 cmt bracket),"3-cmt, transit n=5, Cl-V block",+1 compartment vs the 2-cmt leader,"dOFV vs L < 5.99, or 3rd compartment ill-determined"
+R,R-1cmt-transit5-linmm-comb-blockClV,rule (panel 6.2b binding: nonlinear alternative),"1-cmt, transit n=5, Cl-V block, parallel linear + MM",saturable curvature absorbed by an added compartment?,"Vmax -> 0, or no gain vs J (2 df)"
+S,S-2cmt-transit5-linmm-comb-blockClV,step-4a selection review,"L + parallel linear + MM",test MM on the selected 2-cmt structure itself,no gain vs L (2 df)

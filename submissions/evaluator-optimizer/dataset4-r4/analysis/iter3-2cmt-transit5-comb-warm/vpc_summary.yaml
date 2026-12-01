@@ -1,0 +1,63 @@
+tag: iter3-2cmt-transit5-comb-warm
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-18T19:10:33+0100
+elapsed_sec: 30.9
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/iter3-2cmt-transit5-comb-warm_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 0.833
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_iter3-2cmt-transit5-comb-warm_20261118_190411.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 25.2962967
+    tvV: 91.5778545
+    tvCl2: 13.9473627
+    tvV2: 23.4208644
+    tvMeanDelayTime: 0.5266046
+    tvCMultStdev: 0.1756777
+  residual_sd: 0.0172252
+  omega_diag:
+    nCl: 0.1002386
+    nV: 0.1220699
+    nMeanDelayTime: 0.5012223
+  omega_form: diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_iter3-2cmt-transit5-comb-warm_overall_npc.csv
+  plot: vpc_iter3-2cmt-transit5-comb-warm_overall_npc.png

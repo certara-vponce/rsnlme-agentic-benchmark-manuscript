@@ -1,0 +1,60 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: medium
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    elimination/tmdd medium: parallel linear+MM (D) was fitted and was nominally better (dOFV 6.45, 2 df)
+    but Vmax/Km were ill-determined (RSE 50-106%, corr 0.80-0.93, CIs crossing 0, Km 0.37 mg/L below most
+    data). The gain did not survive a log-additive error model (H vs C: 5.52, p~0.06). AIC favours D by 2.45.
+    The design has a single dose level, so linear elimination is partly an assumption.
+    n_cmt medium: 2-cmt was fitted from two starts (B, G) and collapsed to 1-cmt both times (V2 -> 0.004 L,
+    no SEs, dOFV ~0). The alternative never reached a non-degenerate optimum, so it is capped below high.
+    residual medium: the combined-error alternative collapsed to proportional from two starts (E, I), both
+    degenerate. Log-additive (same class, log domain) was 32 points worse after the Jacobian correction.
+    absorption high: a design fact (README: IV bolus, CMT=1 central, no depot), not a modelling inference.
+    multi_analyte and cellular_kinetics high: single analyte, small molecule.
+notes: >
+  Final model A-1cmt-iv-prop (RsNLME, FOCE-ELS): 1-cmt IV bolus, linear CL, proportional error on the
+  natural scale (observe CObs = C*(1+CEps)), diagonal IIV on CL and V (stparm V = tvV*exp(nV),
+  Cl = tvCl*exp(nCl)). -2LL 1232.365, confirmed from a perturbed start.
+  Runner-up: D-1cmt-iv-linmm-prop (parallel linear + Michaelis-Menten), -2LL 1225.913, AIC 1239.91 vs A
+  1242.37, BIC 1270.61 vs A 1264.29. Rejected because its added Vmax/Km are not identifiable. QPC tie
+  (200 rep): A 0.170 vs D 0.152, gap 0.018 <= 0.02, so the tie-break fell to BIC.
+  Other usable candidates:
+    F-1cmt-iv-prop-blkClV (Cl-V block): -2LL 1229.419, dOFV 2.95 / 1 df, not significant.
+    C-1cmt-iv-logadd: log-domain -2LL 154.188, Jacobian-corrected 1264.709.
+    H-1cmt-iv-linmm-logadd: log-domain 148.672.
+  EXCLUDED - usable: no:
+    B-2cmt-iv-prop (-2LL 1232.364) and G-2cmt-iv-prop-fastQ (-2LL 1232.364): V2 collapsed to its boundary,
+    covariance refused.
+    E-1cmt-iv-comb (1232.375) and I-1cmt-iv-comb-add01 (1232.403): additive SD collapsed, no SEs.
+  Unresolved VPC flag on the winner, shared by runner-up D: the observed median sits above the simulated
+  median at 4-12 h after dose and is outside the band in the 8-12 h bin (1000-rep VPC: obs 3.68 vs band
+  2.64-3.55). Final QPC 0.184 (largest penalty pen_interval). No fitted structure removed it.
+  The proposal and the fitted spec agree on every declared field (n_cmt 1, no depot, linear, proportional
+  natural-scale). This is an RsNLME submission; parameter labels are written by the adapter.

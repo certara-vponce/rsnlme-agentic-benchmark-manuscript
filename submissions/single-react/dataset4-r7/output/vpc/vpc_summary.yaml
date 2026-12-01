@@ -1,0 +1,62 @@
+tag: U-2cmt-oral-transit15-blockclv-prop-pert
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-21T11:56:32+0100
+elapsed_sec: 46.2
+n_replicates: 1000
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/U-2cmt-oral-transit15-blockclv-prop-pert_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 475
+fit_source: fitmodel_U-2cmt-oral-transit15-blockclv-prop-pert_20261121_114419.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 25.295283
+    tvV: 101.345927
+    tvCl2: 7.3166366
+    tvV2: 18.7897038
+    tvMeanDelayTime: 0.5224198
+  residual_sd: 0.1722811
+  omega_diag:
+    nCl: 0.1060041
+    nV: 0.1082289
+    nMeanDelayTime: 0.4214679
+  omega_form: block(nCl,nV) + diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_U-2cmt-oral-transit15-blockclv-prop-pert_overall_npc.csv
+  plot: vpc_U-2cmt-oral-transit15-blockclv-prop-pert_overall_npc.png

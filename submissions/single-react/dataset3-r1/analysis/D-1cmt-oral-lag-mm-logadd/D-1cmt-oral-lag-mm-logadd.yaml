@@ -1,0 +1,8 @@
+tag: D-1cmt-oral-lag-mm-logadd
+data: ../dataset3_nofloor.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 1, absorption: first-order, parameterization: clearance, elimination: michaelis-menten, tlag: true, closed_form: false}
+residual: {model: log-additive, sd: 0.35}
+iiv: {params: [Vmax, V, Ka], block: false, values: [0.09, 0.09, 0.25]}
+initial_estimates: {tvVmax: 100, tvKm: 5, tvV: 60, tvKa: 1.5, tvTlag: 0.4}
+engine: {method: FOCE-ELS, num_iterations: 1000, ode: DVERK, fast_optimization: InnerAD, std_err: Sandwich}

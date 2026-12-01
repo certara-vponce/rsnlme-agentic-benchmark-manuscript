@@ -1,0 +1,51 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: first_order
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V, KA]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: medium    # MM fitted iter3 and collapsed to linear (Km 10,529 ng/mL, cond 2.3e6), a degenerate loser; single dose level
+  tmdd: low              # never fitted (small molecule; no TMDD cue)
+  multi_analyte: high    # one DVID in the data; nothing to model
+  cellular_kinetics: low # never fitted (small molecule)
+  n_cmt: medium          # 1-cmt fitted and rejected (Δ-2LL -22.0, ΔBIC -9.7); peripheral IIV unidentifiable; distribution phase mild
+  absorption: low        # first-order only; 1-cmt+Tlag fit was degenerate (no SEs); transit demanded as next lever, never fitted (budget)
+  residual: low          # combined only; no alternative error class fitted (a TIME=0 obs forces an additive part)
+  basis: >
+    The evaluator loop fitted the compartment and elimination axes. 2-cmt beat 1-cmt by
+    Δ-2LL -22.0 for 2 parameters with clean CWRES; Michaelis-Menten collapsed onto linear,
+    so that rejection is not a clear-margin test. The absorption and residual axes were not
+    fairly tested: the lag fit had no SEs, transit was never fitted, and only combined error
+    was fitted.
+notes: >
+  Evaluator-optimizer loop, RsNLME 3.2 FOCE-ELS. Selected at iteration 3 of 3 (Evaluator
+  ACCEPT, pre-committed adoption rule 1 met). Iteration 1 (1-cmt first-order linear, combined
+  error, -2LL -489.59) was rejected by the Evaluator for peak under-prediction on IPRED and a
+  +0.4 late CWRES drift, and it demanded a 2-cmt. Iteration 2's 2-cmt (-2LL -511.63) was
+  unusable: peripheral IIV on V2 (or Q) was unidentifiable (shrinkage 99.7 %) and no SEs were
+  produced. The 1-cmt + Tlag co-fit (-2LL -516.02) was also unusable and kept the late CWRES
+  drift. The hard precondition then forced a nonlinear-elimination probe in iteration 3: 1-cmt
+  Michaelis-Menten collapsed to linear (Km 10,529 ng/mL, -2LL -489.58, cond 2.3e6). The
+  submitted model is the iteration-2 2-cmt with the unidentifiable peripheral IIV removed:
+  -2LL -511.63, cond 358, all SEs, CWRES max |loess| 0.16. A perturbed-start re-fit reached the
+  same optimum. Runner-up: iteration 1, 1-cmt (-2LL -489.586, ΔAIC +18.0). The peripheral
+  compartment carries no IIV. Caveats named by the Evaluator: peak under-prediction on IPRED
+  (DV-vs-IPRED bow above ~0.7 ng/mL, the same across every structure); VPC tails (cov_p05
+  0.50, largest QPC penalty pen_interval 0.817); Ka IIV ~96 % CV with first-order absorption,
+  where transit absorption was never fit-tested because the iteration budget ran out.

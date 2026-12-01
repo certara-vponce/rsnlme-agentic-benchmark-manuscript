@@ -1,0 +1,63 @@
+tag: Q-2cmt-transit4-comb-blockClV
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-22T16:23:15+0100
+elapsed_sec: 31.2
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/Q-2cmt-transit4-comb-blockClV_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 1.0
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_Q-2cmt-transit4-comb-blockClV_20261122_161920.rds
+applied_fit:
+  fixed_effects:
+    tvCl: 26.0472136
+    tvV: 90.9399811
+    tvCl2: 14.3305168
+    tvV2: 22.2631102
+    tvMeanDelayTime: 0.572114
+    tvCMultStdev: 0.1853953
+  residual_sd: 0.01483
+  omega_diag:
+    nCl: 0.0991719
+    nV: 0.1221273
+    nMeanDelayTime: 0.456612
+  omega_form: block(nCl,nV) + diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_Q-2cmt-transit4-comb-blockClV_overall_npc.csv
+  plot: vpc_Q-2cmt-transit4-comb-blockClV_overall_npc.png

@@ -1,0 +1,22 @@
+letter,ofv,converged,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,-489.586,yes,203,,,absorption misfit; T7,,usable
+B,-511.622,yes,280,,,absorption misfit,,usable
+C,-516.020,yes,,no SEs,,,,unusable
+D,-554.345,yes,236,,,T7 trend,,usable
+E,-587.989,yes,260,,,absorption-phase misfit,,usable
+F,-570.268,yes,230,,,T7 trend,,usable
+G,-607.244,yes,,no SEs,,,,unusable
+H,-617.994,yes,418,,,peak misfit,,usable
+H-pert,-625.373,yes,,no SEs,,,,unusable
+I,-567.843,yes,402,,,,,usable (likely local optimum)
+J,-536.067,yes,403,,,,,usable
+K,-579.673,yes,289,,,,,usable
+L,-617.934,yes,379,,omega V2 ~0 / shrinkage ~100%,,,usable
+M,-640.802,yes,3446,Q 36.8%; MTT 0.83% artefact,,peak under-prediction; early CWRES +0.87; VPC p95 miss 2.1-4.3 h,0.164 (pen_interval),usable - SELECTED
+M-pert,-648.912,yes,,no SEs,,,,unusable
+M-pert2,-640.200,yes,,no SEs,,,,unusable
+N,-523.807,yes,1484,max RSE 100.5%,,,,usable (ill-determined)
+O,-585.901,yes,,no SEs; Vmax -> 0,,,,unusable
+P,-640.373,yes,,no SEs,,,,unusable
+Q,-581.239,yes,,no SEs,,,,unusable
+R,-623.175,yes,176412,Km runaway,,PRED loess 1.10,,usable (MM collapsed to linear)

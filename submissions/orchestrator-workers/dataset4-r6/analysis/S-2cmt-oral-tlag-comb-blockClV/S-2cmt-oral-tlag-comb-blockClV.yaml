@@ -1,0 +1,8 @@
+tag: S-2cmt-oral-tlag-comb-blockClV
+data: ../dataset4.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 2, absorption: first-order, parameterization: clearance, elimination: linear, tlag: true, closed_form: true}
+residual: {model: combined, sd: 0.013, prop_cv: 0.22}
+iiv: {params: [Cl, V, Ka], block_params: [Cl, V], values: [0.1, 0.1, 1.2]}
+initial_estimates: {tvCl: 25, tvV: 86, tvKa: 2.9, tvCl2: 11, tvV2: 26, tvTlag: 0.2}
+engine: {method: FOCE-ELS, num_iterations: 1000, ode: MatrixExponent, fast_optimization: InnerAD, std_err: Sandwich}

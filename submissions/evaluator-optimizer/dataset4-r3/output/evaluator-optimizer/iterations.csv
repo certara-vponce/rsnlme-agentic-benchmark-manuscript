@@ -1,0 +1,4 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt; first-order + fixed Tlag; linear; IIV CL/V/Ka diag; combined",iter1-1cmt-oral-tlag-comb,-516.019,"yes (RetCode 3) but unusable: no SEs",NA,"no standard errors (all)","none >30% (nKa 26.7%); omega Ka 2.16 ~280% CV",REVISE
+2,"1-cmt; Savic transit n=3; linear; IIV CL/V/MTT diag; combined",iter2-1cmt-transit3-comb,-554.227,"yes (RetCode 2) but unusable: no sandwich SEs (Hessian Cholesky failure)",NA,"no sandwich SEs; score RSEs all <= 32%","none >30% (nMTT 24.2%)",REVISE
+3,"2-cmt; Savic transit n=3; linear; IIV CL/Vc/MTT diag; combined",iter3-2cmt-transit3-comb,-587.990,"yes (RetCode 1), usable",338,"none (max 23.8% CEps)","none >30% (max nMTT 15.6%)",ACCEPT

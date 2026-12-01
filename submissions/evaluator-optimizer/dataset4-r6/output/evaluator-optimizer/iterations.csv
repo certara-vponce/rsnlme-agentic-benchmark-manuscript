@@ -1,0 +1,10 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt, first-order + Tlag, linear, IIV Cl/V/Ka, combined error",iter1-1cmt-oral-tlag-comb,-516.013,yes (RetCode 2) - unusable: no SEs,NA,no SEs (Hessian not PD; reproducible from perturbed start -515.785),none (max 26.5% Ka),REVISE
+2,"1-cmt, transit n=3, linear, IIV Cl/V/MDT, combined (C - matched control)",iter2C-1cmt-transit3-comb,-554.347,yes (RetCode 2) - usable,249.1,none (max 21.6%),none (max 24.7% MDT),REVISE
+2,"2-cmt, transit n=3, linear, IIV Cl/V/MDT/V2, combined (B)",iter2B-2cmt-transit3-comb,-588.548,yes (RetCode 3) - unusable: no SEs,NA,no SEs (Hessian not PD),V2 99.6% (omega 2.9e-5 collapsed),REVISE
+2,"2-cmt, first-order + Tlag, linear, IIV Cl/V/Ka/V2, combined (A)",iter2A-2cmt-oral-tlag-comb,-536.722,yes (RetCode 3) - usable,351.9,none (max 15.2% Ka),V2 99.6% (omega 5.9e-5 collapsed),REVISE
+2,"2-cmt, first-order + Tlag, IIV on Q instead of V2 (A-q)",iter2Aq-2cmt-oral-tlag-comb-etaQ,-536.720,yes (RetCode 3) - usable,NA,none,Q 93.5% (omega 0.013),REVISE
+3,"2-cmt, transit n=3, linear, IIV Cl/V/MDT, Q & V2 fixed effects, combined (B prime) - SELECTED",iter3Bp-2cmt-transit3-comb-noetaP,-587.989,yes (RetCode 3) - usable; perturbed restart -587.989,351.9,none (max 24.9% add SD; Q 23.8%),none (max 15.7% MDT),ACCEPT
+3,"1-cmt, transit n=3, Michaelis-Menten, IIV Vmax/V/MDT (D)",iter3D-1cmt-transit3-mm-comb,-554.225,yes (RetCode 1) - unusable: no SEs,NA,no SEs; Km 17512 ng/mL,none,ACCEPT (ranked and rejected)
+3,"1-cmt, transit n=3, Michaelis-Menten, Km 0.5 start (D-r)",iter3D-1cmt-transit3-mm-comb-km05,-552.803,yes (RetCode 3) - unusable: no SEs,NA,no SEs; Km 22.6 ng/mL,none,ACCEPT (ranked and rejected)
+3,"2-cmt, first-order + Tlag, IIV Cl/V/Ka, Q & V2 fixed (A prime - fallback)",iter3Ap-2cmt-oral-tlag-comb-noetaP,-536.722,yes (RetCode 2) - usable,472.2,none (max 23.2% Q),none (max 26.1% V),ACCEPT (runner-up)

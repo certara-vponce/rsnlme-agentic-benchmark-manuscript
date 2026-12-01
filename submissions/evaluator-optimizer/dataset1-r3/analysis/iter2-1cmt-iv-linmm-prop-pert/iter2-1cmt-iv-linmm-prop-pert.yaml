@@ -1,0 +1,17 @@
+tag: iter2-1cmt-iv-linmm-prop-pert
+data: ../dataset1.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual: {model: proportional, sd: 0.21}
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.3, 0.3]
+initial_estimates: {tvCl: 3, tvV: 60, tvVmax: 20, tvKm: 10}
+engine: {method: FOCE-ELS, num_iterations: 1000, ode: DVERK, fast_optimization: InnerAD, std_err: Sandwich}

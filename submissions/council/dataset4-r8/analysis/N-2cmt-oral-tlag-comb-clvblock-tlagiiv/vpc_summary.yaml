@@ -1,0 +1,65 @@
+tag: N-2cmt-oral-tlag-comb-clvblock-tlagiiv
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-21T17:17:30+0100
+elapsed_sec: 28.0
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/N-2cmt-oral-tlag-comb-clvblock-tlagiiv_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 0.833
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 476
+fit_source: fitmodel_N-2cmt-oral-tlag-comb-clvblock-tlagiiv_20261121_171426.rds
+applied_fit:
+  fixed_effects:
+    tvKa: 2.9335762
+    tvV: 79.8756366
+    tvCl: 26.3368766
+    tvV2: 28.7083415
+    tvCl2: 22.1680797
+    tvTlag: 0.3279705
+    tvCMultStdev: 0.1300443
+  residual_sd: 0.0156048
+  omega_diag:
+    nCl: 0.103338
+    nV: 0.1151506
+    nKa: 0.9805522
+    nTlag: 0.7071013
+  omega_form: block(nCl,nV) + diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_N-2cmt-oral-tlag-comb-clvblock-tlagiiv_overall_npc.csv
+  plot: vpc_N-2cmt-oral-tlag-comb-clvblock-tlagiiv_overall_npc.png

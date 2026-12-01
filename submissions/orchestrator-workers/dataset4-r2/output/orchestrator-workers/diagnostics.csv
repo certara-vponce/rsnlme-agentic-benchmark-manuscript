@@ -1,0 +1,16 @@
+letter,ofv,converged,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,-489.59,yes,203,none,none (max 28.5% Ka),"6-9 h CWRES +0.26; delayed-onset early CWRES -0.73; CWRES SD 1.26->0.56",NOT RUN,usable
+B,-511.63,yes,272,none,none (max 28.7% V),"0-2.5 h CWRES funnel; IPRED under-predicts peaks; delayed-onset early CWRES -0.69",NOT RUN,usable
+C,-516.02,yes (RetCode 1),NA,no SEs,n/a,not rendered,NOT RUN,UNUSABLE (non-PD Hessian)
+D,-451.73,yes,259-634,tvKa RSE 119%,none,"CWRES-vs-PRED sign flip; delayed-onset early CWRES -1.34",NOT RUN,usable (Ka unidentified)
+E,-536.72,yes,368-400,none,none (max 26.7% V),"DV-vs-PRED bow above 0.55; delayed-onset early IWRES -1.82; omega2 Ka 1.42",NOT RUN,usable
+F,-511.63,yes,248,omega2 V2 RSE 216%,etaV2 99.6%,"etaV2 degenerate; 6.2b wrong-axis signature fired",NOT RUN,usable (pert start no SEs)
+G,-546.32,yes,293,none,none (max 21.6% Ka),"DV-vs-PRED under identity 0.5-0.77; 0-2.5 h funnel",NOT RUN,usable
+H,-587.99,yes,312-342,none,none (max 15.6% MDT),"top-PRED-quintile CWRES -0.32; 1 |CWRES|>4 (ID 46); EBE corr(etaCl,etaV) 0.56",NOT RUN,usable
+I,-617.40,yes,264 (pert 507),Cl2 RSE 18% (43% on pert),none (max 16.0% MDT),"top-PRED-quintile CWRES -0.32; 1 |CWRES|>4","0.185 (pen_interval), cov_p50 1.00",usable (finalist)
+J,-591.51,yes,214 (pert),main start no SEs,none,not rendered,NOT RUN,main UNUSABLE / pert usable
+K,-591.48,yes,5007 (pert),Vmax-Km corr 0.97,none,not rendered; MM term collapsed (Km>=Cmax),NOT RUN,main UNUSABLE / pert usable
+L,-632.32,yes,NA,no SEs,n/a,not rendered,NOT RUN,UNUSABLE both starts (non-PD Hessian)
+M,-623.13,yes,315 (pert 273),none (max 23.2% CEps),none (max 15.8% MDT),"top-PRED-quintile CWRES -0.35; 1-1.5 h CWRES -0.38; 1 |CWRES|>4 (ID 46, 5.06); VPC p95 miss 2.1-4.3 h","0.177 (pen_interval), cov_p50 1.00 [200 rep]; 0.175 [1000 rep]",usable (WINNER)
+N,-605.40,yes,NA,no SEs,n/a,not rendered,NOT RUN,UNUSABLE (non-PD Hessian)
+O,-599.13,yes,224,none (max 29.5% CEps),none (max 24.5% MDT),"CWRES loess 1.32 vs PRED, 0.53 vs TIME (fitter-reported)",NOT RUN,usable

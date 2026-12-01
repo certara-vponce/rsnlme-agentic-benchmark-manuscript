@@ -1,0 +1,35 @@
+tag: D-2cmt-oral-tlag-comb-etakatlag-pert
+data: ../dataset4_nlme.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  n_transit: 0
+  parameterization: clearance
+  elimination: linear
+  tlag: true
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.01
+  prop_cv: 0.15
+iiv:
+  params: [Cl, V, Ka, Tlag]
+  block: false
+  values: [0.3, 0.03, 0.8, 0.08]
+initial_estimates:
+  tvCl: 30
+  tvV: 90
+  tvKa: 4
+  tvTlag: 0.35
+  tvV2: 80
+  tvCl2: 20
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

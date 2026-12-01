@@ -1,0 +1,35 @@
+tag: 1cmt-oral-transit8-lmm-prop-blockClV
+data: ../dataset4_excl.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: transit
+  n_transit: 8
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: proportional
+  sd: 0.2
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  block_params: [Cl, V]
+  values: [0.1, 0.1, 0.45]
+initial_estimates:
+  tvCl: 15
+  tvV: 100
+  tvVmax: 4.5
+  tvKm: 0.45
+  tvMeanDelayTime: 0.5
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  ode: DVERK
+  fast_optimization: InnerAD
+  std_err: Sandwich

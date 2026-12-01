@@ -1,0 +1,59 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 6
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, VC, MTT]
+    structure: diagonal
+  residual:
+    model: combined
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: medium
+  residual: low
+  basis: >
+    n_cmt: 1-cmt and 2-cmt transit models were both fitted and usable. 2-cmt wins by d-2LL -33.3 (2 df),
+    Q/Vp RSE 20.9/13.4%, cond 488, and it removes the terminal CWRES trend. Rated medium, not high:
+    the peripheral is small and fast (Vp 24 L, Q 15 L/h) against 0-9 h sampling and may partly absorb
+    absorption shape; there is no IIV on Q/Vp, so the 6.2b shrinkage limb was not evaluated; and SEs
+    come from a start that stopped 4.9 units above the best optimum.
+    Absorption: transit beat first-order + lag by 62 in -2LL with one fewer parameter, but the lag fit
+    was degenerate (no SEs), so it was not a fair test. n=6 beat n=3 (unusable) and n=9 (usable,
+    1.1 worse).
+    Elimination and TMDD: never tested, because a single dose level makes linearity untestable.
+    Residual: only combined error was fitted; no proportional-only alternative.
+    Multi-analyte and cellular kinetics: fixed by design (one DVID, small molecule), not a model choice.
+notes: >
+  Evaluator-optimizer loop: ACCEPT at iteration 3 of 3 (not a budget exit). The persistent Evaluator was re-addressed via SendMessage.
+  Iteration 1 was 1-cmt first-order absorption + Tlag, combined error (-2LL -516.0). It was rejected as unusable
+  (non-positive-definite Hessian, no SEs) and for OMEGA(Ka) 2.17 with a multimodal ETA(Ka). The Evaluator demanded Savic transit absorption.
+  Iteration 2 used 1-cmt transit n=3 (-554.2, unusable) and n=6 (-578.05, usable, cond 260). The Evaluator then demanded a 2-cmt
+  check because the terminal CWRES trend persisted (+0.41 at 7.5-9 h). The 2-cmt transit6 sidecar reached -616.25 but had no SEs.
+  Iteration 3 ran restarts of the 2-cmt transit6 model; all three starts (including a Vp>Vc basin) converged to the same solution.
+  Start b is usable (-2LL -611.36, cond 488) and was accepted under the Evaluator's pre-committed five-condition rule.
+  n=9 was not adopted (-610.30).
+  Runner-up: iter2-1cmt-transit6-comb, -2LL -578.05 (QPC 0.276 vs 0.291 at 200 replicates, inside the 0.02 tie band; BIC decided).
+  Transit convention: Savic, n_transit = 6 transit compartments (7 stages), Ktr = (n+1)/MTT, so MTT is the mean
+  transit time in hours, with no Ka parameter.
+  Caveats: (1) The submitted estimates come from start b, which sits 4.86 -2LL above the -616.22 optimum reached by starts
+  a/c at near-identical estimates; the optimum itself fails the sandwich step. (2) The small, fast peripheral may partly
+  represent absorption-shape curvature, so Q/VP carry lower confidence than CL/V. (3) Residual early-absorption misfit:
+  the 0-1 h VPC median miss at 200 replicates and the upward DV-vs-IPRED bow above 1 ng/mL.
+  Elimination linearity is untestable (single dose level), so 'linear' is an assumption.
+  One TIME=0 observation is handled by the additive error component; all 476 records were fitted.

@@ -1,0 +1,3 @@
+iter,structure_summary,ctl_tag,ofv,converged,condition_number,rse_flags,shrinkage_flags,verdict
+1,"1-cmt IV bolus, linear CL + MM (Vmax,Km), IIV CL+V diagonal, log-additive",iter1-1cmt-iv-lmm-logadd,336.225,yes,36.5,"Vmax 38%, Km 42% (none > 50%)",none (max 4.6%),REVISE (then ACCEPTED at iter 2 as the submitted model)
+2,"2-cmt IV bolus, linear CL + MM, IIV CL+V1 diagonal, log-additive",iter2-2cmt-iv-lmm-logadd,322.033,yes,77.2,"Q 65.5%, V2 56.4% (> 50%); V2 = 3.8% of V1",none (max 4.2%),ACCEPT (accepted model = iteration 1; iter2 failed pre-committed guards)

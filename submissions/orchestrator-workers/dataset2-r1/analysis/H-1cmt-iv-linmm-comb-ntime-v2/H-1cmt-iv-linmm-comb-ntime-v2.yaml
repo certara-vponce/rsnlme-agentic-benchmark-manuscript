@@ -1,0 +1,19 @@
+# Corrected re-run of candidate H (selection review C1). H's additive SD never left its 0.001
+# mg/L start (~100x the smallest DV, 1e-5) and its -2LL ended 65 points WORSE than the nested
+# proportional model -- an optimizer failure caused by the coordinator's start, not a structural
+# result. Same structure; additive SD started at 3e-4 mg/L (below every DV quantile that matters,
+# off the engine's 1e-3 / 1e-4 default floors). Counts against the fit budget.
+tag: H-1cmt-iv-linmm-comb-ntime-v2
+data: ../dataset2_ntime.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual: {model: combined, sd: 0.0003, prop_cv: 0.21}
+iiv: {params: [Cl, V], block: false, values: [0.073, 0.075]}
+initial_estimates: {tvCl: 0.22, tvV: 2.9, tvVmax: 0.02, tvKm: 0.11}
+engine: {method: FOCE-ELS, num_iterations: 1000, fast_optimization: InnerAD, std_err: Sandwich}

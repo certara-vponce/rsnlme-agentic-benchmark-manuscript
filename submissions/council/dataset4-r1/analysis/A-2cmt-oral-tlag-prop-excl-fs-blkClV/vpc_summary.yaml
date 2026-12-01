@@ -1,0 +1,63 @@
+tag: A-2cmt-oral-tlag-prop-excl-fs-blkClV
+engine: RsNLME
+engine_version: '3.2'
+nlme_version: 3.2.0
+vpc_at: 2026-11-07T12:45:22-0800
+elapsed_sec: 15.2
+n_replicates: 200
+seed: 1234
+pred_correction: none
+stratify: []
+quantiles:
+- 0.05
+- 0.5
+- 0.95
+ci_quantiles:
+- 0.025
+- 0.5
+- 0.975
+binning_method: eqcut
+n_bins: 6
+xvar: TIME
+prepared_data: vpc/A-2cmt-oral-tlag-prop-excl-fs-blkClV_vpc_data.rds
+band_estimator: tidyvpc
+coverage:
+  p05: 0.833
+  p50: 1.0
+  p95: 0.833
+observation_var: CObs
+n_subjects: 74
+n_observations: 475
+fit_source: fitmodel_A-2cmt-oral-tlag-prop-excl-fs-blkClV_20261107_124430.rds
+applied_fit:
+  fixed_effects:
+    tvKa: 3.1989923
+    tvV: 91.2493318
+    tvCl: 25.6660219
+    tvV2: 22.357577
+    tvCl2: 8.2390638
+    tvTlag: 0.2082691
+  residual_sd: 0.2192449
+  omega_diag:
+    nCl: 0.1059771
+    nV: 0.0974616
+    nKa: 1.6653746
+  omega_form: block(nCl,nV) + diagonal
+  verified: yes
+returned_tables:
+- predcheck_bql
+- predcheck0
+- predcheck0_cat
+- predcheck1
+- predcheck1_cat
+- predcheck2
+- predcheck2_cat
+- predout
+- runMode
+- runTime
+- RsNLMEVersion
+- model
+- params
+files:
+  stats: vpc_stats_A-2cmt-oral-tlag-prop-excl-fs-blkClV_overall_npc.csv
+  plot: vpc_A-2cmt-oral-tlag-prop-excl-fs-blkClV_overall_npc.png

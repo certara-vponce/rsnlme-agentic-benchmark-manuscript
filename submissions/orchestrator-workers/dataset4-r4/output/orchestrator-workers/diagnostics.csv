@@ -1,0 +1,15 @@
+letter,ofv,converged,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,-489.59,yes (RC3 confirmed),203,none,none (Ka 28.5%),omega(Ka) 1.04; late CWRES +0.30 at 7-9 h; individual Cmax under-predicted,NOT YET RUN,rankable (RC3 confirmed by 2nd start)
+B,-511.63,yes,260,none,none (V 28.7%),CWRES flat; PRED peak compressed > 0.5 ng/mL,NOT YET RUN,usable
+C,-516.02,yes (no SEs),NA,no SEs,none,not rendered,NOT YET RUN,EXCLUDED - unusable (non-PD Hessian)
+D,-451.73,yes,262,Ka degenerate (122/h flat),none,CWRES sign flip 0-2.25 h (absorption too fast),NOT YET RUN,usable (Ka degenerate)
+E,-554.35,yes,246,none,none,late CWRES +0.40 > 7 h; peak bins -0.22,NOT YET RUN,usable
+F,-590.77,RC3 / no SEs,NA,no SEs (better start),none,CWRES loess 0.50 vs PRED,NOT YET RUN,EXCLUDED - unusable
+G,-571.80,yes (RC3 x2 agree),225,none,none,CWRES loess 1.11 vs PRED (ID 33 edge),NOT YET RUN,rankable (RC3 confirmed)
+H,-570.27,yes (no SEs),NA,no SEs; Vmax at 0 bound,none,not rendered,NOT YET RUN,EXCLUDED - degenerate
+I,-608.41,RC3 / no SEs,NA,no SEs; Q ~42% score-RSE,none,not rendered,NOT YET RUN,EXCLUDED - unusable
+J,-594.30,yes,309,none,none (MTT 20.1%),late CWRES +0.30/+0.43 (5-9 h); monotone CWRES-vs-PRED +0.8 to -0.45,0.300 (pen_interval) cov_p50 1.0,usable (start-dependent)
+K,-615.40,yes,524,Q 32.6%,none,TIME flat; PRED -0.54 at peak,0.298 (pen_interval) cov_p50 0.83,usable (start-dependent)
+L,-565.64,yes,267,none,none (MTT 29.5%),CWRES loess 0.98 vs PRED,NOT YET RUN,usable (better start RC3 unconfirmed -605.61)
+M,-640.80,yes,4887,Q 65.5% (CI incl 0); MTT RSE 1.0% not credible,none,TIME flat 2.5-9 h; PRED -0.5 at peak,0.160 (pen_interval) cov_p50 1.0,usable - SELECTED
+N,-615.22,yes (RC3),372,none,none (MTT 26.3%),late CWRES +0.14/+0.38 (5-9.5 h),NOT YET RUN,RC3 unconfirmed (budget exhausted)

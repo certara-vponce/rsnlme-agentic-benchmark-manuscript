@@ -1,0 +1,8 @@
+step,input_tokens,output_tokens,cumulative_tokens
+read_brief,118,20270,4004762
+eda_worker,178,33364,7352644
+structure_proposer,216,69060,10307275
+fit_and_diagnose,536,524736,46588941
+synthesis,666,611349,65556773
+output_files,770,669873,87978977
+final_submission,794,674778,93329732

@@ -1,0 +1,15 @@
+letter,structure_summary,rationale_excerpt,falsification_criterion
+A,1-cmt first-order abs; IIV Cl/V/Ka; combined,EDA base: log-linear 2-8 h median profile,CWRES trend 0-2 h or dOFV >= 10 for B/C/E
+B,2-cmt first-order abs; IIV Cl/V/Ka; combined,+1 cmt contrast; 22/68 late-shallower profiles,T5: dOFV < 10 or V2/Q RSE > 50%
+C,1-cmt first-order + Tlag; IIV Cl/V/Ka; combined,delayed onset in ~9 subjects,T4: dOFV < 10 or Tlag at bound
+D,1-cmt first-order; IIV Cl/V only; combined,median 1 pre-Cmax sample - Ka poorly identifiable,dOFV worse by >= 10 vs A
+E,1-cmt Savic transit n=3; IIV Cl/V/MTT; combined,smooth delay for mixed early/late onset,no gain over A/C or omega(MTT) > 1
+F,2-cmt transit n=3 (coordinator extension),E and B diagnostics: late CWRES drift + compartment test under better absorption,T5 / covariance step / Q identifiability
+G,1-cmt transit n=5 (coordinator extension),E diagnostics: peak over-prediction -> transit count,no gain over E
+H,1-cmt transit n=5 + parallel linear+MM (6.2b requirement),F covariance step failed at better optimum -> wrong-axis check,Vmax at 0 / not identifiable (single dose level)
+I,2-cmt transit n=5 (coordinator extension),combine F and G improvements,peripheral not identifiable
+J,1-cmt transit n=8 (coordinator extension),transit count still improving (n3->n5 -17.5),no gain over G
+K,2-cmt transit n=8 (coordinator extension),2-cmt at best transit count,Q/V2 RSE > 50% or SE failure
+L,1-cmt transit n=12 (coordinator extension),bracket transit count,no gain over J
+M,2-cmt transit n=8 + Cl-V OMEGA block (1b),rich data + 2-cmt -> block must be compared,dOFV < 3.84 vs K or ill-determined covariance
+N,1-cmt transit n=8 + Cl-V OMEGA block,M diagnostics: separate block gain from compartment gain,-2LL within ~10 of M -> prefer 1-cmt (T5)

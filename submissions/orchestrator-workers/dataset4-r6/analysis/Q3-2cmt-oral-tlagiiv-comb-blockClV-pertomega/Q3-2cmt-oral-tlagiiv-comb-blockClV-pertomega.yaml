@@ -1,0 +1,8 @@
+tag: Q3-2cmt-oral-tlagiiv-comb-blockClV-pertomega
+data: ../dataset4.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 2, absorption: first-order, parameterization: clearance, elimination: linear, tlag: true, closed_form: true}
+residual: {model: combined, sd: 0.0156, prop_cv: 0.13}
+iiv: {params: [Cl, V, Ka, Tlag], block_params: [Cl, V], values: [0.03, 0.35, 0.3, 0.25]}
+initial_estimates: {tvCl: 26, tvV: 80, tvKa: 3, tvCl2: 22, tvV2: 29, tvTlag: 0.33}
+engine: {method: FOCE-ELS, num_iterations: 1000, ode: MatrixExponent, fast_optimization: InnerAD, std_err: Sandwich}

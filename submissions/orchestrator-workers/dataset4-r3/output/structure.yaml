@@ -1,0 +1,79 @@
+schema_version: 1
+model:
+  n_cmt: 2
+  n_cmt_per_analyte: ~
+  absorption: first_order
+  n_transit: 0
+  elimination: linear
+  tmdd:
+    present: false
+    approximation: none
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, VC, KA, ALAG1]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: natural
+confidence:
+  overall: medium
+  elimination: low
+  tmdd: low
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: low
+  residual: low
+  basis: >
+    n_cmt medium: 2-cmt beats 1-cmt clearly on the smooth no-lag pair. C vs A gives
+    ΔOFV 23.4 on 2 df, with V2 and Q RSE of 11-14%. 3-cmt gains nothing there: K -516.15
+    vs C -516.66. Under the lag, however, 3-cmt J reached -712.5 against I-r's -665.3.
+    J is not identifiable (cond 7e4, V3/Cl3 doubling between starts), but J was never
+    restarted at its own optimum, and I's -710 basin was never reproduced. The 1-cmt
+    comparator B-r is near-degenerate (cond 3e5).
+    absorption low: first-order absorption with a lag time is declared. The lag is
+    strongly supported. Its shape is not: the only transit fit was 1-cmt and degenerate
+    (Hessian not PD), and a 2-cmt transit was never fitted (budget exhausted). The VPC
+    under-predicts the 0.25-1 h median, and 6 pre-lag observations sit at IPRED=0.
+    residual low: proportional is declared. Combined error was tested only without a
+    lag, where the additive SD collapsed (degenerate). The combined lag model stalled
+    at a local optimum on the primary set. On the full data it estimated a non-zero
+    additive SD of 0.025 ng/mL.
+    elimination and tmdd low: there is a single dose level. The parallel linear+MM
+    candidate collapsed to Vmax=0 at its bound, so linearity is a design assumption,
+    not a finding.
+    multi_analyte and cellular_kinetics high: one analyte; a small molecule.
+notes: >
+  Final model: I-2cmt-fo-tlag-prop-fulliiv-r (RsNLME, FOCE-ELS, -2LL -665.33, 11
+  parameters, cond 211). It has 2 compartments, first-order absorption with an
+  absorption lag time (Tlag 0.32 h; labelled ALAG1), linear elimination, diagonal IIV
+  on CL, VC, KA and Tlag, and proportional error on the natural scale. The proposal
+  for this axis came from the coordinator's wave-2/3 extensions, not the structure-
+  proposer. The proposer's base was 1-cmt, and its 2-cmt candidate C carried no lag.
+  Runners-up (-2LL; all within RsNLME):
+  - J-3cmt-fo-tlag-prop-fulliiv-p1 at -712.47 has a lower -2LL. It was rejected under
+    the "identifiable, not merely significant" rule: cond 7.3e4, Tlag RSE 0.18%, and
+    V3/Cl3 moving 2x between starts. 3-cmt without a lag (K, -516.15) is no better
+    than 2-cmt (C, -516.66).
+  - B-1cmt-fo-tlag-prop-r at -633.64 (cond 3.1e5).
+  - G-2cmt-fo-tlag-prop (no Tlag IIV) at -542.02.
+  - C-2cmt-fo-prop (no lag) at -516.66.
+  EXCLUDED as unusable (no SEs or boundary): B start 1/p1, D (combined, additive ->
+  0), E (1-cmt transit, Hessian not PD), F-p1, H start 1, I-p1 (-709.97, not
+  reproducible), L-p1, M (Vmax at 0), K-p1 (Q2 < 0).
+  Data: one record was excluded as a localized defect (ID 33, TIME=0 observation at
+  the dose time, DV 0.0322), leaving 475 observations. The full-data sensitivity fit
+  (N, combined error, 476 obs) gives structural estimates within 0-7% of the primary
+  fit.
+  Unresolved signatures on the winner:
+  - The VPC under-predicts the early (0.25-1 h) median.
+  - The p95 sits above the CI from 1 to 4 h (cov_p95 0.40); QPC 0.366 (pen_interval).
+  - CWRES vs PRED trends negative from 0.6 to 0.85 ng/mL.
+  - 6 observations before the individual lag have IPRED=0 (ID 7 DV 0.81, CWRES +5.6).
+  Lag-model -2LL values scattered by tens of points between starts. This is non-
+  smoothness from pre-lag IPRED=0 records under proportional error, so lag-model
+  ΔOFVs below ~50 are not reliable here. The fit budget bound at 30/30.

@@ -1,0 +1,3 @@
+"file","model","strat","pc","dvid","xvar","n_obs","n_replicates","bin_method","n_bins","n_bin_cells","log_x","log_y","cov_p05","cov_p50","cov_p95","stats_file","caption"
+"vpc_base-1cmt-iv-linmm-logadd_dose_npc.png","base-1cmt-iv-linmm-logadd","dose",FALSE,NA,"TIME",520,1000,"eqcut",13,65,FALSE,FALSE,0.954,0.969,0.954,"vpc_stats_base-1cmt-iv-linmm-logadd_dose_npc.csv","VPC, stratified by DOSE, 13 bins (eqcut), 1000 replicates, x = TIME"
+"vpc_base-1cmt-iv-linmm-logadd_overall_pc.png","base-1cmt-iv-linmm-logadd","overall",TRUE,NA,"TIME",520,1000,"eqcut",13,13,FALSE,FALSE,0.923,1,1,"vpc_stats_base-1cmt-iv-linmm-logadd_overall_pc.csv","VPC, prediction-corrected, 13 bins (eqcut), 1000 replicates, x = TIME"

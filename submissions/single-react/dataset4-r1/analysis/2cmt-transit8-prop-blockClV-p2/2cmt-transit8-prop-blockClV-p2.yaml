@@ -1,0 +1,8 @@
+tag: 2cmt-transit8-prop-blockClV-p2
+data: ../dataset4_excl.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure: {n_cmt: 2, absorption: transit, n_transit: 8, parameterization: clearance, elimination: linear, tlag: false, closed_form: false}
+residual: {model: proportional, sd: 0.3}
+iiv: {params: [Cl, V, MeanDelayTime], block_params: [Cl, V], values: [0.4, 0.03, 1.5]}
+initial_estimates: {tvCl: 15, tvV: 160, tvV2: 45, tvCl2: 6, tvMeanDelayTime: 0.9}
+engine: {method: FOCE-ELS, num_iterations: 1000, fast_optimization: InnerAD, std_err: Sandwich}

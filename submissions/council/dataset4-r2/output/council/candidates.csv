@@ -1,0 +1,4 @@
+letter,persona,structure_summary,rationale_excerpt
+A,promoted from risk sections (all 5 personas),"1-cmt, Savic transit n3, linear, combined error, IIV CL/V/MTT",Gradual between-subject-variable input delay explains near-zero first samples then sharp rise in ~6 subjects alongside early absorbers
+B,"minimalist (+ mechanistic-advocate, diagnostics-skeptic, pragmatist collapsed)","1-cmt, first-order absorption, linear, combined error, IIV CL/V/Ka",Mono-exponential decline; fast sparsely-sampled absorption; lag time as first escalation; 2-cmt as bracket
+C,naive-fitter (EDA-blind),"1-cmt, first-order absorption, linear, proportional error, IIV CL/V/KA",Default oral small-molecule structure; lag then transit/2-cmt only if misfit

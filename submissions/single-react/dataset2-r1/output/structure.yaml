@@ -1,0 +1,48 @@
+schema_version: 1
+model:
+  n_cmt: 1
+  absorption: none
+  n_transit: 0
+  elimination: mixed
+  tmdd:
+    present: true
+    approximation: mm
+  multi_analyte:
+    present: false
+    analytes: []
+  cellular_kinetics:
+    present: false
+  iiv:
+    terms: [CL, V]
+    structure: diagonal
+  residual:
+    model: proportional
+    domain: log
+confidence:
+  overall: medium
+  elimination: high
+  tmdd: medium
+  multi_analyte: high
+  cellular_kinetics: high
+  n_cmt: medium
+  absorption: high
+  residual: medium
+  basis: >
+    Elimination: the linear alternative was fitted and rejected by dOFV 107.8 (2 df), confirmed from
+    perturbed starts, with Vmax/Km RSE < 50% and Km inside the observed range; the linear model's
+    named CWRES trend disappears. TMDD is the mechanistic reading for a mAb with an MM-reduced
+    saturable path, but no target data exist, hence medium. n_cmt: 2-cmt linear collapsed (V2 -> 0);
+    2-cmt + MM improved dOFV 14.2 (2 df) but its peripheral Cl2/V2 were ill-determined (RSE 66%/57%,
+    V2 = 0.11 L), so the simpler model was kept on the identifiability rule, with BIC nearly tied.
+    Absorption: IV bolus by design. Residual: the proportional class holds in both domains; the
+    combined alternative was degenerate (additive SD stuck at its start, no SEs), so medium, not high.
+notes: >
+  Final model base-1cmt-iv-linmm-logadd (RsNLME 3.2, FOCE-ELS): 1-compartment IV bolus with parallel
+  linear + Michaelis-Menten elimination, dA/dt = -CL*C - VMAX*C/(KM+C); diagonal IIV on CL and V;
+  log-additive residual error (proportional class, log domain). Units: time in days, CL L/day,
+  V L, VMAX mg/day, KM mg/L. -2LL 336.22 (log-DV scale). Runner-up: base-2cmt-iv-linmm-logadd
+  (-2LL 322.03, 9 parameters), rejected because its added peripheral parameters were ill-determined.
+  Linear 1-cmt -2LL 444.06. The natural-domain proportional fit of the same structure was
+  12.2 OFV better after the Jacobian correction (2*sum(log DV) = -339.29), but it converged only on
+  RetCode 3 and the sanctioned VPC/output tooling refuses that fit. Its structural estimates agree
+  with the submission within 10%. Fit budget 11/30.

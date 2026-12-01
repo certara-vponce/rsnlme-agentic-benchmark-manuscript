@@ -1,0 +1,8 @@
+letter,ofv,converged,condition_number,rse_flags,shrinkage_flags,visual_flags,qpc,gate_status
+A,1232.365,yes,13.1,none,none,"CWRES 0% beyond 4; DV-vs-PRED bow PRED>6; troughs DV<0.3 mean CWRES -0.59 (T4 weak); CL IIV 28% CV","0.170 (pen_interval) cov_p50 1.00 [200 rep]; 0.184 [1000 rep final]",usable - SELECTED
+B,1229.419,yes,7970,"Q 737%","none (limb i unevaluated: no IIV on Q/V2)","CWRES 0% beyond 4; troughs mean CWRES -0.57; wrong-axis limb ii (V2 0.015 L)",NOT RUN,usable (degenerate peripheral); perturbed restart unusable
+C,1225.913,yes,18.3,"Vmax 60%, Km 70%; corr 0.87",none,"CWRES 0% beyond 4; flat CWRES-vs-PRED; troughs mean CWRES -0.41","0.152 (pen_interval) cov_p50 1.00 [200 rep]",usable - runner-up; optimum confirmed (pert2)
+D,154.188 (log); 1264.709 corrected,yes,13.4,none,none,"CWRES 0.2% beyond 4; IPRED<0.3 mean CWRES -0.35",NOT RUN,usable; optimum confirmed
+E,1232.394,yes,NA,no SEs,none,not rendered,NOT RUN,EXCLUDED - usable: no (additive SD at bound)
+F,1225.919,yes,NA,no SEs,none,not rendered,NOT RUN,EXCLUDED - usable: no (additive SD at bound)
+G,1229.419,yes,13.1,cov(Cl V) 50%,none,"CWRES 0% beyond 4; loess max 0.28 vs TIME",NOT RUN,usable; optimum confirmed

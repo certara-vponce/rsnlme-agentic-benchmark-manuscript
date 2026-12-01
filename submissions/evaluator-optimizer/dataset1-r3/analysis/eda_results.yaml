@@ -1,0 +1,303 @@
+design:
+  n_subjects: 40
+  n_obs: 593
+  n_obs_mdv1: 0
+  dose_levels: 250
+  doses_per_subject: 7
+  dose_times:
+  - 0.0
+  - 24.0
+  - 48.0
+  - 72.0
+  - 96.0
+  - 120.0
+  - 144.0
+  analytes: 1
+  obs_per_subject:
+    Min.: 12.0
+    1st Qu.: 14.0
+    Median: 15.0
+    Mean: 14.825
+    3rd Qu.: 15.25
+    Max.: 16.0
+binning:
+  max_per_bin: 40
+  n_subjects: 40
+  assigned: 593
+  max_abs_logratio: 0.213
+integrity:
+  collisions: 0
+  duplicates: 0
+  troughs:
+    'n': 229
+    n_after_dose_at_nominal: 0
+    min_TAD: 23.5089
+    max_TAD: 23.996
+  monotonicity:
+    pairs: 322
+    rises: 97
+    rises_gt20pct: 45
+    subjects_with_rise: 40
+  dose_free_trough_ratio_168_vs_144: 0.97
+  obs_before_first_dose: 0
+  min_first_time: 0.0671
+jitter:
+  table:
+    NOM:
+    - 0.083
+    - 0.25
+    - 0.5
+    - 1.0
+    - 2.0
+    - 4.0
+    'n':
+    - 35
+    - 37
+    - 37
+    - 38
+    - 36
+    - 36
+    rho:
+    - -0.2631837
+    - -0.2881024
+    - 0.1928868
+    - -0.1055914
+    - -0.3446589
+    - 0.0774775
+    p:
+    - 0.1266262
+    - 0.0837755
+    - 0.2527085
+    - 0.5280842
+    - 0.03954
+    - 0.6533342
+    reldev_med_pct:
+    - 10.7228916
+    - 4.64
+    - 2.8
+    - 2.93
+    - 3.145
+    - 2.04
+    dev_range:
+    - -0.016 to 0.016
+    - -0.016 to 0.017
+    - -0.024 to 0.024
+    - -0.049 to 0.049
+    - -0.1 to 0.097
+    - -0.156 to 0.194
+  pooled_rho: -0.081
+sampling:
+  missing_total: 47
+  subjects_with_missing: 30
+  day1_pre_terminal_samples_median: 5.0
+phases:
+  windows: early 0.083-6 h, late 6-24 h (nominal)
+  early_slope_median: -0.0691
+  late_slope_median: -0.0971
+  early_thalf_from_median_slope: 10.03
+  late_thalf_from_median_slope: 7.14
+  n_late_shallower: 11
+  n_late_steeper: 26
+  paired_wilcox_p: 0.00371
+  n_subjects: 40
+  n_concave_quad: 26
+  n_concave_p05: 3
+  n_convex_p05: 0
+outliers:
+  day1_n: 362
+  flag_deg1: 1
+  flag_deg2: 0
+  resid_sd_deg2: 0.052
+  flagged:
+    ID: []
+    TIME: []
+    DV: []
+secpeak_sweep:
+- 0
+- 0
+- 0
+- 0
+iiv:
+  NOM:
+  - 0.083
+  - 0.25
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
+  - 6.0
+  - 8.0
+  - 12.0
+  - 24.0
+  - 48.0
+  - 72.0
+  - 96.0
+  - 120.0
+  - 144.0
+  - 168.0
+  'n':
+  - 35
+  - 37
+  - 37
+  - 38
+  - 36
+  - 36
+  - 36
+  - 35
+  - 35
+  - 37
+  - 37
+  - 39
+  - 38
+  - 38
+  - 40
+  - 39
+  iqr_log:
+  - 0.5209448
+  - 0.36355
+  - 0.4727345
+  - 0.4492721
+  - 0.540696
+  - 0.3198706
+  - 0.3917359
+  - 0.3775166
+  - 0.5191792
+  - 1.3445123
+  - 1.4394505
+  - 1.3195551
+  - 1.2702984
+  - 1.3778662
+  - 1.1792449
+  - 1.1916973
+  sd_log:
+  - 0.3933587
+  - 0.2807291
+  - 0.3448363
+  - 0.3535621
+  - 0.3696989
+  - 0.3504806
+  - 0.2796052
+  - 0.3391205
+  - 0.4061638
+  - 0.9116337
+  - 1.1105604
+  - 1.0066026
+  - 0.9817881
+  - 1.0487965
+  - 0.999164
+  - 1.0208634
+dvrange:
+  'n': 593
+  min: 0.02984
+  max: 18.9319
+  median: 3.47311
+  span_log10: 2.8
+nca:
+  coverage:
+    cmax: 1.0
+    auclast: 1.0
+    cav: 1.0
+  C0: 7.95 (5.82-10.1)
+  V0: 31.4 (24.9-43.1)
+  cmax: 9.97 (8-12.3)
+  auc0_24: 81.5 (67.3-99)
+  cav: 3.4 (2.81-4.13)
+  thalf: 8.15 (4.99-9.62)
+  adj_r2: 0.987 (0.958-0.997)
+  lz_n: 3 (3-5)
+  clast24: 1.06 (0.496-1.7)
+accum:
+  median_Robs_k7: 1.054
+  median_Rpred_k7: 1.15
+  n_above_pred: 10
+  'n': 39
+  implied_thalf_h: 5.61
+  median_trough_by_nom:
+    NOM:
+    - 24.0
+    - 48.0
+    - 72.0
+    - 96.0
+    - 120.0
+    - 144.0
+    - 168.0
+    med:
+    - 1.00788
+    - 1.29294
+    - 1.37276
+    - 1.191995
+    - 1.332325
+    - 1.125695
+    - 1.24503
+    'n':
+    - 37
+    - 37
+    - 39
+    - 38
+    - 38
+    - 40
+    - 39
+cov:
+  cont:
+    WT_n: 40
+    WT_mean: 70.4725
+    WT_sd: 12.0766991
+    WT_median: 68.9
+    WT_q1: 61.15
+    WT_q3: 78.925
+    WT_min: 48.6
+    WT_max: 101.2
+    AGE_n: 40
+    AGE_mean: 45.31
+    AGE_sd: 16.3109968
+    AGE_median: 43.45
+    AGE_q1: 32.7
+    AGE_q3: 57.225
+    AGE_min: 19.0
+    AGE_max: 74.8
+  sexf:
+  - 15
+  - 25
+  r_wt_age: -0.194
+  rs_wt_age: -0.152
+  wt_by_sex:
+  - 78.7
+  - 62.9
+  age_by_sex:
+  - 38.1
+  - 45.9
+expcov:
+  metric:
+  - AUC0_24
+  - Cmax
+  - C24
+  - AUC0_24
+  - Cmax
+  - C24
+  cov:
+  - WT
+  - WT
+  - WT
+  - AGE
+  - AGE
+  - AGE
+  fold_p10_p90:
+  - 0.989
+  - 1.056
+  - 1.357
+  - 1.007
+  - 0.849
+  - 1.724
+expcov_sex:
+  SEXF:
+  - 0
+  - 1
+  AUC0_24:
+  - 79.3440068
+  - 82.7702873
+  Cmax:
+  - 8.4900309
+  - 9.96669
+  C24:
+  - 1.03799
+  - 1.08701

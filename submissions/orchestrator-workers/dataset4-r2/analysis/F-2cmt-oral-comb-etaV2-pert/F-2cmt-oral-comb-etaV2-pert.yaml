@@ -1,0 +1,33 @@
+tag: F-2cmt-oral-comb-etaV2-pert
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 2
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual:
+  model: combined
+  sd: 0.013
+  prop_cv: 0.24
+iiv:
+  params: [Cl, V, Ka, V2]
+  block: false
+  values: [0.4, 0.4, 2.0, 0.4]
+initial_estimates:
+  tvKa: 1.8
+  tvV: 84
+  tvCl: 25
+  tvV2: 29
+  tvCl2: 12
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

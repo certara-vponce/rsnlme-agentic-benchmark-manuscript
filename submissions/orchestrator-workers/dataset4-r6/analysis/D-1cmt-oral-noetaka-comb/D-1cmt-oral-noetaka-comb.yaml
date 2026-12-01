@@ -1,0 +1,14 @@
+tag: D-1cmt-oral-noetaka-comb
+data: ../dataset4.csv
+columns: {id: ID, time: TIME, dose: AMT, dv: DV}
+structure:
+  n_cmt: 1
+  absorption: first-order
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: true
+residual: {model: combined, sd: 0.02, prop_cv: 0.25}
+iiv: {params: [Cl, V], block: false, values: [0.12, 0.12]}
+initial_estimates: {tvCl: 26, tvV: 110, tvKa: 2.0}
+engine: {method: FOCE-ELS, num_iterations: 1000, ode: MatrixExponent, fast_optimization: InnerAD, std_err: Sandwich}

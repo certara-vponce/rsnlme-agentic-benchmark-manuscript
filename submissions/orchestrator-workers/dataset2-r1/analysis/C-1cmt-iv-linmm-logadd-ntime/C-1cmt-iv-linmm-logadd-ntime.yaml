@@ -1,0 +1,32 @@
+# Nominal-time record set (primary per analysis/data_policy_decision.md). Error-domain twin of D-ntime (log domain; Jacobian term -339.29).
+tag: C-1cmt-iv-linmm-logadd-ntime
+data: ../dataset2_ntime.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+structure:
+  n_cmt: 1
+  absorption: intravenous
+  parameterization: clearance
+  elimination: linear-plus-mm
+  tlag: false
+  closed_form: false
+residual:
+  model: log-additive
+  sd: 0.21
+iiv:
+  params: [Cl, V]
+  block: false
+  values: [0.08, 0.08]
+initial_estimates:
+  tvCl: 0.22
+  tvV: 2.9
+  tvVmax: 0.02
+  tvKm: 0.11
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich

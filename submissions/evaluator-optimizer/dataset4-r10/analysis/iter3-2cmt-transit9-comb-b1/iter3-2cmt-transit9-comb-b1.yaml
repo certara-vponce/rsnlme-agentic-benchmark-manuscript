@@ -1,0 +1,36 @@
+tag: iter3-2cmt-transit9-comb-b1
+data: ../dataset4.csv
+columns:
+  id: ID
+  time: TIME
+  dose: AMT
+  dv: DV
+# Iteration 3 arm B start B1: C2 re-fit: 2-cmt, transit n=9, linear elimination, combined error.
+structure:
+  n_cmt: 2
+  absorption: transit
+  n_transit: 9
+  parameterization: clearance
+  elimination: linear
+  tlag: false
+  closed_form: false
+residual:
+  model: combined
+  sd: 0.025
+  prop_cv: 0.15
+iiv:
+  params: [Cl, V, MeanDelayTime]
+  block: false
+  values: [0.10, 0.12, 0.40]
+initial_estimates:
+  tvCl: 24
+  tvV: 80
+  tvCl2: 7
+  tvV2: 35
+  tvMeanDelayTime: 0.65
+
+engine:
+  method: FOCE-ELS
+  num_iterations: 1000
+  fast_optimization: InnerAD
+  std_err: Sandwich
